@@ -1,0 +1,101 @@
+{
+ "ver": "3.69 beta",
+ "code": 390,
+ "files": [
+  {
+   "p": "fonts/fonts.css",
+   "h": "5e9948e90850ae134e98bcc3c7cadde202bc77986d457c79db11013155d6a447",
+   "s": 495
+  },
+  {
+   "p": "fonts/lilita-one-latin-400-normal.woff2",
+   "h": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+   "s": 10672
+  },
+  {
+   "p": "fonts/nunito-latin-600-normal.woff2",
+   "h": "45f437de32ff5973eb5616b43c1308bf9fe897442f3d78a603c4cd0a06d66573",
+   "s": 16556
+  },
+  {
+   "p": "fonts/nunito-latin-800-normal.woff2",
+   "h": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a",
+   "s": 16520
+  },
+  {
+   "p": "fonts/nunito-latin-900-normal.woff2",
+   "h": "9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e",
+   "s": 16676
+  },
+  {
+   "p": "index.html",
+   "h": "29722d4e4e3478cb16c33d497a5e6f5fe28f21dba7e443ce21d1e2f706e6c41e",
+   "s": 2041915
+  },
+  {
+   "p": "music/03_menu.mp3",
+   "h": "ab8de434793e814a71f91286f1701367d881b93a420569965aded090c81afe3a",
+   "s": 2098617
+  },
+  {
+   "p": "music/04_tyrant.mp3",
+   "h": "b1d3e5606b55c7ad9d66cdc07190cecc874ceebd3040d38c4a075888d783e0c6",
+   "s": 3092524
+  },
+  {
+   "p": "music/05_boss.mp3",
+   "h": "1b4a5fc0cba47965d4d759c96f6524ee1f46502b6a75713a75f5f778c53e79c9",
+   "s": 1517653
+  },
+  {
+   "p": "music/06_defeat.mp3",
+   "h": "8a7bf8a5e3a6ab270021a225be18887590977c000af79fa21cf695faeb2e6039",
+   "s": 481115
+  },
+  {
+   "p": "music/07_victory.mp3",
+   "h": "f2411c23a36f7b38e76ff4432c796f93270c856a67f219e307d3fe6705403082",
+   "s": 454783
+  },
+  {
+   "p": "music/08_eater.mp3",
+   "h": "425aae0315e9709a5e9d8bbff3a3b6880b29a8a1ef6b461d866094a39bdc37cd",
+   "s": 3134737
+  },
+  {
+   "p": "music/r01_ironclad.mp3",
+   "h": "08f2b8d6774dc8eafb051c7b48810018142c4ce693547dc57374509b05d44a72",
+   "s": 2102378
+  },
+  {
+   "p": "music/r02_bloodking.mp3",
+   "h": "6558703c3367c147d59cd811521140e8b19d09d2146093848f4b5bfb311e6c1e",
+   "s": 2386173
+  },
+  {
+   "p": "music/r10_hunt.mp3",
+   "h": "6c61f35bcd513122c8c9c6767a61094e278e441ecd7cb53c8f699e7836a3f2f4",
+   "s": 3207044
+  },
+  {
+   "p": "music/r11_swarmtide.mp3",
+   "h": "3408113a9cfa4d8e7c11ee93c4bcc99c17ac78a27fb81f976566e048c6e49665",
+   "s": 2981346
+  },
+  {
+   "p": "music/r12_coinop.mp3",
+   "h": "7baab16a80c5a368e49dd9e4572c83f1721c9f71dca597bf293e1982ab0914ae",
+   "s": 2388262
+  },
+  {
+   "p": "peerjs.min.js",
+   "h": "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
+   "s": 92865
+  },
+  {
+   "p": "three.min.js",
+   "h": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+   "s": 603445
+  }
+ ]
+}
