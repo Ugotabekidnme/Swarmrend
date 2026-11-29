@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarmrend · Privacy</title>
+<style>
+:root{--bg:#0e0a1a;--panel:#171127;--ink:#e9f4ff;--dim:#b4bfd4;--acc:#9fe8ff;--line:rgba(255,255,255,.12)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px;color:var(--acc)}
+p,li{color:var(--dim)}strong{color:var(--ink)}a{color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+small{color:#8c95aa}
+</style></head><body><main>
+<h1>Swarmrend privacy</h1>
+<small>Last updated 29 November 2026 · applies to the browser, Windows, Linux and Steam versions</small>
+
+<div class="card"><strong>Short version:</strong> Swarmrend has no ads, no trackers and no accounts. It sends an anonymous summary of each finished run to help balance the game, and your name and score if you post to the leaderboard. Both can be turned off in Settings.</div>
+
+<h2>1. Anonymous run data (on by default, can be turned off)</h2>
+<p>When a run ends, the game sends a short summary: hero, difficulty, game version, how long you lasted, level, kills, score, what defeated you, your build (abilities, items, talents), bosses fought, damage breakdown, and technical info (device type, screen size, frame rate, graphics setting, number of errors). It is linked only to a <strong>random ID</strong> the game makes up on your device. No name, email, account or contact details are attached.</p>
+<p>Turn it off: <strong>Settings › Gameplay › Share anonymous run data: Off</strong>.</p>
+
+<h2>2. Leaderboard (on by default, can be turned off)</h2>
+<p>Runs over 30 seconds post the <strong>name you choose</strong>, your hero, score, time, kills, level, difficulty, game version and the same random device ID to the public leaderboard. Anyone can see leaderboard names and scores, so pick a name you are happy to show.</p>
+<p>Turn it off: <strong>Settings › Post runs to global leaderboard: Off</strong>. Your runs still rank on your own device.</p>
+
+<h2>3. Co-op</h2>
+<p>Co-op connects players directly to each other using PeerJS. To set up the connection, a PeerJS connection service and the other players in your game can see your internet (IP) address, as with most online multiplayer. Nothing is sent if you don't play co-op.</p>
+
+<h2>4. Updates (Windows and Linux apps)</h2>
+<p>When the app starts it checks this website (hosted on GitHub Pages) for a newer version. GitHub, like any website host, receives your IP address with that request. The Steam version gets its updates through Steam instead.</p>
+
+<h2>5. Your saves</h2>
+<p>Progress is stored on your own device: in your browser for the web version, and in a save file in your user folder for the desktop apps. The Steam version may sync that save file through Steam Cloud if you have it enabled.</p>
+
+<h2>6. Where the data goes</h2>
+<p>Run data and leaderboard entries are stored with Supabase, a database service, and are used only to balance and improve Swarmrend and to show the leaderboard. They are never sold or shared for advertising.</p>
+
+<h2>7. Questions or deletion requests</h2>
+<p>Ask in the Swarmrend Discord. To have your leaderboard entries removed, tell us your leaderboard name and roughly when you played.</p>
+</main></body></html>
