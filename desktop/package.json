@@ -1,0 +1,95 @@
+{
+ "name": "swarmrend",
+ "version": "1.0.0",
+ "description": "Swarmrend",
+ "main": "main.js",
+ "scripts": {
+  "dist": "electron-builder --win dir --x64 && NSISDIR=$HOME/.cache/electron-builder/nsis/nsis-3.0.4.1 $HOME/.cache/electron-builder/nsis/nsis-3.0.4.1/linux/makensis -V2 installer.nsi",
+  "dist:linux": "electron-builder --linux AppImage --x64"
+ },
+ "author": {
+  "name": "Swarmrend",
+  "email": "swarmrend@users.noreply.github.com"
+ },
+ "devDependencies": {
+  "electron": "^33.2.1",
+  "electron-builder": "^25.1.8",
+  "pe-library": "^1.0.1",
+  "resedit": "^2.0.3"
+ },
+ "productName": "Swarmrend",
+ "private": true,
+ "build": {
+  "appId": "com.swarmrend.game",
+  "productName": "Swarmrend",
+  "copyright": "Swarmrend",
+  "files": [
+   "main.js",
+   "preload.js",
+   "launcher.html",
+   "splash.jpg",
+   "icon.png",
+   "config.json"
+  ],
+  "extraResources": [
+   {
+    "from": "game-lite",
+    "to": "game"
+   }
+  ],
+  "directories": {
+   "output": "out",
+   "buildResources": "build"
+  },
+  "win": {
+   "target": [
+    {
+     "target": "nsis",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "build/icon.ico",
+   "artifactName": "SwarmrendSetup.exe",
+   "signAndEditExecutable": false
+  },
+  "nsis": {
+   "oneClick": true,
+   "perMachine": false,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "shortcutName": "Swarmrend",
+   "runAfterFinish": true,
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico",
+   "deleteAppDataOnUninstall": false
+  },
+  "compression": "normal",
+  "asar": true,
+  "afterPack": "afterPack.js",
+  "linux": {
+   "target": [
+    {
+     "target": "AppImage",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "build/icon512.png",
+   "category": "Game",
+   "artifactName": "Swarmrend-x86_64.AppImage",
+   "executableName": "swarmrend",
+   "synopsis": "Swarmrend",
+   "description": "Swarmrend: endure the swarm, break the Tyrant."
+  },
+  "appImage": {
+   "artifactName": "Swarmrend-x86_64.AppImage"
+  },
+  "electronLanguages": [
+   "en-US"
+  ]
+ },
+ "homepage": "https://ugotabekidnme.github.io/Swarmrend/"
+}
