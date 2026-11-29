@@ -43,7 +43,7 @@ async function update(say){
 
 function serve(){protocol.handle('app',req=>{const u=new URL(req.url);let p=decodeURIComponent(u.pathname);if(p==='/'||!p)p='/index.html';
   const root=gameDir(),f=path.normalize(path.join(root,p));if(!f.startsWith(root))return new Response('no',{status:403});
-  return net.fetch(pathToFileURL(f).toString())})}
+  return net.fetch(pathToFileURL(f).toString()).then(r=>f.endsWith('.html')?new Response(r.body,{status:r.status,headers:{'content-type':'text/html; charset=utf-8'}}):r)})}
 
 app.whenReady().then(async()=>{
   serve();

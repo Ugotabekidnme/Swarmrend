@@ -6,6 +6,7 @@ import sys,os,re,json,hashlib,shutil
 src,music,out=sys.argv[1:4];W=os.path.dirname(os.path.abspath(__file__))
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'/music');os.makedirs(out+'/fonts')
 s=open(src,encoding='utf-8').read()
+if '<meta charset' not in s:s='<meta charset="utf-8">\n'+s   # without this Electron reads the file as Windows-1252 and garbles emoji
 def R(a,b):
     global s
     assert s.count(a)==1,a;s=s.replace(a,b)
