@@ -1202,8 +1202,8 @@ setTimeout(function(){var s=document.getElementById('splash');if(s&&!window.__sp
     <div class="rep setBody">
       <div data-sp="audio"><h3>Audio</h3>
         <div class="soundbox setSound">
-      <div class="vrow"><button id="muteBtn2" class="ghost" aria-pressed="true">SFX</button><input type="range" id="sfxVol2" min="0" max="100" step="5" value="100" aria-label="Sound effects volume"><span id="sfxVol2V">100%</span></div>
-      <div class="vrow"><button id="musicBtn2" class="ghost" aria-pressed="true">Music</button><input type="range" id="musVol2" min="0" max="100" step="5" value="100" aria-label="Music volume"><span id="musVol2V">100%</span></div>
+      <div class="vrow"><button id="muteBtn2" class="ghost" aria-pressed="true">SFX</button><input type="range" id="sfxVol2" min="0" max="100" step="5" value="20" aria-label="Sound effects volume"><span id="sfxVol2V">20%</span></div>
+      <div class="vrow"><button id="musicBtn2" class="ghost" aria-pressed="true">Music</button><input type="range" id="musVol2" min="0" max="100" step="5" value="20" aria-label="Music volume"><span id="musVol2V">20%</span></div>
     </div>
       </div>
       <div data-sp="acct" hidden><h3>Account</h3><div id="acctBox"></div></div>
@@ -1250,8 +1250,8 @@ setTimeout(function(){var s=document.getElementById('splash');if(s&&!window.__sp
     <div class="btnrow" hidden><button id="gfxBtn" class="ghost">Graphics: Auto</button><button id="fpsBtn" class="ghost">FPS: off</button></div>
     <div class="btnrow" hidden><button id="dmgBtn" class="ghost">Damage numbers: All</button></div>
     <div class="soundbox" hidden>
-      <div class="vrow"><button id="muteBtn" class="ghost" aria-pressed="true">SFX</button><input type="range" id="sfxVol" min="0" max="100" step="5" value="100" aria-label="Sound effects volume"><span id="sfxVolV">100%</span></div>
-      <div class="vrow"><button id="musicBtn" class="ghost" aria-pressed="true">Music</button><input type="range" id="musVol" min="0" max="100" step="5" value="100" aria-label="Music volume"><span id="musVolV">100%</span></div>
+      <div class="vrow"><button id="muteBtn" class="ghost" aria-pressed="true">SFX</button><input type="range" id="sfxVol" min="0" max="100" step="5" value="20" aria-label="Sound effects volume"><span id="sfxVolV">20%</span></div>
+      <div class="vrow"><button id="musicBtn" class="ghost" aria-pressed="true">Music</button><input type="range" id="musVol" min="0" max="100" step="5" value="20" aria-label="Music volume"><span id="musVolV">20%</span></div>
     </div>
   </div>
 </div>
@@ -1299,9 +1299,10 @@ const cv=$('c'),ov=$('ov'),oc=ov.getContext('2d');
    as the run intensifies, and gets muffled behind menus. Effects are panned by where they happen. */
 const SFX=(()=>{
   let ac=null,master,sfxBus,musBus,musLP,musDist,noiseBuf,voices=0,sfxV=0,cur=null,pans=null,winT=0,winN=0;const last={};
-  let sfxOff=false,musOff=false,sfxLvl=1,musLvl=1;
+  const VOL_DEFAULT=.2;   /* 3.71 new players start at 20% sound and music; after that, whatever they set is remembered */
+  let sfxOff=false,musOff=false,sfxLvl=VOL_DEFAULT,musLvl=VOL_DEFAULT;
   try{sfxOff=localStorage.getItem('sb_mute')==='1';musOff=localStorage.getItem('sb_music')==='0';const v=JSON.parse(localStorage.getItem('sb_vol')||'null');if(v){sfxLvl=+v.s;musLvl=+v.m}}catch(_){}
-  if(!(sfxLvl>=0))sfxLvl=1;if(!(musLvl>=0))musLvl=1;
+  if(!(sfxLvl>=0))sfxLvl=VOL_DEFAULT;if(!(musLvl>=0))musLvl=VOL_DEFAULT;
   const SFXV=2.4,MUSV=1.15;
   function init(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     try{try{ac=new AC({latencyHint:'balanced'})}catch(_){ac=new AC()}master=ac.createGain();master.gain.value=1;
@@ -1523,7 +1524,7 @@ const SFX=(()=>{
   let rainS=null,rainG=null;function rain(on){init();if(!ac)return;const t=ac.currentTime;
     if(on&&!rainS&&!sfxOff){rainS=ac.createBufferSource();rainS.buffer=noiseBuf;rainS.loop=true;const hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=3200;rainG=ac.createGain();rainG.gain.setValueAtTime(0,t);rainG.gain.linearRampToValueAtTime(.012,t+3);  /* 3.49: a soft hiss under everything, not a roar */rainS.connect(hp);hp.connect(lp);lp.connect(rainG);rainG.connect(sfxBus);rainS.start(t)}
     else if(!on&&rainS){try{rainG.gain.cancelScheduledValues(t);rainG.gain.setValueAtTime(rainG.gain.value,t);rainG.gain.linearRampToValueAtTime(0,t+2.5);rainS.stop(t+2.6)}catch(_){}rainS=rainG=null}}
-  return {rotSet:()=>{if(fmCur&&FM[fmCur].full&&ac)fmOff=FM[fmCur].buf.duration-XF-.4-(ac.currentTime-fmT0)},dbg:()=>({rot:[runCur,runN,runSeq.join('/'),lateDone],theme,themeNext,pick:fmPick(),cur:fmCur,hold:holdT>performance.now(),want,buf:Object.keys(FM).filter(k=>FM[k].buf),fail:Object.keys(FM).filter(k=>FM[k].fail)}),raw:()=>{init();return ac&&sfxBus?{ac,bus:sfxBus,noise:noiseBuf,mus:musBus}:null},setTheme,setLate,sting,stingStop,deathHit,rain,dip,preload,shuffleMeadow,songName,tint,play,resume,scene,setSfx,setMusic,setLevels,sfxOff:()=>sfxOff,musOff:()=>musOff,levels:()=>[sfxLvl,musLvl]};
+  return {rotSet:()=>{if(fmCur&&FM[fmCur].full&&ac)fmOff=FM[fmCur].buf.duration-XF-.4-(ac.currentTime-fmT0)},dbg:()=>({rot:[runCur,runN,runSeq.join('/'),lateDone],theme,themeNext,pick:fmPick(),cur:fmCur,hold:holdT>performance.now(),want,buf:Object.keys(FM).filter(k=>FM[k].buf),fail:Object.keys(FM).filter(k=>FM[k].fail)}),raw:()=>{init();return ac&&sfxBus?{ac,bus:sfxBus,noise:noiseBuf,mus:musBus}:null},setTheme,setLate,sting,stingStop,deathHit,rain,dip,preload,shuffleMeadow,songName,tint,play,resume,scene,setSfx,setMusic,setLevels,sfxOff:()=>sfxOff,musOff:()=>musOff,saveVol,levels:()=>[sfxLvl,musLvl]};
 })();
 function syncSound(){
   for(const id of ['muteBtn','muteBtn2']){const b=$(id);b.textContent='SFX';b.setAttribute('aria-label',SFX.sfxOff()?'Sound effects off':'Sound effects on');b.setAttribute('aria-pressed',SFX.sfxOff()?'false':'true')}
@@ -10098,7 +10099,7 @@ function tutDraw(){const T=G&&G.train;if(!T||!T.z||!T.tg)return;const tg=T.tg,a=
   oc.restore()}
 /* ---------- flow ---------- */
 const PK_IDS=['formPick','shrinePick','levelup','itemPick'];
-function resume(){if(!G)return;{const T=$('tip');if(T)T.hidden=true}if(G.pkHid){const L=G.pkHid;G.pkHid=null;$('paused').hidden=true;for(const id of L)$(id).hidden=false;if(NET.on&&!G.ended)running=true;return}  // 1.53: back to the pick that was open when you paused
+function resume(){try{SFX.saveVol()}catch(_){}if(!G)return;{const T=$('tip');if(T)T.hidden=true}if(G.pkHid){const L=G.pkHid;G.pkHid=null;$('paused').hidden=true;for(const id of L)$(id).hidden=false;if(NET.on&&!G.ended)running=true;return}  // 1.53: back to the pick that was open when you paused
   const blocked=G.cine||!$('formPick').hidden||!$('shrinePick').hidden||!$('levelup').hidden||!$('over').hidden||!$('itemPick').hidden||!$('victory').hidden;
   $('paused').hidden=true;if(blocked){if(NET.on&&!G.ended&&$('over').hidden)running=true;return}  // a pick that popped up behind the menu: close the menu and show it
   running=true;last=performance.now();}
@@ -11015,7 +11016,7 @@ dvOn('dvReset',()=>{if(Date.now()-DEV.resetArm>3000){DEV.resetArm=Date.now();$('
 addEventListener('keydown',e=>{if(e.key==='`'||e.key==='F2'){e.preventDefault();devToggle()}});
 
 /* ---------- beta testing: version tag, error log, feedback report. Tap the version tag 7 times to turn dev tools on or off ---------- */
-const BUILD={ver:'3.70 beta',code:391};
+const BUILD={ver:'3.71 beta',code:392};
 $('verTag').textContent='Beta '+BUILD.ver.replace(' beta','')+' · build '+BUILD.code;
 const ERRS=[];addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+(e.lineno||'?'));if(ERRS.length>5)ERRS.shift()});
 addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+(e.reason&&e.reason.message||e.reason));if(ERRS.length>5)ERRS.shift()});
@@ -11177,7 +11178,7 @@ function setTab(t){if(!document.querySelector('[data-sp="'+t+'"]'))t='audio';KEY
   for(const d of document.querySelectorAll('[data-sp]'))d.hidden=d.dataset.sp!==t;hudPreview(t==='hud')}
 try{for(const b of document.querySelectorAll('.setTabs button'))b.onclick=()=>{setTab(b.dataset.st);SFX.play('click')};}catch(_){}
 function openSettings(){setFrom=G&&!G.ended&&!$('paused').hidden?'pause':'title';renderAccount();syncGfxBtn();syncTut();$('tutMsg').textContent='';setTab(SET_TAB);$('settings').hidden=false;if(setFrom==='pause')$('paused').hidden=true;else $('start').hidden=true}
-function closeSettings(){hudPreview(false);$('settings').hidden=true;if(setFrom==='pause'){$('paused').hidden=false;renderStatSheet();$('resumeBtn').focus()}else $('start').hidden=false}
+function closeSettings(){try{SFX.saveVol()}catch(_){}hudPreview(false);$('settings').hidden=true;if(setFrom==='pause'){$('paused').hidden=false;renderStatSheet();$('resumeBtn').focus()}else $('start').hidden=false}
 $('setBtn').onclick=openSettings;$('pSetBtn').onclick=openSettings;$('setBack').onclick=closeSettings;
 /* ---------- HUD scale: per device ---------- */
 const HUD_EL=[['all','Everything'],['bars','Health & XP'],['time','Timer & pause'],['btns','Action buttons'],['kit','Ability icons'],['pop','Pop-ups'],['boss','Boss bar'],['party','Party frame']];
