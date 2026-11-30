@@ -8236,6 +8236,14 @@ function turboOv(k){const o=$('benchLoad');if(!o)return;if(o.hidden){o.hidden=fa
   $('blState').textContent=BENCH.paused?'Paused':'Running';o.classList.toggle('paused',!!BENCH.paused);$('blSpd').textContent=BENCH.paused?'Speed: paused':'Speed: '+Math.round(x)+'× real time'}
 /* pause: no game steps run and the benchmark's clocks stop too, so a time budget isn't eaten while paused */
 function benchPauseTick(dt){if(!BENCH.paused)return;const ms=dt*1000;BENCH.tStart+=ms;BENCH.t0+=ms}
+/* 3.86 SwarmBench: a tiny hook so the command-line runner (swarmbench.bat) can start Turbo benchmarks in hidden copies of the game and read
+   the results. It only drives the normal benchmark (no rewards, nothing uploaded, not ranked). */
+window.SwarmBench={info:()=>({version:BUILD.ver,code:BUILD.code}),heroes:()=>ORDER.map(k=>({key:k,name:(CINFO[k]||{}).name||k})),
+  ready:()=>!!window.__splDone&&uiMode!=='game',
+  start(o){o=o||{};if(BENCH.on||(G&&!G.ended&&running))return 'busy';const L=o.heroes==='all'||!o.heroes?ORDER.slice():o.heroes.filter(k=>ORDER.includes(k));if(!L.length)return 'no heroes';
+    benchLenI=Math.max(0,Math.min(2,o.len|0));benchSpdI=3;benchRunsN=Math.max(1,o.runs|0||1);benchTimeM=0;try{SAVE.trained=1;SAVE.tut=false}catch(_){}benchStart(L);return 'ok'},
+  status:()=>({on:!!BENCH.on,done:(BENCH.rep||[]).length,n:BENCH.n||0,cur:BENCH.cur||null,t:G?G.t:0,len:BENCH.len||0,steps:BENCH.tSteps||0}),
+  results:()=>(BENCH.rep||[]).map(q=>({c:q.c,name:(CINFO[q.c]||{}).name||q.c,t:q.t,lvl:q.lvl,k:q.k,b:q.b,d:q.d,why:q.why,r:q.r}))};
 function turboOff(){const o=$('benchLoad');if(o){o.hidden=true;o.classList.remove('paused')}BENCH.paused=0}
 function benchStart(list){const unl=benchRunsN===0&&benchTimeM>0,N=unl?500:Math.max(1,benchRunsN);BENCH.runs=N;BENCH.unl=unl;BENCH.budget=benchTimeM*60000;BENCH.cut=0;BENCH.q=[];for(let r=0;r<N;r++)for(const c of list)BENCH.q.push(c);BENCH.n=BENCH.q.length;list=BENCH.q.slice();BENCH.rep=[];BENCH.len=BENCH_LENS[benchLenI][0];BENCH.all=list.length>1;BENCH.tStart=performance.now();for(const o of document.querySelectorAll('.overlay'))o.hidden=true;benchNext()}
 function benchNext(){const c=BENCH.q.shift();if(!c){benchFinish();return}BENCH.on=1;BENCH.cur=c;BENCH.deaths=[];BENCH.t0=performance.now();BENCH.spd=BENCH_SPDS[benchSpdI]||16;BENCH.turbo=!BENCH_SPDS[benchSpdI];BENCH.tSteps=0;BENCH.slow=0;BENCH.fr=0;BENCH.frN=0;BENCH.minF=999;
@@ -11325,7 +11333,7 @@ dvOn('dvReset',()=>{if(Date.now()-DEV.resetArm>3000){DEV.resetArm=Date.now();$('
 addEventListener('keydown',e=>{if(e.key==='`'||e.key==='F2'){e.preventDefault();devToggle()}});
 
 /* ---------- beta testing: version tag, error log, feedback report. Tap the version tag 7 times to turn dev tools on or off ---------- */
-const BUILD={ver:'3.85 beta',code:406};
+const BUILD={ver:'3.86 beta',code:407};
 $('verTag').textContent='Beta '+BUILD.ver.replace(' beta','')+' · build '+BUILD.code;
 const ERRS=[];addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+(e.lineno||'?'));if(ERRS.length>5)ERRS.shift()});
 addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+(e.reason&&e.reason.message||e.reason));if(ERRS.length>5)ERRS.shift()});

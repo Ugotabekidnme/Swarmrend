@@ -1,6 +1,6 @@
 {
- "ver": "3.85 beta",
- "code": 406,
+ "ver": "3.86 beta",
+ "code": 407,
  "files": [
   {
    "p": "fonts/fonts.css",
@@ -29,8 +29,8 @@
   },
   {
    "p": "index.html",
-   "h": "64e8a8cf6f2c17e330884e096147923c23a9351b80e018465b5cf1bcf9a2151d",
-   "s": 2091976
+   "h": "72913f5792c43b55ca39bddf3103a7be606f86f4eaa7135c175cc6ac9fd93365",
+   "s": 2093037
   },
   {
    "p": "music/03_menu.mp3",
