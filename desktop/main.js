@@ -3,7 +3,7 @@
    If the player is offline or the server is down, the last installed version plays instead.
    STEAM MODE (config.steam, or launched by Steam): Steam delivers updates, so the self-updater is skipped and the bundled game runs.
    SAVES: the game's progress is mirrored to a real file (userData/save/swarmrend-save.json) so it can be backed up and synced by Steam Cloud. */
-const {app,BrowserWindow,protocol,net,ipcMain,shell}=require('electron');
+const {app,BrowserWindow,protocol,net,ipcMain,shell,dialog}=require('electron');
 const path=require('path'),fs=require('fs'),crypto=require('crypto'),{pathToFileURL}=require('url');
 
 const CFG=JSON.parse(fs.readFileSync(path.join(__dirname,'config.json'),'utf8'));   // {base:'https://<user>.github.io/swarmrend/'}
@@ -13,6 +13,28 @@ const LIVE=()=>path.join(app.getPath('userData'),'game');                       
 const CHECK_TIMEOUT=6000;
 const STEAM=!!CFG.steam||!!process.env.SteamAppId||!!process.env.SteamGameId||process.argv.includes('--steam');
 const SAVE_DIR=()=>path.join(app.getPath('userData'),'save'),SAVE_FILE=()=>path.join(SAVE_DIR(),'swarmrend-save.json');
+
+/* GRAPHICS BACKEND (F10): Auto, DirectX 11 (Windows), Vulkan or OpenGL. The game itself still draws with WebGL; this picks what
+   the app turns WebGL into. A new choice gets one trial launch: if the game can't start with it, the app goes back to Auto. */
+const GFX_FILE=()=>path.join(app.getPath('userData'),'graphics.json');
+const GFX_NAMES={auto:'Auto',directx:'DirectX 11',vulkan:'Vulkan',opengl:'OpenGL'};
+function gfxRead(){try{return JSON.parse(fs.readFileSync(GFX_FILE(),'utf8'))}catch(_){return {backend:'auto'}}}
+function gfxWrite(o){try{fs.mkdirSync(path.dirname(GFX_FILE()),{recursive:true});fs.writeFileSync(GFX_FILE(),JSON.stringify(o))}catch(_){}}
+let GFXP=gfxRead();
+if(GFXP.backend!=='auto'&&!GFXP.ok&&(GFXP.tries||0)>=1){GFXP={backend:'auto',failed:GFXP.backend};gfxWrite(GFXP)}   // last trial never got the game running: back to Auto
+if(GFXP.backend!=='auto'&&!GFXP.ok){GFXP.tries=(GFXP.tries||0)+1;gfxWrite(GFXP)}
+{const b=GFXP.backend;if(b==='vulkan'){app.commandLine.appendSwitch('use-angle','vulkan');app.commandLine.appendSwitch('enable-features','Vulkan')}
+  else if(b==='directx'&&process.platform==='win32')app.commandLine.appendSwitch('use-angle','d3d11');
+  else if(b==='opengl')app.commandLine.appendSwitch('use-angle','gl')}
+async function gfxConfirm(win){if(GFXP.backend==='auto'||GFXP.ok)return;let ok=false;
+  try{const r=await win.webContents.executeJavaScript("(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return '';const x=g.getExtension('WEBGL_debug_renderer_info');return x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'webgl'}catch(_){return ''}})()");
+    ok=!!r&&!/swiftshader|llvmpipe|software/i.test(r);if(process.env.SWR_TEST)console.log('SWR_GFX '+GFXP.backend+' renderer='+r+' ok='+ok);/* a software fallback counts as not working */}catch(_){}
+  if(ok){GFXP.ok=true;gfxWrite(GFXP)}else{gfxWrite({backend:'auto',failed:GFXP.backend});app.relaunch();win._saved=1;app.exit(0)}}
+async function gfxMenu(win){const opts=['auto',...(process.platform==='win32'?['directx']:[]),'vulkan','opengl'];
+  const r=await dialog.showMessageBox(win,{type:'question',title:'Swarmrend · Graphics',message:'Graphics backend',
+    detail:'Now using: '+GFX_NAMES[GFXP.backend]+'\n\nVulkan can run faster on some PCs (often AMD graphics, Linux and Steam Deck) and slower on others. Try it, then compare the FPS counter.\n\nIf the game cannot start with your choice, Swarmrend switches back to Auto by itself.\n\nChanging restarts the game. Your progress is saved first.',
+    buttons:[...opts.map(o=>GFX_NAMES[o]+(o==='auto'?' (recommended)':'')+(o===GFXP.backend?'  ✓':'')),'Cancel'],cancelId:opts.length,defaultId:opts.indexOf(GFXP.backend),noLink:true});
+  const pick=opts[r.response];if(!pick||pick===GFXP.backend)return;gfxWrite({backend:pick,tries:0,ok:pick==='auto'});app.relaunch();win.close()}
 
 protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true}}]);
 if(!app.requestSingleInstanceLock())app.quit();
@@ -60,12 +82,13 @@ app.whenReady().then(async()=>{
   win.setMenu(null);
   win.on('close',e=>{if(win._saved)return;e.preventDefault();win._saved=1;try{win.webContents.send('save-now')}catch(_){}setTimeout(()=>win.close(),500)});   // last save before quitting
   win.webContents.setWindowOpenHandler(({url})=>{if(/^https?:/.test(url))shell.openExternal(url);return {action:'deny'}});
-  win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault()}});
+  win.webContents.on('before-input-event',(e,i)=>{if(i.type!=='keyDown')return;if(i.key==='F11'){win.setFullScreen(!win.isFullScreen());e.preventDefault()}else if(i.key==='F10'){e.preventDefault();gfxMenu(win)}});
   await win.loadFile(path.join(__dirname,'launcher.html'));win.maximize();win.show();
-  const say=(t,p)=>{try{win.webContents.send('upd',{t,p})}catch(_){}};
+  const gtxt='Graphics: '+GFX_NAMES[GFXP.backend]+(GFXP.failed?' ('+GFX_NAMES[GFXP.failed]+' did not work on this PC)':'')+' · F10 to change';
+  const say=(t,p)=>{try{win.webContents.send('upd',{t,p,g:gtxt})}catch(_){}};
   const t0=Date.now();if(STEAM)say('Starting…',1);else await update(say);
   await new Promise(r=>setTimeout(r,Math.max(0,900-(Date.now()-t0))));   // let the player read the status for a moment
-  win.loadURL('app://game/index.html');
+  win.loadURL('app://game/index.html');win.webContents.once('did-finish-load',()=>setTimeout(()=>gfxConfirm(win),2500));
   if(process.env.SWR_TEST)win.webContents.once('did-finish-load',()=>setTimeout(async()=>{let r;try{r=await win.webContents.executeJavaScript("({ver:(document.documentElement.innerHTML.match(/BUILD=\\{ver:'([^']+)'/)||[])[1],three:typeof THREE,peer:typeof Peer,font:document.fonts.check('20px \"Lilita One\"'),title:document.title,probe:(()=>{try{return eval(process_env_js)}catch(e){return String(e)}})()})".replace('process_env_js',JSON.stringify(process.env.SWR_JS||'null')))}catch(e){r=String(e)}console.log('SWR_RESULT '+JSON.stringify(r));app.quit()},5000));
 });
 app.on('second-instance',()=>{const w=BrowserWindow.getAllWindows()[0];if(w){if(w.isMinimized())w.restore();w.focus()}});
