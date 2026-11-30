@@ -131,6 +131,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;width:10
 .bar i{position:absolute;inset:0 auto 0 0;width:0;display:block}
 #hpFill{background:var(--hp);box-shadow:inset 0 4px 0 rgba(255,255,255,.3)}
 #xpFill{background:var(--xp);box-shadow:inset 0 4px 0 rgba(255,255,255,.3)}
+.resBar{height:9px!important;margin-top:2px}.resBar i{background:var(--rc,#c8b0ff)!important;box-shadow:0 0 8px var(--rc,#c8b0ff)}.resBar span{font-size:8px!important;line-height:9px!important;letter-spacing:.06em}.resBar.full i{animation:resPulse .5s ease-in-out infinite alternate}@keyframes resPulse{from{filter:brightness(1)}to{filter:brightness(1.9)}}
 .bar span{position:absolute;inset:0;font:900 11px/12px var(--body);text-align:center;color:var(--white);text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink)}
 .meta{display:grid;gap:3px;text-align:right;font-variant-numeric:tabular-nums;min-width:0;flex:0 0 auto;width:9rem;overflow:hidden;box-sizing:border-box;padding:6px 10px 7px;border-radius:12px;background:linear-gradient(180deg,rgba(22,16,40,.42),rgba(10,8,22,.28));border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .meta #fpsTag{font:800 11px/1 var(--body);letter-spacing:.05em;opacity:.85;display:flex;justify-content:flex-end;align-items:center;gap:5px;padding-top:3px;border-top:1px solid rgba(255,255,255,.12)}
@@ -937,6 +938,7 @@ setTimeout(function(){var s=document.getElementById('splash');if(s&&!window.__sp
     <div class="bars">
       <div class="bar hpBar"><i id="hpFill"></i><span id="hpText">100 / 100</span></div>
       <div class="bar xpBar"><i id="xpFill"></i><span id="xpText">Level 1</span></div>
+      <div class="bar resBar" id="resBar" hidden title="Resonance: when full, your Element Pact reaction is ready"><i id="resFill"></i><span id="resText"></span></div>
       <div id="buffs" class="out"></div>
       <div id="arts" hidden><div class="qtxt" id="artsT"></div><div class="qbar"><i id="artsFill"></i></div></div>
       <div id="quest" hidden><div class="qtxt" id="qText"></div><div class="qbar"><i id="qFill"></i></div></div>
@@ -1668,8 +1670,8 @@ const PP_BRIGHT=new THREE.ShaderMaterial({uniforms:{t:{value:null},px:{value:new
   fragmentShader:'uniform sampler2D t;uniform vec2 px;varying vec2 vUv;vec3 pick(vec2 o){vec3 c=texture2D(t,vUv+o*px).rgb;float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float s=mx>0.001?(mx-mn)/mx:0.;float l=dot(c,vec3(.299,.587,.114));return c*smoothstep(.93,1.,mx)*smoothstep(.5,.8,s)*smoothstep(.5,.75,l);}void main(){gl_FragColor=vec4((pick(vec2(-1.,-1.))+pick(vec2(1.,-1.))+pick(vec2(-1.,1.))+pick(vec2(1.,1.)))*.25,1.);}'});
 const PP_BLUR=new THREE.ShaderMaterial({uniforms:{t:{value:null},d:{value:new THREE.Vector2()}},vertexShader:PP_VS,depthTest:false,depthWrite:false,
   fragmentShader:'uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.23).rgb+texture2D(t,vUv-d*3.23).rgb)*.07;gl_FragColor=vec4(c,1.);}'});
-const PP_COMP=new THREE.ShaderMaterial({uniforms:{dim:{value:0},ts:{value:null},tb:{value:null},bk:{value:0},lift:{value:PP.lift},gain:{value:PP.gain},sat:{value:1},con:{value:1},vig:{value:.15},edes:{value:0},hurt:{value:0},asp:{value:1}},vertexShader:PP_VS,depthTest:false,depthWrite:false,
-  fragmentShader:'uniform sampler2D ts;uniform sampler2D tb;uniform float bk,sat,con,vig,hurt,asp,dim,edes;uniform vec3 lift,gain;varying vec2 vUv;void main(){vec3 c=texture2D(ts,vUv).rgb;if(bk>0.)c+=texture2D(tb,vUv).rgb*bk;c=c*gain+lift*(1.-c);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;vec2 q=(vUv-.5)*vec2(asp,1.);float e=smoothstep(.35,1.05,length(q)*1.25);c*=1.-vig*e;float le=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(le),edes*e);c*=1.-dim*(.14+.34*e);c=mix(c,c*vec3(1.,.42,.4)+vec3(.22,0.,0.),hurt*e);gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});
+const PP_COMP=new THREE.ShaderMaterial({uniforms:{dim:{value:0},foc:{value:0},ts:{value:null},tb:{value:null},bk:{value:0},lift:{value:PP.lift},gain:{value:PP.gain},sat:{value:1},con:{value:1},vig:{value:.15},edes:{value:0},hurt:{value:0},asp:{value:1}},vertexShader:PP_VS,depthTest:false,depthWrite:false,
+  fragmentShader:'uniform sampler2D ts;uniform sampler2D tb;uniform float bk,sat,con,vig,hurt,asp,dim,edes,foc;uniform vec3 lift,gain;varying vec2 vUv;void main(){vec3 c=texture2D(ts,vUv).rgb;if(bk>0.)c+=texture2D(tb,vUv).rgb*bk;c=c*gain+lift*(1.-c);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;vec2 q=(vUv-.5)*vec2(asp,1.);float e=smoothstep(.35,1.05,length(q)*1.25);c*=1.-vig*e;float le=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(le),edes*e);float lf=dot(c,vec3(.299,.587,.114));c=mix(mix(c,vec3(lf),.8*foc)*(1.-.55*foc),c,smoothstep(.5,.85,lf)*min(1.,foc*4.));c*=1.-dim*(.14+.34*e);c=mix(c,c*vec3(1.,.42,.4)+vec3(.22,0.,0.),hurt*e);gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});
 const PP_QUAD=new THREE.Mesh(new THREE.PlaneGeometry(2,2),PP_COMP);PP_QUAD.frustumCulled=false;PP.sc.add(PP_QUAD);
 /* the grade per biome: [lift rgb, gain rgb, saturation, contrast]. Lift tints the shadows, gain the light */
 const PP_BIO=[[[.008,.004,.024],[1.0,.99,.95],1.06,1.1],   // Greenmeadow: warm sun, cool violet shade
@@ -1700,7 +1702,7 @@ function postRender(sc,cam){try{occTick(cam)}catch(_){}if(MOBILE){SHF^=1;R.shado
     const bloom=k==='high';if(bloom){R.shadowMap.autoUpdate=false;PP_BRIGHT.uniforms.t.value=PP.rt.texture;PP_BRIGHT.uniforms.px.value.set(1/PP.w,1/PP.h);ppPass(PP_BRIGHT,PP.b1);
       PP_BLUR.uniforms.t.value=PP.b1.texture;PP_BLUR.uniforms.d.value.set(1/PP.b1.width,0);ppPass(PP_BLUR,PP.b2);
       PP_BLUR.uniforms.t.value=PP.b2.texture;PP_BLUR.uniforms.d.value.set(0,1/PP.b1.height);ppPass(PP_BLUR,PP.b1);R.shadowMap.autoUpdate=sh}
-    const U=PP_COMP.uniforms;U.ts.value=PP.rt.texture;U.tb.value=PP.b1.texture;U.bk.value=bloom?.38:0;U.sat.value=PP.sat;U.con.value=PP.con;U.vig.value=(lookDark()?.32:.18)+(G&&!G.ended?.16*DENS:0);U.edes.value=G&&!G.ended?.38*DENS:0;U.hurt.value=Math.max(0,PP.hurt);PP.dim=Math.max(0,(PP.dim||0)-dt*1.6);U.dim.value=PP.dim;U.asp.value=PP.w/PP.h;
+    const U=PP_COMP.uniforms;U.ts.value=PP.rt.texture;U.tb.value=PP.b1.texture;U.bk.value=bloom?.38:0;U.sat.value=PP.sat;U.con.value=PP.con;U.vig.value=(lookDark()?.32:.18)+(G&&!G.ended?.16*DENS:0);U.edes.value=G&&!G.ended?.38*DENS:0;U.hurt.value=Math.max(0,PP.hurt);PP.dim=Math.max(0,(PP.dim||0)-dt*1.6);U.dim.value=PP.dim;PP.foc=Math.max(0,(PP.foc||0)-dt*1.1);U.foc.value=Math.min(1,PP.foc);U.asp.value=PP.w/PP.h;
     R.shadowMap.autoUpdate=false;ppPass(PP_COMP,null);R.shadowMap.autoUpdate=sh}
   catch(e){PP.fail=1;try{R.setRenderTarget(null)}catch(_){}console.error('look pass off',e);R.render(sc,cam)}}
 function resize(){
@@ -3920,19 +3922,19 @@ Object.assign(ITEMS,{
   prismheart:{r:2,name:'Prism Heart',desc:'Every crystal you collect fires a bolt of lightning at the nearest enemy. Hunt for crystals.',onGem:n=>{if(G.it.phc>0)return;G.it.phc=.06;const p=G.p,t=pickTargets(420,1)[0];if(!t)return;lightning(p.x,p.y,40,t.x,t.y,30,0xb98cff);hit(t,(22+plv()*3.5)*n,'#d6b8ff')},tick:(n,dt)=>{if(G.it.phc>0)G.it.phc-=dt}}
 });
 /* 1.79 runes: any hero can bring extra elements. Keyword items build on reactions */
-function runeFn(el,stat){return (s,p)=>{hintOnce('rune','Runes','Runes give your hits a chance to carry another element, so you can set up reactions on any hero. Two different Runes also craft keyword items.','#c8b0ff');G.elInf=G.elInf||{};G.elInf[el]=Math.min(1,(G.elInf[el]||0)+.2);stat(s,p)}}
+function runeFn(el,stat){return (s,p)=>{hintOnce('rune','Runes','A Rune fills your Element Pact\'s Resonance 15% faster when its element is part of your pact. Two different Runes also craft keyword items.','#c8b0ff');G.runeEl=G.runeEl||{};G.runeEl[el]=(G.runeEl[el]||0)+1;stat(s,p)}}
 Object.assign(ITEMS,{
-  runeFire:{r:0,comp:1,name:'Ember Rune',desc:'20% of your hits also count as Fire (sets up reactions) · +3% damage',fn:runeFn('fire',s=>{s.dmg+=.03})},
-  runeFrost:{r:0,comp:1,name:'Rime Rune',desc:'20% of your hits also count as Frost (sets up reactions) · +3% area',fn:runeFn('frost',s=>{s.area=Math.min(2.5,s.area+.03)})},
-  runeStorm:{r:0,comp:1,name:'Storm Rune',desc:'20% of your hits also count as Lightning (sets up reactions) · +3% attack speed',fn:runeFn('lightning',s=>{s.as=Math.min(2.5,s.as+.03)})},
-  runeVoid:{r:0,comp:1,name:'Void Rune',desc:'20% of your hits also count as Void (sets up reactions) · +3% crit chance',fn:runeFn('void',s=>{s.crit+=.03})},
-  runeWild:{r:0,comp:1,name:'Thorn Rune',desc:'20% of your hits also count as Nature (sets up reactions) · +10 max health',fn:runeFn('nature',(s,p)=>{p.maxHp+=10;p.hp+=10})},
-  runeHoly:{r:0,comp:1,name:'Dawn Rune',desc:'20% of your hits also count as Holy (sets up reactions) · +0.3 health per second',fn:runeFn('holy',s=>{s.regen=Math.min(8,s.regen+.3)})},
-  catalyst:{r:1,name:"Alchemist's Catalyst",desc:'Elemental reactions deal +30% damage (stacks up to 4)',fn:()=>{}},
-  chainrx:{r:1,name:'Chain Reaction',desc:'Reactions have a 30% chance to go off again on a nearby enemy',fn:()=>{}},
-  elemcore:{r:1,name:'Elemental Core',desc:'Every reaction you trigger charges your Unleash by 25%',fn:()=>{}},
-  transmuter:{r:1,name:"Transmuter's Ring",desc:'Reactions heal you for 20% of your max health',fn:()=>{}},
-  elemlord:{r:2,name:'Avatar of the Elements',desc:'Every rune element applies on every hit, reactions deal +50% damage, and reactions can happen twice as often',fn:()=>{}}});
+  runeFire:{r:0,comp:1,name:'Ember Rune',desc:'Resonance fills 15% faster if Fire is in your Element Pact · +3% damage',fn:runeFn('fire',s=>{s.dmg+=.03})},
+  runeFrost:{r:0,comp:1,name:'Rime Rune',desc:'Resonance fills 15% faster if Frost is in your Element Pact · +3% area',fn:runeFn('frost',s=>{s.area=Math.min(2.5,s.area+.03)})},
+  runeStorm:{r:0,comp:1,name:'Storm Rune',desc:'Resonance fills 15% faster if Lightning is in your Element Pact · +3% attack speed',fn:runeFn('lightning',s=>{s.as=Math.min(2.5,s.as+.03)})},
+  runeVoid:{r:0,comp:1,name:'Void Rune',desc:'Resonance fills 15% faster if Void is in your Element Pact · +3% crit chance',fn:runeFn('void',s=>{s.crit+=.03})},
+  runeWild:{r:0,comp:1,name:'Thorn Rune',desc:'Resonance fills 15% faster if Nature is in your Element Pact · +10 max health',fn:runeFn('nature',(s,p)=>{p.maxHp+=10;p.hp+=10})},
+  runeHoly:{r:0,comp:1,name:'Dawn Rune',desc:'Resonance fills 15% faster if Holy is in your Element Pact · +0.3 health per second',fn:runeFn('holy',s=>{s.regen=Math.min(8,s.regen+.3)})},
+  catalyst:{r:1,name:"Alchemist's Catalyst",desc:'Your Element Pact reaction deals +30% damage (stacks up to 4)',fn:()=>{}},
+  chainrx:{r:1,name:'Chain Reaction',desc:'After your Pact reaction, 30% chance your Resonance refills halfway',fn:()=>{}},
+  elemcore:{r:1,name:'Elemental Core',desc:'Your Pact reaction charges your Unleash by 25%',fn:()=>{}},
+  transmuter:{r:1,name:"Transmuter's Ring",desc:'Your Pact reaction heals you for 20% of your max health',fn:()=>{}},
+  elemlord:{r:2,name:'Avatar of the Elements',desc:'Resonance fills twice as fast and your Pact reaction deals +50% damage',fn:()=>{}}});
 /* 1.77 hell items: they only drop while the world burns */
 Object.assign(ITEMS,{
   hellshard:{r:0,comp:1,hell:1,name:'Hellshard',desc:'Hell only. +5% damage, +5% area',fn:s=>{s.dmg+=.05;s.area=Math.min(2.5,s.area+.05)}},
@@ -4676,12 +4678,12 @@ const BOSSES={
     end:e=>{(e.rocks||[]).forEach(m=>scene.remove(m))}},
   queen:{type:'queen',name:'The Plague Queen',at:600,hp:9e5,touch:.25,
     hint:'Weave through her acid volleys and keep out of the green spore clouds.',
-    init:e=>{e.t1=1.5;e.t2=5;e.t3=8},
+    init:e=>{e.t1=3;e.t2=5;e.t3=8}  /* 3.74: first Acid Volley 1.5s -> 3s (no death before the fight starts) */,
     tick:(e,dt,ph)=>{
       const p=G.p;
       e.t1-=dt;if(e.t1<=0){e.t1=ph>=3?1.4:ph>=2?1.8:2.2;const n=ph>=3?9:ph>=2?7:5,base=Math.atan2(p.y-e.y,p.x-e.x),spread=.16;SFX.play('spit',0,e.x);e.pulse=.1;
-        for(let i=0;i<n;i++)eShoot('spit',e.x,e.y,40,base+(i-(n-1)/2)*spread,ph>=3?300:250,p.maxHp*.12,10,4);
-        if(ph>=3)G.echo.push({t:.5,fn:()=>{if(e.dead)return;const b2=Math.atan2(G.p.y-e.y,G.p.x-e.x);for(let i=0;i<n;i++)eShoot('spit',e.x,e.y,40,b2+(i-(n-1)/2)*spread+spread/2,280,G.p.maxHp*.12,10,4)}})}
+        for(let i=0;i<n;i++)eShoot('spit',e.x,e.y,40,base+(i-(n-1)/2)*spread,ph>=3?300:250,p.maxHp*.09,10,4);
+        if(ph>=3)G.echo.push({t:.5,fn:()=>{if(e.dead)return;const b2=Math.atan2(G.p.y-e.y,G.p.x-e.x);for(let i=0;i<n;i++)eShoot('spit',e.x,e.y,40,b2+(i-(n-1)/2)*spread+spread/2,280,G.p.maxHp*.09,10,4)}})}
       e.t2-=dt;if(e.t2<=0){e.t2=ph>=2?4.5:6;SFX.play('shadow',0,e.x);
         for(let i=0;i<(ph>=2?5:4);i++){const a=Math.random()*6.283,r=i?rnd(70,240):0,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;
           tele(x,y,75,1,0x9cff6b,o=>{hostileZone('spore',o.x,o.y,75,5,G.p.maxHp*.08);SFX.play('burst',0,o.x)})}}
@@ -6777,11 +6779,11 @@ const CLASSES={
   iron:{start:'cleave',pool:['cleave','slam','hurl','quake',...SHARED],
     base:{hp:125,spd:145,dmg:1.32,cd:1.05,pick:70,armor:.9,regen:.4,area:1.1,crit:.05,jump:400}},
   ranger:{start:'arrow',pool:['arrow','volley','wolves','traps',...SHARED],
-    base:{hp:92,spd:158,dmg:1.05,cd:1,pick:85,armor:1,regen:0,area:.95,crit:.1,jump:430}},
+    base:{hp:100,spd:158,dmg:1.05,cd:1,pick:85,armor:.9,regen:0,area:.95,crit:.1,jump:430}},
   paladin:{start:'smite',pool:['smite','consecrate','shield','hammer',...SHARED],
     base:{hp:115,spd:145,dmg:1,cd:1.05,pick:75,armor:.85,regen:.3,area:1.05,crit:.05,jump:400}},
   warlock:{start:'sbolt',pool:['sbolt','corrupt','drain','void',...SHARED],
-    base:{hp:80,spd:150,dmg:1.15,cd:1,pick:90,armor:1,regen:0,area:1.05,crit:.05,jump:410}},
+    base:{hp:88,spd:150,dmg:1.15,cd:1,pick:90,armor:.95,regen:0,area:1.05,crit:.05,jump:410}},
   rogue:{start:'knives',pool:['knives','star','poison','clone',...SHARED],
     base:{hp:76,spd:175,dmg:1.05,cd:.9,pick:85,armor:1,regen:0,area:.9,crit:.15,jump:450}},
   cinder:{start:'lash',pool:['lash','fwall','wisps','meteor',...SHARED],
@@ -6798,7 +6800,7 @@ const CLASSES={
 let G=null,running=false,last=0,cls='rime';
 /* 3.61 the menus get their own clean stage: the same calm starting meadow every time, never the map of the run you just left,
    and nothing from that run (sparks, rubble, critters, your marker) carries over */
-function menuStage(){try{setWorldSeed(0)}catch(_){}menuP.x=menuP.y=menuP.z=0;menuP.ground=0;sparks=[];debris=[];try{spkGeo.setDrawRange(0,0);debMesh.count=0}catch(_){}try{critClear()}catch(_){}
+function menuStage(){setTimeout(prewarmMissing,800);try{setWorldSeed(0)}catch(_){}menuP.x=menuP.y=menuP.z=0;menuP.ground=0;sparks=[];debris=[];try{spkGeo.setDrawRange(0,0);debMesh.count=0}catch(_){}try{critClear()}catch(_){}
   try{heroRing.visible=heroDot.visible=heroGlow.visible=false}catch(_){}try{ambHide()}catch(_){}try{gen.clear();instCache.clear();near.clear();chunkSig=''}catch(_){}SKYS.k=0;SKYS.flash=0;SKYS.gf=0;DENS=0;CROWD=0;
   try{annClear();const t=$('toast');t.classList.remove('show','usr');t.style.opacity='';$('banner').classList.remove('show');for(const id of ['bossPtr','encPtr'])if($(id))$(id).hidden=true}catch(_){}}
 function clearWorld(){hideEnemies();hfReset();if(typeof MODELS!=='undefined'&&MODELS.druid)bearSet(MODELS.druid,false);if(typeof MODELS!=='undefined'&&MODELS.cinder)phoenixSet(MODELS.cinder,false);  // the Druid is always human outside his ultimate
@@ -6816,7 +6818,7 @@ function newGame(){
     lv:{[C.start]:1},evo:{},cool:{bolt:.4,nova:2,blizzard:3,cleave:.3,slam:2,hurl:1,quake:3,arrow:.4,volley:3,traps:1,smite:.6,shield:1,hammer:1.5,sbolt:.5,corrupt:1,void:3,knives:.4,star:1.2,poison:3,clone:4,chain:.5,totem:.8,tornado:2.5,storm:1.5,rune:.3,grip:1,boil:1.5,dnd:2,wrath:.5,starfall:2,vortex:2,thrash:.6,lash:.4,fwall:1.5,meteor:2},shardA:0,shardN:0,shardR:74,
     en:[],pr:[],zones:[],rings:[],gems:[],txt:[],echo:echoArr(),auras:{},pets:[],traps:[],decoys:[],totems:[],fx:[],chests:[],chestT:1,miniT:90,buffs:{frenzy:0,haste:0,star:0},items:{},itemQ:[],revives:0,luck:0,pending:0,waves:[],quest:null,questT:8,kc:0,bestCombo:0,shake:0,chestsOpened:0,questsDone:0,elitesKilled:0,bossesKilled:0,rerolls:1,won:false,kingSpawned:false,king:null,meteors:[],threat:0,doom:0,eproj:[],lasers:[],fogT:0,fogM:1,ev:null,evT:45,shrines:[],shrineT:35,tb:[],greedT:0,curseT:0,chal:null,evLast:null,evXp:0,teles:[],spikes:[],bosses:[],bossSpawned:{},bossFocus:null,pSlowT:0,portal:null,lair:null,bIdx:0,jumps:0,slides:0,noHit:0,foreign:0,bossKills:{},achT:1,ret:null,lairBossT:0,exitT:0,travel:null,it:{},H:null,innate:{},goldM:1,chestBonus:0,stillT:0,moveT:0,eliteAlive:false,airJ:0,victoryT:0,summary:null};
   for(const k in MODELS)MODELS[k].visible=(k===cls);
-  G.endless=ENDLESS;bladeTint(null);wpnReset();NAV.ready=false;NAV.t=0;applyMeta();G.asc={};G.syn={};G.synB={};G.synT={};G.tier=DAILY?1:Math.max(0,Math.min(3,SAVE.tier===undefined?(SAVE.runs||NET.on?1:0):SAVE.tier|0));  // 1.86: a brand-new player's first run is on Easy
+  G.endless=ENDLESS;setTimeout(prewarmMissing,1500);bladeTint(null);wpnReset();NAV.ready=false;NAV.t=0;applyMeta();G.asc={};G.syn={};G.synB={};G.synT={};G.tier=DAILY?1:Math.max(0,Math.min(3,SAVE.tier===undefined?(SAVE.runs||NET.on?1:0):SAVE.tier|0));  // 1.86: a brand-new player's first run is on Easy
 cursesApply();dailyApply();omenApply();trainStart();talStart();rebuildHooks();$('bossbar').hidden=true;
   renderKit();updateHud();
 }
@@ -7702,11 +7704,115 @@ const RX_SHOW={
 function rxEpic(R,e){const D=RX[R];if(!D)return;const x=e.x,y=e.y;G.echo.push({t:.25,fn:()=>worldBreak(x,y,170)});SFX.play('surge');SFX.play('nova',0,x);shake(9);hitStop(.12);
   try{(RX_SHOW[R]||RX_SHOW.Overload)(x,y)}catch(_){}
   const f=$('rxFlash');if(f){f.style.setProperty('--fc',D.c);f.classList.remove('show');void f.offsetWidth;f.classList.add('show')}}
+/* ================= 3.73 ELEMENT PACTS =================
+   At level 10 you pair your hero's element with ONE other element, locked for the run (or stay Pure for raw power).
+   Your pair has one signature reaction. A Resonance meter fills while your two elements hit the swarm; once full,
+   each hit has a small chance to set it off, and it is guaranteed soon after. When it fires, the world steps back for a
+   beat (everything but the bright effect goes dark and grey, time slows, the music ducks) and the reaction plays huge.
+   The old small 1% reactions are gone: one big, rare, obvious moment instead. */
+const PACT={
+  glacial:{n:'Glacial Storm',els:['frost','lightning'],c:'#9fe8ff',d:'Lightning forks through up to 25 enemies at once, freezes them solid, then shatters them in a chain of explosions.'},
+  eclipse:{n:'Eclipse',els:['holy','void'],c:'#ffe680',d:'The sky goes black, a dark sun forms over the target, then a pillar of light erases everything in a huge circle and heals you.'},
+  wildfire:{n:'Wildfire Bloom',els:['fire','nature'],c:'#ff8a3a',d:'A burning flower opens, then a ring of fire races across the screen and sets the whole swarm ablaze.'},
+  avalanche:{n:'Avalanche',els:['earth','frost'],c:'#dff6ff',d:'Glacier slabs crash down in a line through the swarm, crushing and stunning everything beneath them.'},
+  overload:{n:'Overload',els:['fire','lightning'],c:'#ffb04a',d:'The target swells with energy and detonates, setting off the enemies around it in a chain of blasts.'},
+  maw:{n:'Crimson Maw',els:['blood','void'],c:'#ff3a4a',d:'A blood rift drags the swarm in, crushes it, and floods the stolen life back into you.'}};
+/* tuning */
+const PACT_LV=10,     // level of the pick
+  RES_HIT=.012,       // Resonance per counted hit (at most one hit counted every RES_GAP seconds): about 20s to fill
+  RES_GAP=.25,
+  RES_PAIR=1.6,       // hits that land on an enemy marked by your OTHER element fill 60% faster
+  RES_CH=.035,        // once full: chance per counted hit to fire
+  RES_SURE=20,        // ...and it is guaranteed this many seconds after the meter fills
+  PURE_DMG=.15;       // Pure: +15% damage
+function pactHeroEl(){return HERO_EL[(G&&G.cls)]||'fire'}
+function pactOpts(){const h=pactHeroEl(),O=[];for(const k in PACT)if(PACT[k].els.includes(h))O.push(k);O.push('pure');return O}
+function pactCheck(){if(!G||G.pact||G.ended||G.p.downed||!running||pickerBusy()||!$('shrinePick').hidden||G.p.lvl<PACT_LV||(G.pactT>G.t))return;
+  const O=pactOpts();G.pactT=G.t+30;
+  if(G.bench){const L=O.filter(k=>k!=='pure');pactTake(L.length&&Math.random()<.85?L[(Math.random()*L.length)|0]:'pure');return}
+  SFX.play('evo');skyBeam(G.p.x,G.p.y,0xc8b0ff);
+  wyPick('✦ Element Pact ✦','Choose your Pact','#c8b0ff','',O.map(k=>[k==='pure'?'Pure':PACT[k].n,'',()=>pactTake(k)]));pactDress(O)}
+function pactDress(O){const ov=$('shrinePick');ov.classList.add('talMode');const he=pactHeroEl(),H=ELN[he];
+  $('shDesc').innerHTML=`<span class="tpTxt">Level ${PACT_LV} · pair ${H[2]} ${H[0]} with one element</span><small class="tpSub">Locked for the rest of this run · fill your Resonance to unleash its reaction</small>`;
+  const B=[...$('shOpts').querySelectorAll('.shChoice')];
+  B.forEach((b,i)=>{const k=O[i];if(!k)return;const P=k==='pure'?null:PACT[k],h=P?P.c:H[1],v=parseInt(h.slice(1),16),rgb=[v>>16&255,v>>8&255,v&255].join(',');
+    b.classList.add('tc');b.style.setProperty('--tc',h);b.style.setProperty('--tcs','rgba('+rgb+',.22)');const o=P?P.els.find(x=>x!==he):null;
+    b.innerHTML=P?`<span class="tcTop"><span>${H[0]} + ${ELN[o][0]}</span><span>Reaction</span></span><span class="tcIco" style="font-size:19px;line-height:1;white-space:nowrap;letter-spacing:-2px">${H[2]}${ELN[o][2]}</span><b class="tcName">${P.n}</b><span class="tcDesc">${P.d}</span><span class="tcGo">Make the Pact</span>`
+      :`<span class="tcTop"><span>${H[0]} only</span><span>No reaction</span></span><span class="tcIco" style="font-size:24px;line-height:1">${H[2]}</span><b class="tcName">Pure ${H[0]}</b><span class="tcDesc">Skip the reaction and focus your power: +${Math.round(PURE_DMG*100)}% damage for the rest of the run.</span><span class="tcGo">Stay pure</span>`});
+  const L=$('shOpts').querySelector('.ghost');if(L)L.textContent='Decide later'}
+function pactTake(k){if(!G||G.pact)return;G.pact=k;G.res=0;G.resFull=0;G.pactN=0;if(k==='pure')G.st.dmg*=1+PURE_DMG;SFX.play('surge');
+  const p=G.p,c=k==='pure'?ELN[pactHeroEl()][1]:PACT[k].c;addRing(p.x,p.y,220,new THREE.Color(c).getHex(),.5);spark(p.x,p.y,60,new THREE.Color(c).getHex(),30,260)}
+function pactHit(e,X){const P=PACT[G.pact];if(!P||!X||!P.els.includes(X)||NET.client)return;if(G.t<(G.resGT||0))return;G.resGT=G.t+RES_GAP;
+  const o=P.els.find(x=>x!==X),paired=o!==X&&(e.el===o||elMarks(e).includes(o)),R=G.runeEl||{},runes=(R[P.els[0]]||0)+(R[P.els[1]]||0);
+  const m=(paired?RES_PAIR:1)*(1+.15*runes)*(G.items.elemlord?2:1);
+  if(G.res<1){G.res=Math.min(1,G.res+RES_HIT*m);if(G.res>=1){G.resFull=G.t;SFX.play('gem',9)}return}
+  if(Math.random()<RES_CH*m||G.t-G.resFull>RES_SURE)pactFire(e)}
+function pactDmg(o,fN,fE,fB){if(!o||o.dead||o.encHide)return;const mh=o.maxHp||100,f=o.boss?fB:(o.elite||o.guardian||o.golden||o.nem)?fE:fN;
+  rxHit(o,mh*f*(1+.3*Math.min(4,G.items.catalyst||0)+(G.items.elemlord?.5:0)),null)}
+function pactIn(x,y,R,ex){const L=[];for(const o of enNear(x,y,R+60))if(!o.dead&&!o.encHide&&o!==ex&&(o.x-x)**2+(o.y-y)**2<(R+(o.r||12))**2)L.push(o);return L}
+function pactFire(e){const k=G.pact,P=PACT[k];if(!P)return;G.res=0;G.resGT=G.t+1.2;G.pactN=(G.pactN||0)+1;const x=e.x,y=e.y;
+  PP.foc=1.9;G.rxSl=.55;try{SFX.dip(1.4)}catch(_){}SFX.play('surge');SFX.play('nova',0,x);shake(10);
+  G._rxE=1;try{PACT_FX[k](e,x,y)}catch(err){console.error('pact',err)}finally{G._rxE=0}
+  if(G.items.elemcore)ultCharge(.25*Math.min(3,G.items.elemcore));
+  if(G.items.transmuter)rxHeal(.2);
+  if(G.items.chainrx&&Math.random()<.3*Math.min(2,G.items.chainrx))G.res=.5}
+/* a thick, glowing, jagged bolt through a list of points [x, y, height] */
+const PXG={cyl:new THREE.CylinderGeometry(1,1,1,5,1,true)},_pxU=new THREE.Vector3(0,1,0);
+function pactBolt(P,c,T,w){const ms=[],a=new THREE.Vector3(),b=new THREE.Vector3();w=(w||2.4)*.75;
+  for(let i=0;i<P.length-1;i++){const A=P[i],B=P[i+1];let pv=A;
+    for(let s=1;s<=5;s++){const t=s/5,j=s===5?0:24,nx=[A[0]+(B[0]-A[0])*t+rnd(-j,j),A[1]+(B[1]-A[1])*t+rnd(-j,j),A[2]+(B[2]-A[2])*t+rnd(-j,j)*.6];
+      for(const [r,col,op] of [[w,0xffffff,1],[w*2.6,c,.32]]){const m=new THREE.Mesh(PXG.cyl,rxMat(col,op,true));a.set(pv[0],pv[2],pv[1]);b.set(nx[0],nx[2],nx[1]);
+        m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(r,Math.max(1,a.distanceTo(b)),r);m.quaternion.setFromUnitVectors(_pxU,b.clone().sub(a).normalize());m.userData.o=op;ms.push(m)}
+      pv=nx}}
+  rxFx(T,k=>{const f=k<.2?1:Math.max(0,1-(k-.2)/.8),fl=Math.random()<.18?.35:1;for(const m of ms)m.material.opacity=m.userData.o*f*fl},ms)}
+const PACT_FX={
+  glacial(e,x,y){const L=[e],pool=pactIn(x,y,850,e);let cur=e;
+    while(L.length<25){let b=null,bd=290*290;for(const o of pool){if(L.includes(o))continue;const d=(o.x-cur.x)**2+(o.y-cur.y)**2;if(d<bd){bd=d;b=o}}if(!b)break;L.push(b);cur=b}
+    const P=[[x+rnd(-40,40),y-60,420]];for(const o of L)P.push([o.x,o.y,28]);pactBolt(P,0x9fe8ff,.6,2.8);
+    for(let i=1;i<L.length;i+=2){const o=L[i];pactBolt([[o.x,o.y,28],[o.x+rnd(-110,110),o.y+rnd(-110,110),rnd(10,70)]],0xbfe8ff,.45,1.4)}
+    const ice=[];for(const o of L){if(o.boss)o.slow=Math.max(o.slow||0,1.6);else o.frozen=Math.max(o.frozen||0,1.15);spark(o.x,o.y,30,0xffffff,5,130);addRing(o.x,o.y,38,0x9fe8ff,.35);
+      const sz=Math.min(60,(o.r||12)*1.6),m=new THREE.Mesh(RXG.cone,rxMat(0xbfefff,.45,false));m.scale.set(sz*.75,sz*1.6,sz*.75);m.rotation.y=Math.random()*3;m.position.set(o.x,sz*.7,o.y);m.userData.o=o;ice.push(m)}
+    rxFx(.9,k=>{for(const m of ice){const o=m.userData.o;m.position.x=o.x;m.position.z=o.y;m.material.opacity=.45*(k<.15?k/.15:1)}},ice);
+    G.echo.push({t:.85,fn:()=>{if(!G)return;L.forEach((o,i)=>G.echo.push({t:i*.035,fn:()=>{if(!G)return;const ox=o.x,oy=o.y;RXFX.spikes(ox,oy,0xdff6ff,4,40,.6,40);
+      spark(ox,oy,30,i%2?0xffffff:0x9fe8ff,14,280);addRing(ox,oy,95,0xffffff,.25);pactDmg(o,1.2,.4,.05);for(const q of pactIn(ox,oy,120,o))if(!L.includes(q))pactDmg(q,.8,.2,.01);if(i%4===0)shake(3)}}))}})},
+  eclipse(e,x,y){PP.foc=2.2;const R=380,sun=new THREE.Mesh(RXG.sph,rxMat(0x08040e,.95,false)),hal=new THREE.Mesh(RXG.ring,rxMat(0xffe68a,.95,true));sun.position.set(x,150,y);hal.position.set(x,150,y);
+    rxFx(1.05,k=>{const s=10+80*Math.min(1,k*1.6),f=k<.8?1:(1-k)/.2;sun.scale.setScalar(s);hal.scale.setScalar(s*1.12);hal.lookAt(cam.position);sun.material.opacity=.95*f;hal.material.opacity=.95*f;
+      if(Math.random()<.8){const a=Math.random()*6.283;spark(x+Math.cos(a)*230,y+Math.sin(a)*230,150,0xc27cff,1,-300)}},[sun,hal]);
+    G.echo.push({t:.8,fn:()=>{if(!G)return;RXFX.pillars(x,y,0xffffff,1,0);RXFX.pillars(x,y,0xffe14d,8,R*.55);RXFX.sphere(x,y,0xffe680,R,.6);RXFX.shock(x,y,0xfff2b0,3,R*1.15,.35);shake(13);
+      for(const o of pactIn(x,y,R))pactDmg(o,1.5,.5,.07);rxHeal(.1)}})},
+  wildfire(e,x,y){RXFX.petals(x,y,0xff7a1a,10,230,.9,6);RXFX.petals(x,y,0x9cff4a,8,150,.8,10);const R=900,done=new Set(),r1=new THREE.Mesh(RXG.ring,rxMat(0xff8a2a,.9,true)),r2=new THREE.Mesh(RXG.ring,rxMat(0xffe07a,.7,true));
+    for(const m of [r1,r2]){m.rotation.x=-Math.PI/2;m.position.set(x,4,y)}
+    rxFx(1.15,k=>{const r=20+R*(1-(1-k)*(1-k));r1.scale.setScalar(r);r2.scale.setScalar(r*.92);r1.material.opacity=.9*(1-k*.6);r2.material.opacity=.7*(1-k);
+      for(let i=0;i<7;i++){const a=Math.random()*6.283;spark(x+Math.cos(a)*r,y+Math.sin(a)*r,8+Math.random()*45,Math.random()<.5?0xff7a1a:0xffd06a,2,170)}
+      for(const o of pactIn(x,y,r)){if(done.has(o))continue;done.add(o);pactDmg(o,1.1,.4,.05);if(!o.dead)ignite(o,(o.maxHp||100)*(o.boss?.004:.25))}},[r1,r2])},
+  avalanche(e,x,y){const p=G.p;let dx=x-p.x,dy=y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const st=Math.max(60,d-240);
+    for(let i=0;i<8;i++){const cx=p.x+dx*(st+i*120)+rnd(-30,30),cy=p.y+dy*(st+i*120)+rnd(-30,30),dl=i*.07,s=70+Math.random()*30,m=new THREE.Mesh(RXG.box,rxMat(0xdff6ff,.96,false)),gl=new THREE.Mesh(RXG.box,rxMat(0x9fe8ff,.35,true));
+      m.scale.set(s,s*1.4,s*.8);gl.scale.set(s*1.15,s*1.55,s*.95);m.rotation.set(rnd(-.4,.4),Math.random()*3,rnd(-.4,.4));gl.rotation.copy(m.rotation);let hit=0;m.position.set(cx,900,cy);gl.position.copy(m.position);
+      rxFx(1.25+dl,(k,dt,o)=>{const q=Math.max(0,Math.min(1,(o.t-dl)/.32)),h=760*(1-q*q)+s*.6;m.position.set(cx,h,cy);gl.position.set(cx,h,cy);
+        if(q>=1&&!hit){hit=1;shake(5);addRing(cx,cy,150,0xdff6ff,.35);RXFX.spikes(cx,cy,0xbfe8ff,5,90,.7,45);spark(cx,cy,20,0xffffff,16,270);
+          for(const o2 of pactIn(cx,cy,140)){pactDmg(o2,1.3,.45,.05);if(!o2.dead){if(o2.boss)o2.slow=Math.max(o2.slow||0,1.2);else o2.stun=Math.max(o2.stun||0,1.5)}}}
+        if(q>=1){const f=Math.max(0,1-(o.t-dl-.32)*1.4);m.material.opacity=.96*f;gl.material.opacity=.35*f}},[m,gl])}},
+  overload(e,x,y){const orb=new THREE.Mesh(RXG.sph,rxMat(0xffe080,.85,true));orb.position.set(x,30,y);
+    rxFx(.45,k=>{orb.scale.setScalar(10+42*k+Math.sin(k*40)*4);if(Math.random()<.7)pactBolt([[x,y,30],[x+rnd(-90,90),y+rnd(-90,90),rnd(5,70)]],0xffd23f,.12,1.2)},[orb]);
+    G.echo.push({t:.45,fn:()=>{if(!G)return;RXFX.sphere(x,y,0xff8a2a,290,.6);RXFX.sphere(x,y,0xffffff,150,.35);RXFX.shock(x,y,0xffb04a,3,370,.35);shake(11);
+      for(const o of pactIn(x,y,270))pactDmg(o,1.4,.45,.06);
+      const C=pactIn(x,y,720).filter(o=>(o.x-x)**2+(o.y-y)**2>270*270).slice(0,14);
+      C.forEach((o,i)=>G.echo.push({t:.08+i*.06,fn:()=>{if(!G||o.dead)return;pactBolt([[x,y,40],[o.x,o.y,30]],0xffd23f,.22,1.7);RXFX.sphere(o.x,o.y,0xff9a3a,125,.35);addRing(o.x,o.y,135,0xffb04a,.25);
+        for(const q of pactIn(o.x,o.y,120))pactDmg(q,.6,.25,.02)}}))}})},
+  maw(e,x,y){const R=480,L=pactIn(x,y,R).filter(o=>!o.boss).slice(0,40),rift=new THREE.Mesh(RXG.ring,rxMat(0xc8203a,.9,true)),core=new THREE.Mesh(RXG.sph,rxMat(0x1a0408,.92,false));
+    rift.rotation.x=-Math.PI/2;rift.position.set(x,5,y);core.position.set(x,30,y);
+    rxFx(1.1,(k,dt)=>{rift.scale.setScalar(60+R*.6*Math.sin(Math.min(1,k*1.3)*Math.PI/2));rift.rotation.z+=dt*6;core.scale.setScalar(20+45*k);rift.material.opacity=.9*(1-k*k);core.material.opacity=.92*(1-k*k);
+      if(k<.8&&!NET.client)for(const o of L){if(o.dead)continue;const ddx=x-o.x,ddy=y-o.y,dd=Math.hypot(ddx,ddy);if(dd>30){const mv=Math.min(dd-30,(300+650*k)*dt);o.x+=ddx/dd*mv;o.y+=ddy/dd*mv}}
+      if(Math.random()<.85){const a=Math.random()*6.283;spark(x+Math.cos(a)*R*.7,y+Math.sin(a)*R*.7,30,0xff3a4a,2,-420)}},[rift,core]);
+    G.echo.push({t:.9,fn:()=>{if(!G)return;RXFX.sphere(x,y,0xc8203a,310,.5);RXFX.geysers(x,y,0xff3a4a,10,160,.9,0xff8a9a);shake(12);let n=0;
+      for(const o of pactIn(x,y,300)){pactDmg(o,1.2,.4,.05);n++}
+      const p=G.p;if(!p.downed){const h=Math.min(.3,.03*n)*p.maxHp*healMul();p.hp=Math.min(p.maxHp,p.hp+h);if(h>=1)G.txt.push({x:p.x,y:p.y,h:110,s:'+'+Math.round(h),t:1.2,c:'#ff6a7a',big:1})}}})}};
+
 function rxHit(n,a,col){if(n.dead)return;const kk=G._kk,dt=G._dt;G._rx=1;G._kk='rx';G._dt='m';try{hit(n,a/G.st.dmg/(G._abM||1)*(G.tf&&G.tf.rxAmp?1+G.tf.rxAmp:1),col)}finally{G._rx=0;G._kk=kk;G._dt=dt}}
 function rxHeal(f){if(G.t-(G.rxHT||0)<.5)return;G.rxHT=G.t;const p=G.p;if(!p.downed)p.hp=Math.min(p.maxHp,p.hp+p.maxHp*f*healMul())}
 function rxCheck(e,amt){if(G._rx||!(amt>0))return;const X=elOf(),inf=G.elInf,lord=G.items.elemlord,list=[];if(X)list.push(X);
   if(inf)for(const k in inf)if(!list.includes(k)&&(lord||Math.random()<inf[k]))list.push(k);if(!list.length)return;
-  if(!(e.rxCd>G.t)&&G.t>=(G.rxNext||0)&&Math.random()<(G.items.elemlord?.02:.01)){const M=elMarks(e);outer:for(const x of list)for(const m of M){if(m===x)continue;const R=rxFind(x,m);if(R){rxDo(R,e,amt);break outer}}}
+  if(G.pact&&G.pact!=='pure')for(const x of list)pactHit(e,x);  // 3.73 old small reactions removed: Element Pacts replace them
   e.el=list[0];e.elT=G.t+3;if(NET.client&&(e._elS!==e.el||G.t>(e._elST||0))){e._elS=e.el;e._elST=G.t+1;(NET.els=NET.els||[]).push(e.id,ELK.indexOf(e.el)+1,0)}}
 function rxDo(R,e,amt){e.rxCd=G.t+(G.items.elemlord?.6:1.2);if(!G._rx2){G.rxNext=G.t+3;rxEpic(R,e)}G._rxE=1;try{rxDo0(R,e,amt)}finally{G._rxE=0}}
 function rxDo0(R,e,amt){const b=Math.min(amt,e.boss?e.maxHp*.04:1e12)*2.56*(1+.3*Math.min(4,G.items.catalyst||0)+(G.items.elemlord?.5:0)),D=RX[R],col=D.c,c=new THREE.Color(col).getHex(),A=[e,...rxNear(e,0)];
@@ -7740,7 +7846,7 @@ function renderRx(){const S=SAVE.rx||{},n=Object.keys(RX).filter(k=>S[k]).length
   const els=p=>p.split('+').map(x=>x==='any'?'<b class="elAny">any other</b>':`<b style="color:${ELN[x][1]}">${ELN[x][2]} ${ELN[x][0]}</b>`).join(' + ');
   $('rxList').innerHTML=Object.keys(RX).map(k=>{const D=RX[k],on=!!S[k];return `<div class="rxCard${on?'':' off'}" style="--rc:${D.c}"><div class="rxHd"><b>${on?k:'???'}</b><span>${els(D.p)}</span></div><p>${on?D.d+' <small>Triggered '+S[k].toLocaleString()+'×</small>':'Undiscovered. Combine these elements to find it.'}</p></div>`}).join('')+
     `<div class="rxHeroes"><h3>Your heroes' elements</h3>${ORDER.map(h=>{const C=CLASSES[h];if(!C)return '';const L=[...new Set(C.pool.filter(q=>ELEM[q]).map(q=>ELEM[q]))];return `<div><b style="color:${HERO_COL[h]}">${CINFO[h].name}</b> ${L.map(x=>`<span style="color:${ELN[x][1]}">${ELN[x][2]} ${ELN[x][0]}</span>`).join(' · ')}</div>`}).join('')}<p class="hint">Runes (chest components) add extra elements to any hero. Burning counts as Fire, frozen or slowed as Frost, Static Charge as Lightning, rooted as Nature.</p></div>`}
-const HERO_BOSSM={druid:1.6,rogue:1.4,iron:1.52,ranger:1.25,cinder:1.5,paladin:1.3,shaman:1.25,rime:1.15,warlock:1.1};  /* 3.08: from a 51-run Full benchmark (3.07): Tyrant fights ran 67s (Thornshot) to 225s (Cinderwitch); pulls the slow half toward ~110-130s */  /* 2.76: tuned from two honest 10-hero benchmarks (2.74 and 2.75) */
+const HERO_BOSSM={druid:1.6,rogue:1.65/* 3.76: was 1.4 (Shadeblade 58s Weaver, failed Leviathan) */,iron:1.52,ranger:1.25,cinder:1.5,paladin:1.3,shaman:1.45,rime:1.15,warlock:1.1};  /* 3.08: from a 51-run Full benchmark (3.07): Tyrant fights ran 67s (Thornshot) to 225s (Cinderwitch); pulls the slow half toward ~110-130s */  /* 2.76: tuned from two honest 10-hero benchmarks (2.74 and 2.75) */
 function hit(e,amt,col){
   if(!e||e.hp===undefined||e.dead||e.introT>0||e.invT>0||e.encHide)return;if(G.stormE&&!G._stormIn)stormChain(e,amt);if(G.stormE)amt*=1.5;if(e.king&&(G.cls==='iron'||G.cls==='druid'))amt*=1.15;  /* 3.66 Ironwarden and Wildshaper hit the Tyrant 15% harder */if(e.afShU>G.t)amt*=e.boss?.5:.2;if(e.eShield){if(Math.random()<.08)G.txt.push({x:e.x,y:e.y,h:150,s:'SHIELDED',t:.6,c:'#ff8a3a'});return}if(e.pedU>G.t&&!G._drain)return;  // on the Hexbinder's pedestal: only the drain can touch it
   if(G._sk&&e.boss)amt*=G.cls==='dread'?.55:.35;  // 3.06: the Dreadknight's army is his damage (69% in a 3.05 run), so it bites bosses harder than borrowed summons;  // 1.22: skeletons and Runic Sweep waves deal 35% damage to bosses
@@ -8081,7 +8187,7 @@ function spawn(type,ang,dist,elite){
   if(G.zone&&!G.lair){ne.hp*=2.5;ne.maxHp=ne.hp;ne.dmg*=1.6;ne.spd*=1.12;ne.xp*=1.6;ne.gloom=1}  // the Gloamwild: much tougher, much richer
   if(G.lair==='rift'&&G.rift){ne.spd*=1+.1*Math.floor(G.rift.t/60);ne.dmg*=1+G.rift.t/500}  // the Rift: faster every minute, +1% damage every 5s
   if(type==='colossus'&&t<300&&!G.lair){ne.hp*=.4+.6*t/300;ne.maxHp=ne.hp}  // early Colossi start softer and reach full strength at 5:00
-  if(elite){const ee=t<300&&!G.lair?.2+.8*t/300:1;ne.elite=true;ne.scale=1.55;ne.r*=1.55;ne.hp*=12*ee;ne.maxHp*=12*ee;ne.dmg*=type==='wraith'?1.35:1.5;ne.xp*=10;if(!G.lair)eliteAffix(ne)}
+  if(elite){const ee=t<300&&!G.lair?.2+.8*t/300:1;ne.elite=true;ne.scale=1.55;ne.r*=1.55;ne.hp*=12*ee;ne.maxHp*=12*ee;ne.dmg*=type==='wraith'?1.25:1.5;ne.xp*=10;if(!G.lair)eliteAffix(ne)}
   if(G.sg&&!elite){ne.hp*=G.sg.hp;ne.maxHp=ne.hp;ne.spd*=G.sg.spd;ne.dmg*=G.sg.dmg}if(G.road&&!elite){if(G.road.k==='gilded'){ne.hp*=1.25;ne.maxHp=ne.hp}if(G.road.k==='swift')ne.spd*=1.15}if(G.omen==='glass')ne.dmg*=1.5;if(G.omen==='giants'&&!G.lair&&type!=='colossus'){ne.hp*=1.9;ne.maxHp=ne.hp;ne.xp*=1.7;ne.scale=(ne.scale||1)*1.3;ne.r*=1.3;ne.spd*=.93}
   {const T=tierM(),th=T.hp>1&&!G.lair?1+(T.hp-1)*Math.min(1,.4+.6*t/240):T.hp;ne.hp*=th;ne.maxHp=ne.hp;ne.dmg*=T.dmg;ne.spd*=T.spd;ne.xp*=T.xp;if(T.size){ne.scale=(ne.scale||1)*T.size;ne.r*=T.size}}  // difficulty tier
   {const m=densM(t);if(m>1&&!elite&&ne.type!=='colossus'){ne.hp*=m;ne.maxHp=ne.hp;ne.xp*=m*1.15;ne.dens=m;const mv=densM(t,200),g=1+.12*(mv-1)/1.4;ne.scale=(ne.scale||1)*g;ne.r*=g}}
@@ -9465,7 +9571,7 @@ function updateEntities(dt){
   G.fx=G.fx.filter(f=>{f.t-=dt;f.m.userData.abOwn=1;f.m.material.opacity=Math.max(0,f.t/f.t0)*ABA;if(f.t>0)return true;scene.remove(f.m);f.m.material.dispose();if(f.geo)f.m.geometry.dispose();return false});
 }
 function hurtPlayer(e,raw){FX_PRI=2;try{return hurtPlayer0(e,raw)}finally{FX_PRI=1}}
-function hurtPlayer0(e,raw){if(DEV.god||G.p.downed||(e&&e.encHide)||(e&&e.colSafe>G.t))return;if(e&&e.type&&ENEMY[e.type]&&!e.boss&&!e.guardOf&&e.hp!==undefined)G.lastHit={type:e.type,nem:!!e.nem};const sanc=G.sanct&&Math.hypot(G.p.x-G.sanct.x,G.p.y-G.sanct.y)<G.sanct.r;if(G.items.comet&&G.p.slideT>0)return;
+function hurtPlayer0(e,raw){const bTouch=!!(e&&e.boss&&raw===undefined);if(DEV.god||G.p.downed||(e&&e.encHide)||(e&&e.colSafe>G.t))return;if(e&&e.type&&ENEMY[e.type]&&!e.boss&&!e.guardOf&&e.hp!==undefined)G.lastHit={type:e.type,nem:!!e.nem};const sanc=G.sanct&&Math.hypot(G.p.x-G.sanct.x,G.p.y-G.sanct.y)<G.sanct.r;if(G.items.comet&&G.p.slideT>0)return;
   const p=G.p;
   if(G.ultImmU>G.t)return;  // Veil Waltz: nothing touches you
   if(p.iframe>0&&!G._aoe)return;
@@ -9491,7 +9597,7 @@ function hurtPlayer0(e,raw){if(DEV.god||G.p.downed||(e&&e.encHide)||(e&&e.colSaf
   {const r=rep(),src=srcName(e)||G._src||(curBossName()?curBossName()+' (attacks)':'Hazards');r.taken[src]=(r.taken[src]||0)+dmg;r.last=src;G._lastSrc=src}
   if(G.titanT>0)dmg*=.3;
   if(G.tr&&G.tr.last&&p.hp<p.maxHp*.3)dmg*=1-G.tr.last;if(G.tr&&G.tr.dare&&G.kc)comboBreak();  // skill tree: Last Stand, Daredevil
-  p.hp-=dmg;try{hitLog(dmg)}catch(_){}if(G.road)G.road.hits++;if(!G._aoe)p.iframe=.1;G.noHit=0;SFX.play('hurt');fire('onHurt',dmg);shake(4);G.hurtFx=1;questEvent('hurt');if(G.st.thorns&&e){G._thorn=1;try{hit(e,dmg*G.st.thorns/G.st.dmg,'#ff8a5c')}finally{G._thorn=0}}G.txt.push({x:p.x,y:p.y,h:p.z+70,s:-Math.round(dmg),t:.8,c:'#ff4d5e'});
+  p.hp-=dmg;try{hitLog(dmg)}catch(_){}if(G.road)G.road.hits++;if(!G._aoe)p.iframe=bTouch?.5:.1;  /* 3.75: a boss touch gives 0.5s of grace (was 0.1s: standing in a boss killed in under half a second) */G.noHit=0;SFX.play('hurt');fire('onHurt',dmg);shake(4);G.hurtFx=1;questEvent('hurt');if(G.st.thorns&&e){G._thorn=1;try{hit(e,dmg*G.st.thorns/G.st.dmg,'#ff8a5c')}finally{G._thorn=0}}G.txt.push({x:p.x,y:p.y,h:p.z+70,s:-Math.round(dmg),t:.8,c:'#ff4d5e'});
 }
 const GRAV=1150;
 function update(dt){
@@ -9672,7 +9778,7 @@ function update(dt){
     freeZone(z);return false});
   updateEntities(dt);colTick(dt);nemTick(dt);try{bioPlay(dt);bioEnemies(dt)}catch(_){}try{ritTick(dt)}catch(_){}
   updateLoot(dt);
-  updateQuest(dt);try{specCheck();talMsCheck();specTick(dt)}catch(e){if(!G._spE){G._spE=1;console.error('spec',e)}}updateWaves(dt);scoreTick(dt);
+  updateQuest(dt);try{specCheck();talMsCheck();pactCheck();specTick(dt)}catch(e){if(!G._spE){G._spE=1;console.error('spec',e)}}updateWaves(dt);scoreTick(dt);
   {const r=rep(),m=Math.floor(G.t/60);while(r.lv.length<=m)r.lv.push(G.p.lvl)}
   tipTick(dt);for(const b of G.bosses)bossAdapt(b,dt);
   G.noHit+=dt;G.achT-=dt;if(G.achT<=0){G.achT=.5;checkAch()}
@@ -10847,6 +10953,9 @@ function prewarmBosses(px,py){const keys=[...Object.keys(GMOD),'eater','dragon',
   if(!made.length)return;
   try{const rt=PREB._rt||(PREB._rt=new THREE.WebGLRenderTarget(8,8)),pv=R.getRenderTarget();R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(pv)}catch(_){}
   for(const [k,m] of made){scene.remove(m);(PREB[k]=PREB[k]||[]).push(m)}perfMark('boss models pre-warmed')}
+/* 3.72 a ready-made boss model is used up when its boss appears; build replacements at quiet moments (menu, run start) so the
+   next run never builds one mid-fight (that was a half-second freeze when the Tyrant arrived on later runs) */
+function prewarmMissing(){try{if(G&&G.t>20)return;prewarmBosses(0,-14000)}catch(_){}}
 function takePre(k){const a=PREB[k];return a&&a.length?a.pop():null}
 const CUSTOM={};
 function updateCustomModels(dt){
@@ -11016,7 +11125,7 @@ dvOn('dvReset',()=>{if(Date.now()-DEV.resetArm>3000){DEV.resetArm=Date.now();$('
 addEventListener('keydown',e=>{if(e.key==='`'||e.key==='F2'){e.preventDefault();devToggle()}});
 
 /* ---------- beta testing: version tag, error log, feedback report. Tap the version tag 7 times to turn dev tools on or off ---------- */
-const BUILD={ver:'3.71 beta',code:392};
+const BUILD={ver:'3.76 beta',code:397};
 $('verTag').textContent='Beta '+BUILD.ver.replace(' beta','')+' · build '+BUILD.code;
 const ERRS=[];addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+(e.lineno||'?'));if(ERRS.length>5)ERRS.shift()});
 addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+(e.reason&&e.reason.message||e.reason));if(ERRS.length>5)ERRS.shift()});
@@ -11031,7 +11140,7 @@ function runReport(){
     r+=`Hero: ${CINFO[G.cls].name||G.cls} · survived ${fmt(G.t)} · level ${G.p.lvl} · ${G.kills.toLocaleString()} kills · threat ${G.threat||0}\n`;
     r+=`Mode: ${tierM().name}${G.endless?' · Endless':''}${G.daily?' · Daily':''}${NET.on?' · Co-op '+NET.n+'p':''}${G.cu&&Object.keys(G.cu).length?' · curses '+Object.keys(G.cu).join('/'):''}\n`;
     r+=`Bosses: ${BOSS_ORDER.map((b,i)=>(i<G.bIdx?'✓':'')+(BOSSES[b[0]]?BOSSES[b[0]].name.replace(/^The /,''):'Tyrant')).join(' › ')}${G.won?' · WON':''}\n`;
-    r+=(G.spec&&specOf()?`Specialization: ${specOf().n}\n`:'')+((G.talPick||[]).length?`Talents: ${talPickedNames().join(', ')}\n`:'')+`Abilities: ${ab||'-'}\n`+(G.arts&&ARTS[G.cls]?`Battle Arts: rank ${G.arts.rk} (${G.arts.pts} points)${G.arts.rk?' · '+ARTS[G.cls].r.slice(0,G.arts.rk).map(q=>q[0]).join(', '):''}\n`:'')+repText()}
+    r+=(G.pact?`Element Pact: ${G.pact==='pure'?'Pure '+ELN[pactHeroEl()][0]:PACT[G.pact].n+' · triggered '+(G.pactN||0)+'×'}\n`:'')+(G.spec&&specOf()?`Specialization: ${specOf().n}\n`:'')+((G.talPick||[]).length?`Talents: ${talPickedNames().join(', ')}\n`:'')+`Abilities: ${ab||'-'}\n`+(G.arts&&ARTS[G.cls]?`Battle Arts: rank ${G.arts.rk} (${G.arts.pts} points)${G.arts.rk?' · '+ARTS[G.cls].r.slice(0,G.arts.rk).map(q=>q[0]).join(', '):''}\n`:'')+repText()}
   if(NET.on)r+=`Co-op: ${NET.host?'host':'player '+NET.me}, ${NET.n} players, ping ${NET.host?Object.values(NET.mates).map(M=>Math.round(M.ping||0)+'ms').join('/'):((NET.snap&&(NET.snap.pl.find(q=>q[0]===NET.me)||[])[11])||'?')+'ms'}${NET.host?', skipped updates '+Object.values(NET.mates).map(M=>M.skips||0).join('/'):''}\n`;
   if(G&&G.bench)r+=`Benchmark: ${G.benchWhy||'running'} · real ${fmt(BENCH.real||0)} · avg ${BENCH.frN?Math.round(BENCH.fr/BENCH.frN):0} fps (low ${BENCH.minF<999?Math.round(BENCH.minF):'-'}) at ${DEV.speed}× speed (asked ${BENCH_SPDS[benchSpdI]}×) · deaths prevented ${BENCH.deaths.length}${BENCH.deaths.length?' at '+BENCH.deaths.map(fmt).join(', '):''}\n`;
   if(ERRS.length)r+=`Errors: ${ERRS.join(' | ')}\n`;
@@ -12817,7 +12926,7 @@ function updateParty(){const el=$('party');if(!NET.on||!G){if(!el.hidden)el.hidd
       <div><b><span>${String(q.n||mateName(q.id)).replace(/[<>&"]/g,'')}</span><small>Lv ${q.lv}</small></b><div class="ph"><i style="width:${q.dn||q.gone?0:q.hp}%"></i></div>${q.gone?'<div class="tag">Left · can rejoin</div>':q.dn?'<div class="tag">DOWN · revive!</div>':q.lost?'<div class="tag">Reconnecting…</div>':q.ur?'<div class="tag ut">⚡ Unleash ready</div>':''}</div></div>`}).join('');if(pp){pp.innerHTML=el.innerHTML;pp.hidden=!L.length}}
 function updateHud(){const p=G.p;updateParty();
   $('hpFill').style.width=Math.max(0,p.hp/p.maxHp*100)+'%';$('hpText').textContent=Math.max(0,Math.ceil(p.hp))+' / '+p.maxHp;
-  $('xpFill').style.width=(p.xp/p.next*100)+'%';$('xpText').textContent='Level '+p.lvl;
+  $('xpFill').style.width=(p.xp/p.next*100)+'%';{const rb=$('resBar'),P=PACT[G.pact];if(rb){if(rb.hidden===!!P)rb.hidden=!P;if(P){$('resFill').style.width=(G.res*100)+'%';rb.style.setProperty('--rc',P.c);rb.classList.toggle('full',G.res>=1);const tx=P.n+(G.res>=1?' · READY':'');if($('resText').textContent!==tx)$('resText').textContent=tx}}}$('xpText').textContent='Level '+p.lvl;
   $('time').textContent=fmt(RC());$('kills').textContent=G.kills+' kills'+(G.shards?' · ◆'+Math.round(G.shards):'');{const sv=Math.round(G.score||0);if(G._scShow!==sv){G._scShow=sv;$('scoreTag').textContent=sv.toLocaleString()+' score'}}
   {const q=$('quest'),o=$('bossbar').hidden?'':'0';if(q.style.opacity!==o)q.style.opacity=o}
   $('slideBtn').dataset.cd=(p.slideCd>0)?'1':'0';
@@ -13092,6 +13201,7 @@ function drawOverlay(){
   oc.setTransform(ODPR,0,0,ODPR,0,0);oc.clearRect(0,0,W,H);
   if(!G){try{menuSkyDraw()}catch(_){}return}
   drawFear();
+  if((PP.foc||0)>.02&&(gfxKey()==='low'||PP.fail||PP.off)){oc.fillStyle=`rgba(6,4,12,${(.4*Math.min(1,PP.foc)).toFixed(3)})`;oc.fillRect(0,0,W,H)}
   if(DENS>.02&&(gfxKey()==='low'||PP.fail||PP.off)){const gr=oc.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.72);gr.addColorStop(0,'rgba(8,6,16,0)');gr.addColorStop(1,`rgba(8,6,16,${(.32*DENS).toFixed(3)})`);oc.fillStyle=gr;oc.fillRect(0,0,W,H)}  // 3.60 crowd focus without post-processing
   const low=G.p.hp<G.p.maxHp*.3?(.25+.15*Math.sin(idleT*6)):0,vg=Math.max(G.hurtFx*.55,low);
   if(vg>.01){const gr=oc.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(255,40,60,0)');gr.addColorStop(1,`rgba(255,40,60,${vg})`);oc.fillStyle=gr;oc.fillRect(0,0,W,H)}
@@ -13132,7 +13242,7 @@ function loop(now){
   try{pollPad(rdt)}catch(_){}try{syncKeyBadges()}catch(_){}
   {const mp=!!(NET.on&&G&&!G.ended),bd=document.body;if(bd&&bd.classList&&bd.classList.contains('mp')!==mp)bd.classList.toggle('mp',mp)}
   if(NET.on&&G&&!G.ended&&G.netWait){netWaitTick(Math.min(.25,(now-last)/1000));last=now}  // real seconds, even at a low frame rate
-  else if(running||(NET.on&&G&&!G.ended)){const dt=Math.min(.05,(now-last)/1000);last=now;const _t0=window.__prof?performance.now():0;if(G&&G.fin)finTick(dt);const fs=NET.on||(G&&G.bench)?1:finScale()*(G&&G.hs>0?(G.hs-=dt,.05):1)*(CLIP.slow&&G?(G.clipSlow=1,.5):1)*(G&&G.train?G.train.s:1);const _pu=performance.now();for(let i=0,n=Math.ceil(DEV.speed);i<n;i++)update(dt*DEV.speed*fs/n);{const u=performance.now()-_pu;PERF.upL=u;PERF.up=(PERF.up||0)*.97+u*.03}if(G&&running&&!G._pw&&G.t>.6){G._pw=1;try{prewarmBosses()}catch(_){}}if(G&&running&&!G._pwf&&G.t>1.2){G._pwf=1;try{prewarmFx()}catch(e){console.error('prewarm',e)}}if(G)thinPr();if(G)updateHud();if(window.__prof){const P=window.__prof;P.u+=performance.now()-_t0;P.n++}}
+  else if(running||(NET.on&&G&&!G.ended)){const dt=Math.min(.05,(now-last)/1000);last=now;const _t0=window.__prof?performance.now():0;if(G&&G.fin)finTick(dt);const fs=NET.on||(G&&G.bench)?1:finScale()*(G&&G.hs>0?(G.hs-=dt,.05):1)*(G&&G.rxSl>0?(G.rxSl-=dt,.3):1)*(CLIP.slow&&G?(G.clipSlow=1,.5):1)*(G&&G.train?G.train.s:1);const _pu=performance.now();for(let i=0,n=Math.ceil(DEV.speed);i<n;i++)update(dt*DEV.speed*fs/n);{const u=performance.now()-_pu;PERF.upL=u;PERF.up=(PERF.up||0)*.97+u*.03}if(G&&running&&!G._pw&&G.t>.6){G._pw=1;try{prewarmBosses()}catch(_){}}if(G&&running&&!G._pwf&&G.t>1.2){G._pwf=1;try{prewarmFx()}catch(e){console.error('prewarm',e)}}if(G)thinPr();if(G)updateHud();if(window.__prof){const P=window.__prof;P.u+=performance.now()-_t0;P.n++}}
   if(!$('dev').hidden){devInfo(rdt);if(G)G.cheat=1}
   if(rdt>0&&running&&G&&G.t>5){PERF.lowP=PERF.fps<50?(PERF.lowP||0)+rdt:0;PERF.hiP=PERF.fps>57?(PERF.hiP||0)+rdt:0;
     if(PERF.lowP>1.5){PERF.prCap=PERF.fps<40?80:130;PERF.lowP=0}else if(PERF.hiP>4&&PERF.prCap){PERF.prCap=PERF.prCap<130?130:0;PERF.hiP=0}
