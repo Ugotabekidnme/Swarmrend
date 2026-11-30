@@ -1387,6 +1387,19 @@ const SFX=(()=>{
     jump:()=>{tone({type:'sine',f:240,f2:520,dur:.13,vol:.1});noise({ftype:'lowpass',f:1200,dur:.05,vol:.05})},
     slide:()=>{noise({ftype:'bandpass',f:vary(480,.1),f2:1500,dur:.2,vol:.045,q:1.1,a:.07})},  // a soft airy swoosh
     dash:()=>{noise({ftype:'bandpass',f:1300,f2:350,dur:.3,vol:.16,q:.8});tone({f:150,f2:80,dur:.15,vol:.1})},
+    /* 3.77 Element Pact reactions: each one has its own voice */
+    px_glacial:()=>{let tc=0;for(let i=0;i<8;i++){noise({ftype:'highpass',f:vary(2600,.3),dur:.012+Math.random()*.025,vol:.5,a:.0008,delay:tc});tc+=.01+Math.random()*.02}
+      noise({ftype:'bandpass',f:3000,f2:600,q:.5,dur:.5,vol:.4,a:.002,delay:.02});tone({type:'triangle',f:1568,f2:1046,dur:.7,vol:.07,delay:.05,filter:LP(4000)});tone({f:70,f2:40,dur:.5,vol:.3,delay:.03});
+      for(let i=0;i<14;i++)tone({type:'triangle',f:vary(1900,.35),f2:1200,dur:.07,vol:.05,delay:.85+i*.035,filter:LP(5000)});noise({ftype:'highpass',f:2500,dur:.5,vol:.18,a:.01,delay:.85})},
+    px_eclipse:()=>{tone({type:'sine',f:44,f2:32,dur:1.0,vol:.45,a:.6});noise({ftype:'lowpass',f:200,f2:1400,dur:.8,vol:.18,a:.7});
+      [523,659,784,1046].forEach((f,i)=>tone({type:'triangle',f,dur:1.6,vol:.07,a:.01,delay:.8+i*.02,filter:LP(3000)}));tone({f:65,f2:30,dur:1.1,vol:.6,delay:.8});noise({ftype:'lowpass',f:1600,f2:200,dur:.9,vol:.35,delay:.8})},
+    px_wildfire:()=>{noise({ftype:'bandpass',f:300,f2:2600,q:.7,dur:1.1,vol:.3,a:.15});tone({f:80,f2:45,dur:.6,vol:.35});
+      for(let i=0;i<12;i++)noise({ftype:'bandpass',f:vary(1800,.4),q:2,dur:.03,vol:.12,delay:.1+Math.random()*1})},
+    px_avalanche:()=>{noise({ftype:'lowpass',f:260,f2:120,dur:1.6,vol:.35,a:.1});for(let i=0;i<8;i++){const d=.32+i*.07;tone({f:vary(70,.15),f2:32,dur:.35,vol:.42,delay:d});noise({ftype:'lowpass',f:900,f2:150,dur:.25,vol:.28,delay:d});noise({ftype:'highpass',f:2400,dur:.12,vol:.12,delay:d+.01})}},
+    px_overload:()=>{tone({type:'sawtooth',f:180,f2:1400,dur:.45,vol:.09,filter:LP(2600)});noise({ftype:'bandpass',f:1200,f2:3600,q:1,dur:.45,vol:.08,a:.3});
+      tone({f:90,f2:28,dur:.9,vol:.7,delay:.45});noise({ftype:'lowpass',f:2200,f2:120,dur:.7,vol:.5,delay:.45});for(let i=0;i<8;i++)noise({ftype:'bandpass',f:1400,q:.9,dur:.07,vol:.12,delay:.55+i*.06})},
+    px_maw:()=>{tone({type:'sawtooth',f:55,f2:42,dur:1.0,vol:.18,a:.2,filter:LP(320)});noise({ftype:'bandpass',f:1600,f2:250,q:.8,dur:.9,vol:.2,a:.6});
+      tone({f:70,f2:30,dur:.6,vol:.6,delay:.9});noise({ftype:'lowpass',f:700,f2:120,dur:.4,vol:.45,delay:.9});noise({ftype:'bandpass',f:500,q:3,dur:.15,vol:.25,delay:.92})},
     surge:()=>{[0,.22,.44].forEach((d,i)=>tone({type:'sawtooth',f:[110,110,147][i],dur:i===2?.9:.18,vol:.17,delay:d,filter:LP(800)}));tone({f:55,dur:1.2,vol:.4,delay:.44})},
     boss:()=>{tone({type:'sawtooth',f:75,f2:40,dur:1.4,vol:.33,a:.08,filter:LP(450)});noise({ftype:'lowpass',f:380,f2:80,dur:1.3,vol:.35,a:.15});tone({f:40,dur:1.5,vol:.5,a:.1})},
     arrow:()=>{tone({type:'triangle',f:vary(420),f2:300,dur:.08,vol:.1,filter:LP(1500)});noise({ftype:'bandpass',f:vary(1500),f2:600,dur:.09,vol:.07,q:2})},
@@ -1432,7 +1445,7 @@ const SFX=(()=>{
     over:()=>{[392,349,311,262,196].forEach((f,i)=>tone({type:'triangle',f,dur:.35,vol:.15,delay:i*.18,filter:LP(1600)}));tone({f:65,f2:35,dur:1.4,vol:.4,delay:.9})}
   };
   const GAP={thunder:350,unleash:800,finisher:1500,roar:900,ultwarn:900,arrow:60,zap:50,holy:90,shadow:90,knife:45,bolt:55,shard:45,hit:28,die:22,gem:22,burst:45,crit:50,cleave:70,axe:90,storm:300,hurt:120,slam:110,nova:110};
-  let listenerX=0,duckT=0;const SFX_IMP={boss:1,hurt:1,level:1,unleash:1,ultwarn:1,evo:1,jackpot:1,over:1,finisher:1,chest:1,heart:1,fail:1,surge:1,click:1,pickup:1};
+  let listenerX=0,duckT=0;const SFX_IMP={px_glacial:1,px_eclipse:1,px_wildfire:1,px_avalanche:1,px_overload:1,px_maw:1,boss:1,hurt:1,level:1,unleash:1,ultwarn:1,evo:1,jackpot:1,over:1,finisher:1,chest:1,heart:1,fail:1,surge:1,click:1,pickup:1};
   const MUFFLE={hurt:[1100,.45]};  /* 3.57 during play the music only dips when something bad happens to you: a hit, or a slow or curse landing */
   function muffle(f,d){if(!musLP||!ac)return;const fq=musLP.frequency,t=ac.currentTime;try{fq.cancelScheduledValues(t);fq.setValueAtTime(Math.min(fq.value,18000),t);fq.exponentialRampToValueAtTime(f,t+.06);fq.setValueAtTime(f,t+d*.45);fq.exponentialRampToValueAtTime(18000,t+d)}catch(_){}}
   function play(n,arg,x){
@@ -7751,7 +7764,7 @@ function pactDmg(o,fN,fE,fB){if(!o||o.dead||o.encHide)return;const mh=o.maxHp||1
   rxHit(o,mh*f*(1+.3*Math.min(4,G.items.catalyst||0)+(G.items.elemlord?.5:0)),null)}
 function pactIn(x,y,R,ex){const L=[];for(const o of enNear(x,y,R+60))if(!o.dead&&!o.encHide&&o!==ex&&(o.x-x)**2+(o.y-y)**2<(R+(o.r||12))**2)L.push(o);return L}
 function pactFire(e){const k=G.pact,P=PACT[k];if(!P)return;G.res=0;G.resGT=G.t+1.2;G.pactN=(G.pactN||0)+1;const x=e.x,y=e.y;
-  PP.foc=1.9;G.rxSl=.55;try{SFX.dip(1.4)}catch(_){}SFX.play('surge');SFX.play('nova',0,x);shake(10);
+  PP.foc=1.9;G.rxSl=.55;try{SFX.dip(1.4)}catch(_){}SFX.play('px_'+k);camPunch(k==='eclipse'?4:7);shake(10);
   G._rxE=1;try{PACT_FX[k](e,x,y)}catch(err){console.error('pact',err)}finally{G._rxE=0}
   if(G.items.elemcore)ultCharge(.25*Math.min(3,G.items.elemcore));
   if(G.items.transmuter)rxHeal(.2);
@@ -7778,7 +7791,7 @@ const PACT_FX={
   eclipse(e,x,y){PP.foc=2.2;const R=380,sun=new THREE.Mesh(RXG.sph,rxMat(0x08040e,.95,false)),hal=new THREE.Mesh(RXG.ring,rxMat(0xffe68a,.95,true));sun.position.set(x,150,y);hal.position.set(x,150,y);
     rxFx(1.05,k=>{const s=10+80*Math.min(1,k*1.6),f=k<.8?1:(1-k)/.2;sun.scale.setScalar(s);hal.scale.setScalar(s*1.12);hal.lookAt(cam.position);sun.material.opacity=.95*f;hal.material.opacity=.95*f;
       if(Math.random()<.8){const a=Math.random()*6.283;spark(x+Math.cos(a)*230,y+Math.sin(a)*230,150,0xc27cff,1,-300)}},[sun,hal]);
-    G.echo.push({t:.8,fn:()=>{if(!G)return;RXFX.pillars(x,y,0xffffff,1,0);RXFX.pillars(x,y,0xffe14d,8,R*.55);RXFX.sphere(x,y,0xffe680,R,.6);RXFX.shock(x,y,0xfff2b0,3,R*1.15,.35);shake(13);
+    G.echo.push({t:.8,fn:()=>{if(!G)return;camPunch(9);RXFX.pillars(x,y,0xffffff,1,0);RXFX.pillars(x,y,0xffe14d,8,R*.55);RXFX.sphere(x,y,0xffe680,R,.6);RXFX.shock(x,y,0xfff2b0,3,R*1.15,.35);shake(13);
       for(const o of pactIn(x,y,R))pactDmg(o,1.5,.5,.07);rxHeal(.1)}})},
   wildfire(e,x,y){RXFX.petals(x,y,0xff7a1a,10,230,.9,6);RXFX.petals(x,y,0x9cff4a,8,150,.8,10);const R=900,done=new Set(),r1=new THREE.Mesh(RXG.ring,rxMat(0xff8a2a,.9,true)),r2=new THREE.Mesh(RXG.ring,rxMat(0xffe07a,.7,true));
     for(const m of [r1,r2]){m.rotation.x=-Math.PI/2;m.position.set(x,4,y)}
@@ -7794,7 +7807,7 @@ const PACT_FX={
         if(q>=1){const f=Math.max(0,1-(o.t-dl-.32)*1.4);m.material.opacity=.96*f;gl.material.opacity=.35*f}},[m,gl])}},
   overload(e,x,y){const orb=new THREE.Mesh(RXG.sph,rxMat(0xffe080,.85,true));orb.position.set(x,30,y);
     rxFx(.45,k=>{orb.scale.setScalar(10+42*k+Math.sin(k*40)*4);if(Math.random()<.7)pactBolt([[x,y,30],[x+rnd(-90,90),y+rnd(-90,90),rnd(5,70)]],0xffd23f,.12,1.2)},[orb]);
-    G.echo.push({t:.45,fn:()=>{if(!G)return;RXFX.sphere(x,y,0xff8a2a,290,.6);RXFX.sphere(x,y,0xffffff,150,.35);RXFX.shock(x,y,0xffb04a,3,370,.35);shake(11);
+    G.echo.push({t:.45,fn:()=>{if(!G)return;camPunch(8);RXFX.sphere(x,y,0xff8a2a,290,.6);RXFX.sphere(x,y,0xffffff,150,.35);RXFX.shock(x,y,0xffb04a,3,370,.35);shake(11);
       for(const o of pactIn(x,y,270))pactDmg(o,1.4,.45,.06);
       const C=pactIn(x,y,720).filter(o=>(o.x-x)**2+(o.y-y)**2>270*270).slice(0,14);
       C.forEach((o,i)=>G.echo.push({t:.08+i*.06,fn:()=>{if(!G||o.dead)return;pactBolt([[x,y,40],[o.x,o.y,30]],0xffd23f,.22,1.7);RXFX.sphere(o.x,o.y,0xff9a3a,125,.35);addRing(o.x,o.y,135,0xffb04a,.25);
@@ -7804,7 +7817,7 @@ const PACT_FX={
     rxFx(1.1,(k,dt)=>{rift.scale.setScalar(60+R*.6*Math.sin(Math.min(1,k*1.3)*Math.PI/2));rift.rotation.z+=dt*6;core.scale.setScalar(20+45*k);rift.material.opacity=.9*(1-k*k);core.material.opacity=.92*(1-k*k);
       if(k<.8&&!NET.client)for(const o of L){if(o.dead)continue;const ddx=x-o.x,ddy=y-o.y,dd=Math.hypot(ddx,ddy);if(dd>30){const mv=Math.min(dd-30,(300+650*k)*dt);o.x+=ddx/dd*mv;o.y+=ddy/dd*mv}}
       if(Math.random()<.85){const a=Math.random()*6.283;spark(x+Math.cos(a)*R*.7,y+Math.sin(a)*R*.7,30,0xff3a4a,2,-420)}},[rift,core]);
-    G.echo.push({t:.9,fn:()=>{if(!G)return;RXFX.sphere(x,y,0xc8203a,310,.5);RXFX.geysers(x,y,0xff3a4a,10,160,.9,0xff8a9a);shake(12);let n=0;
+    G.echo.push({t:.9,fn:()=>{if(!G)return;camPunch(8);RXFX.sphere(x,y,0xc8203a,310,.5);RXFX.geysers(x,y,0xff3a4a,10,160,.9,0xff8a9a);shake(12);let n=0;
       for(const o of pactIn(x,y,300)){pactDmg(o,1.2,.4,.05);n++}
       const p=G.p;if(!p.downed){const h=Math.min(.3,.03*n)*p.maxHp*healMul();p.hp=Math.min(p.maxHp,p.hp+h);if(h>=1)G.txt.push({x:p.x,y:p.y,h:110,s:'+'+Math.round(h),t:1.2,c:'#ff6a7a',big:1})}}})}};
 
@@ -11125,7 +11138,7 @@ dvOn('dvReset',()=>{if(Date.now()-DEV.resetArm>3000){DEV.resetArm=Date.now();$('
 addEventListener('keydown',e=>{if(e.key==='`'||e.key==='F2'){e.preventDefault();devToggle()}});
 
 /* ---------- beta testing: version tag, error log, feedback report. Tap the version tag 7 times to turn dev tools on or off ---------- */
-const BUILD={ver:'3.76 beta',code:397};
+const BUILD={ver:'3.77 beta',code:398};
 $('verTag').textContent='Beta '+BUILD.ver.replace(' beta','')+' · build '+BUILD.code;
 const ERRS=[];addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+(e.lineno||'?'));if(ERRS.length>5)ERRS.shift()});
 addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+(e.reason&&e.reason.message||e.reason));if(ERRS.length>5)ERRS.shift()});
@@ -12879,7 +12892,10 @@ function rosterCam(dt){if(!ROSTER.on)return false;const asp=W/H,D=900*Math.max(1
   if(ROSTER.fly){ROSTER.fly=Math.min(1,ROSTER.fly+dt*2.2);const S=ROSTER.slots[ROSTER.fi],e=ROSTER.fly*ROSTER.fly*(3-2*ROSTER.fly);
     px+=(S.x-px)*e;py+=(120-py)*e;pz+=(S.z+260-pz)*e;lx+=(S.x-lx)*e;ly+=(48-ly)*e;lz+=(S.z-lz)*e;if(ROSTER.fly>=1){rosterShow(false);menuP.face=0;SELROT.pop=1;try{$('goBtn').focus()}catch(_){}return false}}
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}cam.position.set(px,py,pz);cam.lookAt(lx,ly,lz);return true}
-function rosterTick(dt,showcase){if(!ROSTER.on&&cam.fov!==50){cam.fov=50;cam.updateProjectionMatrix()}if(!ROSTER.built)return;const on=!!(showcase&&ROSTER.on);ROSTER.g.visible=on;if(on){scene.fog.near=2400;scene.fog.far=5200}
+/* 3.77 camera punch: a quick lens push-in when a Pact reaction fires, then an easy return */
+const CAMP={on:0,t:0,a:0};function camPunch(a){if(REDUCED)return;const left=CAMP.on?CAMP.a*Math.max(0,1-CAMP.t/.9):0;CAMP.on=1;CAMP.t=0;CAMP.lt=0;CAMP.a=Math.max(a,left)}
+function camPunchF(dt){if(!CAMP.on)return 0;const nw=performance.now();CAMP.t+=Math.min(.1,(nw-(CAMP.lt||nw))/1000);CAMP.lt=nw;const t=CAMP.t;if(t>.9){CAMP.on=0;return 0}const k=t<.09?t/.09:1-(t-.09)/.81;return CAMP.a*k*k*(3-2*k)}
+function rosterTick(dt,showcase){const tf=50-(ROSTER.on?0:camPunchF(dt));if(!ROSTER.on&&Math.abs(cam.fov-tf)>.01){cam.fov=tf;cam.updateProjectionMatrix()}if(!ROSTER.built)return;const on=!!(showcase&&ROSTER.on);ROSTER.g.visible=on;if(on){scene.fog.near=2400;scene.fog.far=5200}
   for(const S of ROSTER.slots){S.aura.g.visible=on}if(!on)return;
   const t=idleT;
   ROSTER.slots.forEach((S,i)=>{const m=MODELS[S.k];if(!m)return;const art=rosterArt(S);m.visible=!art;const cur=i===selIdx,hv=i===ROSTER.hv,tg=cur||hv?1:0;S.hov+=(tg-S.hov)*Math.min(1,dt*8);
