@@ -1,5 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
-contextBridge.exposeInMainWorld('swarmrend',{onUpdate:cb=>ipcRenderer.on('upd',(_,m)=>cb(m)),desktop:true});
+contextBridge.exposeInMainWorld('swarmrend',{onUpdate:cb=>ipcRenderer.on('upd',(_,m)=>cb(m)),desktop:true,
+  bench:{info:()=>ipcRenderer.invoke('pb-info'),start:o=>ipcRenderer.invoke('pb-start',o),pause:p=>ipcRenderer.send('pb-pause',!!p),stop:()=>ipcRenderer.send('pb-stop'),
+    onProgress:cb=>ipcRenderer.on('pb-prog',(_,m)=>cb(m)),onDone:cb=>ipcRenderer.on('pb-done',(_,m)=>cb(m))}});
 /* Save file mirror (game pages only). On start: if the save file is newer than what this PC has (for example Steam Cloud brought it
    from another computer), or this PC has nothing, load it. While playing: write every change back to the file. */
 if(location.protocol==='app:')try{

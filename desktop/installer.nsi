@@ -9,7 +9,7 @@ Unicode true
   !define SRC "out\win-unpacked"
 !endif
 !ifndef VER
-  !define VER "1.1.0"
+  !define VER "1.2.0"
 !endif
 
 Name "${APP}"
