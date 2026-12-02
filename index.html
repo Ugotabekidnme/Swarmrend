@@ -316,6 +316,25 @@ button.big{font-size:30px;padding:16px 56px}
   .selabil{position:static;order:1;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:none;margin:0}
   .selabil .ak{grid-column:1/-1}.selpanel{order:2}.selabil .ab{padding:5px 8px}.selabil .ab span{-webkit-line-clamp:1}
   .passivecard{padding:10px 12px;gap:3px}.passivecard p{font-size:13px;line-height:1.3;margin:0}}
+/* 4.00 phone portrait (Dalton: the menu sat in a heap at the bottom, over the hero): abilities go up under the hero's name,
+   the hero stands clear in the middle, and the bottom keeps a short panel; the dark wash is lighter */
+@media (max-width:700px) and (orientation:portrait){
+  .sel{background:linear-gradient(to top,rgba(26,16,51,.82) 0,rgba(26,16,51,.55) 26%,rgba(26,16,51,0) 46%),linear-gradient(to bottom,rgba(26,16,51,.55) 0,rgba(26,16,51,0) 26%)}
+  .selwrap{gap:6px}.selabil{order:0;margin-top:2px}.spacer{order:1;flex:1 1 auto;min-height:8vh}.selpanel{order:2;gap:6px}
+  #selGal,#selTal,#selMast{padding:6px 12px;min-height:0;font-size:13px}#selMast #smLv{font-size:16px}
+  .selpanel .btnrow{gap:6px}.selpanel .btnrow button{padding:7px 12px;font-size:14px;min-height:0}.selpanel .btnrow #goBtn{padding:10px 18px;font-size:20px}
+  .selabil .ab{background:rgba(26,16,51,.62);padding:4px 8px}.selabil .ab span{display:none}
+  .passivecard{padding:8px 12px}.passivecard p{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+  .passivecard .selUltDesc{-webkit-line-clamp:1}.passivecard .selUltAlt{display:none}
+  #selBest{margin:0;font-size:12px}.passivecard .plabel{display:none}.sel .kicker{display:none}
+  /* one slim row of four ability chips, and room above the name for the All heroes button */
+  .selabil{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.selabil .ak{display:none}.selabil .ab{padding:4px 5px;border-width:2px;border-left-width:3px;border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+  .selabil .ab b{font-size:11.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.selabil .ab b small{display:none}.selabil .ab>*:not(b){font-size:10px;line-height:1.1}
+  /* talent cards on a phone: the epic header on one line, no pill/sub line, so 'Decide later' stays on screen */
+  #shrinePick.talMode.tfOn #shKicker,#shrinePick.talMode.tfOn #shDesc .tpSub,#shrinePick.talMode.tfOn #shDesc .tpips{display:none}
+  #shrinePick.talMode.tfOn #shName{font-size:clamp(20px,6.4vw,30px);gap:.3em;white-space:nowrap}#shrinePick.talMode.tfOn #shName::before,#shrinePick.talMode.tfOn #shName::after{flex-basis:clamp(14px,6vw,40px)}
+  #shrinePick.talMode.tfOn .box{gap:4px;padding-top:6px}
+  .selwrap{padding-top:36px;box-sizing:border-box}#selBest{display:none}.selpanel{grid-template-columns:1fr 1fr}.selpanel>*{grid-column:1/-1}.selpanel>#selGal{grid-column:1}.selpanel>#selMast{grid-column:2}.selpanel>#selGal[hidden]+#selTal+#selMast,.selpanel>#selGal[hidden]~#selMast{grid-column:1/-1}#selGal{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#selMast small{display:none}.passivecard p{-webkit-line-clamp:2}#selMast small{font-size:11px}#rosterBtn{top:calc(6px + env(safe-area-inset-top,0px));left:10px;padding:5px 11px;font-size:13px}}
 .rep{display:grid;gap:10px;text-align:left;background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:12px 14px;font:700 13px/1.35 var(--body);max-height:42vh;overflow-y:auto;touch-action:pan-y}
 .rep h3{margin:0 0 4px;font:400 17px/1 var(--display);color:var(--sun);letter-spacing:.02em}
 .rep .rk{color:var(--muted)}.rep b{color:#fff}.rep .ok{color:#7ed957}.rep .bad{color:#ff8a8a}
@@ -375,6 +394,20 @@ body.hudPrev #hud *{pointer-events:none!important}.setRow{justify-content:flex-s
 #bossCard.show{animation:bcard 2.6s ease-out forwards}  /* 3.68 smaller, under the boss bar, shorter: never over the fight */
 @media (max-width:700px){#bossCard{top:calc(206px + env(safe-area-inset-top,0px))}body:has(#bossbar:not([hidden])) #toast.strip{top:calc(172px + env(safe-area-inset-top,0px))!important}}
 @media (orientation:landscape) and (max-height:540px){#bossCard{top:calc(70px + env(safe-area-inset-top,0px))}}
+#twVote{position:fixed;right:12px;top:30%;width:236px;z-index:11;pointer-events:none;background:linear-gradient(#1d1134f2,#120a22f2);border:2px solid #9146ff;border-radius:12px;padding:9px 11px 10px;color:#fff;font:13px/1.25 system-ui,sans-serif;box-shadow:0 0 22px #9146ff55,0 6px 18px #0008;transform:translateX(130%);transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+#twVote.show{transform:none}
+#twVote .twH{font-family:"Lilita One",sans-serif;font-size:18px;color:#e2d2ff;letter-spacing:.4px;text-shadow:0 2px 0 #2a0f5c}
+#twVote .twS{opacity:.8;font-size:11.5px;margin:1px 0 6px}
+#twVote .twO{position:relative;margin:5px 0;padding:5px 8px;border-radius:8px;background:#ffffff0f;overflow:hidden}
+#twVote .twO>i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);opacity:.32;transition:width .3s}
+#twVote .twO b,#twVote .twO em,#twVote .twO small{position:relative}
+#twVote .twO em{float:right;font-style:normal;opacity:.9;font-weight:700}
+#twVote .twO small{display:block;opacity:.75;font-size:11px}
+#twVote .twO.win{box-shadow:inset 0 0 0 2px var(--c),0 0 14px var(--c)}
+#twVote .twO.lose{opacity:.45}
+#twVote .twT{height:4px;background:#ffffff22;border-radius:2px;margin-top:7px;overflow:hidden}#twVote .twT>i{display:block;height:100%;background:#9146ff}
+#twVote .twE{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0}
+@media (max-width:700px){#twVote{width:172px;top:20%;right:6px;font-size:11px;padding:7px 8px}#twVote .twH{font-size:15px}#twVote .twO small{display:none}}
 #bossStamp{position:fixed;left:0;right:0;top:22%;display:grid;justify-items:center;gap:4px;pointer-events:none;opacity:0;z-index:12;text-align:center;padding:0 16px}#bossStamp b{font:400 clamp(40px,10vw,92px)/1 var(--display);letter-spacing:.04em;color:#fff6d8;-webkit-text-stroke:3px #1a0c22;paint-order:stroke fill;text-shadow:0 5px 0 #1a0c22,0 0 22px var(--sc),0 0 48px var(--sc),0 0 90px var(--sc)}#bossStamp small{font:900 clamp(12px,3vw,18px)/1 var(--body);letter-spacing:.35em;text-transform:uppercase;color:var(--sc);text-shadow:0 2px 0 #1a0c22,0 0 12px rgba(0,0,0,.8)}#bossStamp.show{animation:slain 2s cubic-bezier(.2,.9,.3,1) forwards}
 #slain{position:fixed;left:0;right:0;top:34%;display:grid;justify-items:center;gap:2px;pointer-events:none;opacity:0;z-index:12;text-align:center}#slain b{font:400 clamp(54px,14vw,120px)/1 var(--display);letter-spacing:.06em;color:#fff6d8;-webkit-text-stroke:3px #1a0c22;paint-order:stroke fill;text-shadow:0 5px 0 #1a0c22,0 0 22px var(--sc,#ffd23f),0 0 48px var(--sc,#ffd23f),0 0 90px var(--sc,#ffd23f)}#slain small{font:900 clamp(12px,3vw,18px)/1 var(--body);letter-spacing:.35em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(10,6,20,.8)}#slain.show{animation:slain 1.25s cubic-bezier(.2,.9,.3,1) forwards}@keyframes slain{0%{opacity:0;transform:scale(2.4)}10%{opacity:1;transform:scale(.94)}16%{transform:scale(1.03)}22%{transform:scale(1)}72%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.08)}}
 @keyframes bcard{0%{opacity:0;transform:scale(1.4)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
@@ -809,6 +842,16 @@ body.dead canvas,body.dead.onMenu canvas,body.dead.onMenu.onSel canvas{filter:gr
   .tc .tcTop{grid-area:top;margin:0 -14px 6px}.tc .tcIco{grid-area:ico;width:50px;height:50px;font-size:24px;margin:0;align-self:start}.tc .tcName{grid-area:name;font-size:19px}.tc .tcDesc{grid-area:desc;font-size:13px}.tc .tcGo{display:none}}
 /* 3.90 painted talent frames */
 #shrinePick.talMode.tfOn .box{width:min(980px,96vw)}
+#shrinePick.talMode.tfOn #shName{display:flex;align-items:center;justify-content:center;gap:.45em;font:400 clamp(28px,4.4vw,50px)/1.05 var(--display);letter-spacing:.07em;text-transform:uppercase;margin:2px 0 0}
+#shrinePick.talMode.tfOn #shName .tEpic{background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 38%,#ffb02e 70%,#b8601a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #1a0c22) drop-shadow(0 0 2px #1a0c22) drop-shadow(0 0 16px rgba(255,180,50,.5));padding:0 .05em}
+#shrinePick.talMode.tfOn #shName::before,#shrinePick.talMode.tfOn #shName::after{content:'';flex:0 1 clamp(30px,11vw,150px);height:14px;background:radial-gradient(circle at 100% 50%,#fff2b0 0 3px,transparent 4px),linear-gradient(90deg,transparent,#ffd23f 70%,#fff2b0);-webkit-mask:linear-gradient(#000 0 0) center/100% 2px no-repeat,radial-gradient(circle at 100% 50%,#000 0 5px,transparent 6px);mask:linear-gradient(#000 0 0) center/100% 2px no-repeat,radial-gradient(circle at 100% 50%,#000 0 5px,transparent 6px);filter:drop-shadow(0 0 6px rgba(255,200,80,.7))}
+#shrinePick.talMode.tfOn #shName::after{transform:scaleX(-1)}
+#shrinePick.talMode.tfOn #shName.tEpicIn .tEpic{animation:tEpicIn .7s cubic-bezier(.2,.9,.3,1.2) both}
+#shrinePick.talMode.tfOn #shName.tEpicIn::before,#shrinePick.talMode.tfOn #shName.tEpicIn::after{animation:tEpicLine .8s .15s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tEpicIn{0%{opacity:0;transform:scale(1.5);letter-spacing:.35em;filter:blur(6px) drop-shadow(0 0 30px #ffd23f)}100%{opacity:1;transform:none}}
+@keyframes tEpicLine{0%{opacity:0;flex-basis:0}100%{opacity:1}}
+#shrinePick.talMode.tfOn #shDesc .tpTxt{font:800 12px/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:#f3d79a;text-shadow:0 2px 0 rgba(0,0,0,.65)}
+
 #shrinePick.talMode.tfOn #shOpts{width:min(900px,100%,calc((100vh - 210px) * 2.25));gap:clamp(10px,2vw,22px);margin-inline:auto}
 #shrinePick.talMode #shOpts .shChoice.tf{position:relative;display:block;padding:0;min-height:0;aspect-ratio:var(--ar);background:center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;container-type:inline-size;
   filter:drop-shadow(0 10px 16px rgba(0,0,0,.65));transition:transform .14s,filter .14s;color:#fff;text-transform:none;letter-spacing:0}
@@ -963,6 +1006,7 @@ setTimeout(function(){var s=document.getElementById('splash');if(s&&!window.__sp
 <div id="vig"></div>
 
 <div id="abyssTint"></div>
+<div id="twVote" aria-live="polite"></div>
 <div id="hud" hidden>
   <div id="bossbar" hidden><span class="out" id="bossName">The Abyssal Tyrant</span><div class="bar"><i id="bossFill"></i></div><div class="tolbar" title="Crowd-control tolerance"><i id="bossTol"></i></div></div>
   <div id="combo" class="out" aria-live="off"></div>
@@ -1244,7 +1288,7 @@ setTimeout(function(){var s=document.getElementById('splash');if(s&&!window.__sp
     </div>
       </div>
       <div data-sp="acct" hidden><h3>Account</h3><div id="acctBox"></div></div>
-      <div data-sp="game" hidden><h3>Run data</h3><div class="btnrow setRow"><button id="telBtn" class="ghost">Share anonymous run data: On</button></div><p class="rk" style="margin:0 0 10px">When a run ends, the game sends a short anonymous summary (hero, difficulty, how long you lasted, what killed you, your build and your frame rate) to help balance the game. No name, email or account is attached. Turn it off any time. <a href="https://ugotabekidnme.github.io/Swarmrend/privacy.html" target="_blank" rel="noopener" style="color:#9fe8ff">Privacy details</a></p><h3>Benchmark</h3><p class="rk" style="margin:0 0 6px">An automated test run: the game plays itself as fast as your device allows, collects every crystal and chest, picks abilities and items for you, and hands you a full report at the end. Your hero cannot die (deaths are counted instead). No gold, shards or achievements, and never ranked.</p><div class="btnrow setRow"><button id="bnLen" class="ghost">Length: Standard (12:00)</button><button id="bnSpd" class="ghost">Speed: up to 16×</button><button id="bnPath" class="ghost">Subclass: bot picks</button></div><div class="btnrow setRow bnNums"><label class="bnIn">Runs per hero <input id="bnRunsN" type="number" inputmode="numeric" min="0" max="99" step="1" value="1"></label><label class="bnIn">Time limit <input id="bnTimeN" type="number" inputmode="numeric" min="0" max="1440" step="5" value="0"> min</label></div><div class="rk" id="bnNumHint" style="margin:2px 0 4px"></div><div class="rk" style="margin:6px 0 4px">Heroes to test (tap to toggle):</div><div id="bnHeroes" class="btnrow setRow" style="flex-wrap:wrap;gap:6px"></div><div class="btnrow setRow"><button id="bnAllH" class="ghost">Select all</button><button id="bnNoneH" class="ghost">Clear</button><button id="bnGo" class="ghost">▶ Run benchmark</button></div><div id="bnMsg" class="rk"></div><h3>Keyboard</h3><div id="keyBox" class="soundbox"></div><h3>Gameplay</h3><div class="btnrow setRow"><button id="tutBtn" class="ghost">Tutorial tips: On</button><button id="talModeBtn" class="ghost" hidden style="display:none">Talents: Pick during runs</button><button id="tutAgain" class="ghost">Show tips again</button></div><div id="tutMsg" class="rk"></div><h3>Privacy</h3><div class="btnrow setRow"><button id="lbOffBtn" class="ghost" aria-pressed="true">Post runs to global leaderboard: On</button></div><div id="lbOffMsg" class="rk"></div></div>
+      <div data-sp="game" hidden><h3>Streamer mode</h3><div class="btnrow setRow"><button id="twBtn" class="ghost">Twitch chat votes: Off</button></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 4px"><input id="twCh" placeholder="Your Twitch channel" maxlength="80" autocomplete="off" spellcheck="false" style="flex:1;min-width:150px;max-width:240px;padding:7px 10px;border-radius:8px;border:1px solid #9146ff;background:#120a22;color:#fff;font-size:14px"><span id="twStat" class="rk" style="font-size:12px"></span></div><p class="rk" style="margin:0 0 10px">Every 3 minutes your chat votes on what happens next: type 1, 2 or 3 in chat for a Blessing, a Curse or Chaos. Elites carry the names of people in your chat. The game only reads your channel's public chat (no login, nothing is posted). Off in benchmarks.</p><h3>Run data</h3><div class="btnrow setRow"><button id="telBtn" class="ghost">Share anonymous run data: On</button></div><p class="rk" style="margin:0 0 10px">When a run ends (or you leave one), the game sends a short anonymous summary (hero, difficulty, how long you lasted, what killed you, your build and your frame rate) to help balance the game, a finished benchmark sends its report the same way, and once a day a tiny "game opened" note (version and device type) so we know how many people play. No name, email or account is attached. Turn it off any time. <span id="telId" style="opacity:.7"></span> <a href="https://ugotabekidnme.github.io/Swarmrend/privacy.html" target="_blank" rel="noopener" style="color:#9fe8ff">Privacy details</a></p><h3>Benchmark</h3><p class="rk" style="margin:0 0 6px">An automated test run: the game plays itself as fast as your device allows, collects every crystal and chest, picks abilities and items for you, and hands you a full report at the end. Your hero cannot die (deaths are counted instead). No gold, shards or achievements, and never ranked.</p><div class="btnrow setRow"><button id="bnLen" class="ghost">Length: Standard (12:00)</button><button id="bnSpd" class="ghost">Speed: up to 16×</button><button id="bnPath" class="ghost">Subclass: bot picks</button></div><div class="btnrow setRow bnNums"><label class="bnIn">Runs per hero <input id="bnRunsN" type="number" inputmode="numeric" min="0" max="99" step="1" value="1"></label><label class="bnIn">Time limit <input id="bnTimeN" type="number" inputmode="numeric" min="0" max="1440" step="5" value="0"> min</label></div><div class="rk" id="bnNumHint" style="margin:2px 0 4px"></div><div class="rk" style="margin:6px 0 4px">Heroes to test (tap to toggle):</div><div id="bnHeroes" class="btnrow setRow" style="flex-wrap:wrap;gap:6px"></div><div class="btnrow setRow"><button id="bnAllH" class="ghost">Select all</button><button id="bnNoneH" class="ghost">Clear</button><button id="bnGo" class="ghost">▶ Run benchmark</button></div><div id="bnMsg" class="rk"></div><h3>Keyboard</h3><div id="keyBox" class="soundbox"></div><h3>Gameplay</h3><div class="btnrow setRow"><button id="tutBtn" class="ghost">Tutorial tips: On</button><button id="talModeBtn" class="ghost" hidden style="display:none">Talents: Pick during runs</button><button id="tutAgain" class="ghost">Show tips again</button></div><div id="tutMsg" class="rk"></div><h3>Privacy</h3><div class="btnrow setRow"><button id="lbOffBtn" class="ghost" aria-pressed="true">Post runs to global leaderboard: On</button></div><div id="lbOffMsg" class="rk"></div></div>
       <div data-sp="display" hidden><h3>Display</h3><div class="btnrow setRow"><button id="gfxBtn2" class="ghost">Graphics: Auto</button><button id="fpsBtn2" class="ghost">FPS: off</button><button id="capBtn" class="ghost">Frame rate: 60</button><button id="clipHudBtn" class="ghost">Clip: clean screen off</button><button id="clipCamBtn" class="ghost">Clip camera: Normal</button><button id="clipSlowBtn" class="ghost">Clip slow motion: off</button><button id="dmgBtn2" class="ghost">Damage numbers: All</button><button id="lookBtn2" class="ghost">Look: Classic</button></div><div class="vrow abRow"><span class="vlab">Ability effects</span><input type="range" id="abVol" min="0" max="100" step="5" value="100" aria-label="Ability effects opacity"><span id="abVolV">100%</span></div></div>
       <div data-sp="hud" hidden><h3>Show on screen</h3><div class="rk">Tap to show or hide each part of the HUD.</div><div class="hudTogs" id="hudTogs"></div><h3>Layout</h3><div class="btnrow setRow"><button id="hudMoveBtn">✥ Move HUD</button><button id="hudPosReset" class="ghost">Reset positions</button></div><div class="rk">Drag any part of the HUD to a new spot. Everything snaps to a grid so it lines up neatly.</div><h3>HUD scale</h3><div class="rk">Pick what to resize, then slide. Your HUD shows behind this screen so you can see it change.</div>
         <div class="btnrow setRow hudPick" id="hudPick" role="group" aria-label="HUD element"></div>
@@ -1742,6 +1786,8 @@ const _pl=new THREE.Vector3(),_pg=new THREE.Vector3();
 function ppGrade(dt){let L=[.008,.004,.024],Gn=[1,.99,.95],s=1.06,c=1.1;
   if(G&&!G.lair&&!G.zone&&PP_BIO[G.bio||0]){const B=PP_BIO[G.bio||0];L=B[0];Gn=B[1];s=B[2];c=B[3]}
   const T=G&&!G.lair?PP_TOD[TOD.ph]||PP_TOD.day:PP_TOD.day,k=Math.min(1,dt*1.5);
+  {const tw=G&&G.tyrF&&G.king&&!G.king.dead&&!G.lair?1:0;PP.tyK=(PP.tyK||0)+(tw-(PP.tyK||0))*Math.min(1,dt*1.2);const ow=G&&G.omenU>G.t&&!G.lair?1:0;PP.omK=(PP.omK||0)+(ow-(PP.omK||0))*Math.min(1,dt*(ow?.45:1.2));if(G&&G.dawnT>0)G.dawnT-=dt;const dw=G&&G.dawnT>0?Math.min(1,G.dawnT/3):0;  // 3.93: blood sky in the Tyrant's last phase, a golden dawn after it falls
+    const mx=(A,B,k)=>A.map((v,i)=>v+(B[i]-v)*k);if(PP.tyK>.01){L=mx(L,[.07,0,.03],PP.tyK);Gn=mx(Gn,[1.1,.72,.76],PP.tyK);s+=(1.18-s)*PP.tyK;c+=(1.22-c)*PP.tyK}if(PP.omK>.01){L=mx(L,[.02,0,.035],PP.omK);Gn=Gn.map(v=>v*(1-.34*PP.omK));s-=.3*PP.omK;c+=.08*PP.omK}if(dw>0){L=mx(L,[.035,.022,0],dw);Gn=mx(Gn,[1.14,1.05,.86],dw);s+=(1.14-s)*dw}}
   _pl.set(L[0],L[1],L[2]);_pg.set(Gn[0]*T[0],Gn[1]*T[1],Gn[2]*T[2]);PP.lift.lerp(_pl,k);PP.gain.lerp(_pg,k);PP.sat+=(s-PP.sat)*k;PP.con+=(c-PP.con)*k;
   const p=G&&G.p,low=p&&!p.downed&&p.hp<p.maxHp*.3?1:0;PP.t+=dt;PP.hurt+=((low?.35+.25*Math.sin(PP.t*5):0)-PP.hurt)*Math.min(1,dt*6)}
 function ppTarget(w,h,ms){const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,stencilBuffer:true};
@@ -1752,13 +1798,98 @@ function ppEnsure(){R.getDrawingBufferSize(_ppv);const w=Math.max(1,_ppv.x|0),h=
   const bw=Math.max(1,w>>2),bh=Math.max(1,h>>2);PP.b1=ppTarget(bw,bh,false);PP.b2=ppTarget(bw,bh,false)}
 function ppPass(mat,target){PP_QUAD.material=mat;R.setRenderTarget(target);R.render(PP.sc,PP.cam)}
 let PP_LAST=0;
-function postRender(sc,cam){try{occTick(cam)}catch(_){}if(MOBILE){SHF^=1;R.shadowMap.autoUpdate=!!SHF}const k=gfxKey();if(k==='low'||PP.fail||PP.off){R.render(sc,cam);return}
+/* 4.00: 120 fps work. Instanced batches with nothing in them (enemy kinds not on screen, empty effect pools) still cost a
+   draw call each in every pass (main + shadow). Hide them for the frame and put them back after: same picture, fewer calls */
+const IMS={a:[],t:0,h:[]};
+function imSkip(sc){const now=performance.now();if(now-IMS.t>1500){IMS.t=now;IMS.a.length=0;sc.traverse(o=>{if(o.isInstancedMesh)IMS.a.push(o)})}
+  const h=IMS.h;h.length=0;for(const o of IMS.a)if(o.visible&&o.count===0){o.visible=false;h.push(o)}}
+function imBack(){for(const o of IMS.h)o.visible=true;IMS.h.length=0}
+/* 4.00 STREAMER MODE (Dalton: Twitch chat choice options). The game reads the streamer's public Twitch chat anonymously
+   (IRC over WebSocket as a 'justinfan' guest: no login, no app approval, nothing posted). CHAT'S VERDICT: from 2:30 and then every
+   3:00 of run time, chat gets 30 real seconds to type 1, 2 or 3: a Blessing, a Curse or Chaos. The winner lands with a stamp and timed
+   effects last 60s. NAMED ELITES: every elite and Colossus spawned while chat is connected carries a recent chatter's name.
+   Solo and co-op host only, never in benchmarks. Real seconds for the vote because the stream runs a few seconds behind the game. */
+const TW={ch:'',on:false,ws:null,ok:false,retry:0,names:[],vote:null,dT:0,url:'wss://irc-ws.chat.twitch.tv:443',VOTE_MS:30000,FIRST:150,EVERY:180,DUR:60};
+try{TW.ch=localStorage.getItem('sb_twch')||'';TW.on=localStorage.getItem('sb_twon')==='1'}catch(_){}
+function twValid(c){return /^[a-zA-Z0-9_]{3,25}$/.test(c||'')}
+function twConnect(){twClose();if(!TW.on||!twValid(TW.ch)){twStat();return}let ws;try{ws=new WebSocket(window.__twWS||TW.url)}catch(_){twRetry();return}TW.ws=ws;twStat();
+  ws.onopen=()=>{try{ws.send('CAP REQ :twitch.tv/tags');ws.send('PASS SCHMOOPIIE');ws.send('NICK justinfan'+(10000+Math.floor(Math.random()*80000)));ws.send('JOIN #'+TW.ch.toLowerCase())}catch(_){}};
+  ws.onmessage=ev=>{for(const l of String(ev.data).split('\r\n'))try{twLine(l)}catch(_){}};
+  ws.onclose=()=>{if(TW.ws!==ws)return;TW.ws=null;TW.ok=false;twStat();twRetry()};ws.onerror=()=>{}}
+function twRetry(){clearTimeout(TW.rt);if(!TW.on)return;TW.rt=setTimeout(twConnect,Math.min(30000,2000*(++TW.retry)))}
+function twClose(){clearTimeout(TW.rt);const w=TW.ws;TW.ws=null;TW.ok=false;if(w)try{w.close()}catch(_){}}
+function twLine(l){if(!l)return;if(l.startsWith('PING')){try{TW.ws&&TW.ws.send('PONG'+l.slice(4))}catch(_){}return}
+  let tags='';if(l[0]==='@'){const i=l.indexOf(' ');tags=l.slice(1,i);l=l.slice(i+1)}
+  if(/ 366 /.test(l)||/ ROOMSTATE /.test(l)){if(!TW.ok){TW.ok=true;TW.retry=0;twStat()}return}
+  if(/ NOTICE /.test(l)&&/(msg_channel_suspended|does not exist|Login unsuccessful)/i.test(l)){TW.bad=1;twStat();return}
+  const m=l.match(/^:([^!\s]+)![^\s]+ PRIVMSG #[^\s]+ :(.*)$/);if(!m)return;
+  let name=m[1];const dn=tags.match(/(?:^|;)display-name=([^;]*)/);if(dn&&/^[A-Za-z0-9_]{1,25}$/.test(dn[1]))name=dn[1];
+  if(!/^[A-Za-z0-9_]{1,25}$/.test(name))return;twMsg(name,m[2].trim())}
+function twMsg(name,txt){const now=performance.now(),k=name.toLowerCase();if(/bot$/i.test(name)||k==='nightbot'||k==='streamelements'||k==='moobot'||k==='fossabot')return;
+  const me=k===TW.ch.toLowerCase(),L=TW.names;let o=null;if(!me){const i=L.findIndex(x=>x.k===k);if(i>=0)o=L.splice(i,1)[0];o=o||{k,n:name};o.t=now;L.push(o);if(L.length>300)L.shift()}
+  const V=TW.vote;if(V&&V.res===undefined){const q=txt.replace(/^!/,'').match(/^([123])(?!\d)/);if(q){V.v.set(k,+q[1]-1);if(o)o.vt=now}}}
+function twName(){const now=performance.now(),L=TW.names.filter(o=>now-o.t<900000);if(!L.length)return null;const used=G.chUsed||(G.chUsed=new Set()),fresh=L.filter(o=>!used.has(o.k)),P=fresh.length?fresh:L,vt=P.filter(o=>o.vt&&now-o.vt<600000),S=vt.length&&Math.random()<.6?vt:P;
+  const o=S[(Math.random()*S.length)|0];used.add(o.k);return o.n}  /* recent chatters (15 min), voters first, no repeats until everyone had a turn */
+function twStat(){const s=$('twStat');if(s)s.textContent=!TW.on?'':!twValid(TW.ch)?'Type your channel name':TW.bad?'Channel not found':TW.ok?'● Connected to #'+TW.ch.toLowerCase():TW.ws?'Connecting…':'Not connected, retrying…';if(s)s.style.color=TW.ok?'#b9f5c8':'#ffd27a';
+  const b=$('twBtn');if(b)b.textContent='Twitch chat votes: '+(TW.on?'On':'Off')}
+const CHV={
+  bless:[{k:'gold',n:'Golden Hour',i:'💰',d:'Double gold for 60s',dur:1,a:()=>{G.goldM=(G.goldM||1)*2},u:()=>{G.goldM=(G.goldM||1)/2}},
+    {k:'fury',n:"Chat's Fury",i:'🔥',d:'+30% damage for 60s',dur:1,a:()=>{G.st.dmg*=1.3},u:()=>{G.st.dmg/=1.3}},
+    {k:'wise',n:'Wisdom of the Crowd',i:'✨',d:'+50% XP for 60s',dur:1,a:()=>{G.st.xpM+=.5},u:()=>{G.st.xpM-=.5}},
+    {k:'mend',n:'Second Wind',i:'💚',d:'Heal to full right now',a:()=>{const p=G.p;p.hp=p.maxHp;spark(p.x,p.y,40,0x7dffa0,24,160);addRing(p.x,p.y,160,0x7dffa0,.6)}}],
+  curse:[{k:'frenzy',n:'Swarm Frenzy',i:'⚡',d:'Enemies 25% faster for 60s',dur:1,a:()=>{for(const e of G.en)if(!e.dead&&!e.boss&&!e.chSw){e.spd*=1.25;e.chSw=1}},u:()=>{for(const e of G.en)if(e.chSw){e.spd/=1.25;e.chSw=0}}},
+    {k:'horde',n:'The Horde Answers',i:'👹',d:'Twice the spawns for 60s',dur:1},
+    {k:'glass',n:'Glass Bones',i:'🦴',d:'You take 30% more damage for 60s',dur:1},
+    {k:'hide',n:'Ironhide Swarm',i:'🛡️',d:'New enemies +50% health for 60s',dur:1}],
+  chaos:[{k:'ambush',n:'Elite Ambush',i:'👑',d:'3 elites, named after chatters',a:()=>chvElites(3)},
+    {k:'treasure',n:'Treasure Hunt',i:'💎',d:'A treasure elite carrying an item',a:()=>chvTreasure()},
+    {k:'colossus',n:'Colossus Call',i:'🗿',d:'A Colossus answers the chat',a:()=>eliteArrive(()=>spawn('colossus'),1)},
+    {k:'surge',n:'Swarm Surge',i:'🌊',d:'A wave of enemies pours in now',a:()=>{G.surgeT=0}}]};
+const CHV_COL=['#7dffa0','#ff5a6e','#c08bff'];
+function chvOn(k){return !!(G&&G.chF&&G.chF[k]>G.t)}
+function chvTy(){const r=RC(),q=Math.random();return r>300&&q<.3?'wraith':r>90&&q<.6?'brute':r>40?'skitter':'ghoul'}
+function chvElites(n){for(let i=0;i<n;i++)G.echo.push({t:i*.6,fn:()=>{if(G&&!G.ended)eliteArrive(()=>spawn(chvTy(),undefined,undefined,true),0)}})}
+function chvTreasure(){eliteArrive(()=>spawn(chvTy(),undefined,undefined,true),0,e=>{if(e){e.treasure=1;banner('Treasure elite!')}})}
+function chvSpawn(ne,elite){if(!G.chF&&!TW.ok)return;if(chvOn('frenzy')){ne.spd*=1.25;ne.chSw=1}if(chvOn('hide')){ne.hp*=1.5;ne.maxHp=ne.hp}
+  if(TW.on&&TW.ok&&!G.bench&&!NET.client&&(elite||ne.type==='colossus')){const n=twName();if(n)ne.chatName=n}}
+function twKill(e){G.txt.push({x:e.x,y:e.y,h:110,s:e.chatName+' has fallen',t:1.8,c:'#c9a8ff'})}
+function chvEffTick(){const E=G.chE;if(!E||!E.length)return;for(let i=E.length-1;i>=0;i--){const x=E[i];if(G.t>=x.until){E.splice(i,1);try{x.u&&x.u()}catch(_){}}}}
+function twLive(){return !!(G&&!G.ended&&TW.on&&!G.bench&&!NET.client&&!TURBO()&&!PAR.run)}
+function twTick(){const el=$('twVote');if(!twLive()){if(TW.vote)TW.vote=null;if(el&&el.classList.contains('show'))el.classList.remove('show');return}
+  const now=performance.now();if(!G._twT&&G.t>2){G._twT=1;toast('📺 Streamer mode',TW.ok?'Chat connected (#'+TW.ch.toLowerCase()+'). First vote at 2:30.':'Chat not connected yet. Check Settings › Gameplay.','#9146ff')}
+  if(G.chvNext===undefined)G.chvNext=TW.FIRST;
+  const V=TW.vote;if(!V){if(TW.ok&&G.t>=G.chvNext&&!G.fin&&!G.dieS&&!G.ls&&!(G.introT>0))twStart(now)}
+  else if(V.res===undefined){if(now-V.t0>=V.T)twEnd(now)}else if(now>V.until)TW.vote=null;
+  if(now-TW.dT>120){TW.dT=now;twDraw(now)}}
+function twStart(now){const pk=L=>{const c=L.filter(o=>o.k!==(G.chLast||''));return c[(Math.random()*c.length)|0]};
+  TW.vote={o:[pk(CHV.bless),pk(CHV.curse),pk(CHV.chaos)],v:new Map(),t0:now,T:TW.VOTE_MS};try{SFX.play('holy')}catch(_){}}
+function twEnd(now){const V=TW.vote,c=[0,0,0];for(const x of V.v.values())c[x]++;const tot=c[0]+c[1]+c[2];let w;
+  if(!tot)w=(Math.random()*3)|0;else{const mx=Math.max(...c),L=[0,1,2].filter(i=>c[i]===mx);w=L[(Math.random()*L.length)|0]}
+  V.res=w;V.c=c;V.tot=tot;V.until=now+5500;const o=V.o[w];G.chLast=o.k;G.chvNext=G.t+TW.EVERY;
+  try{if(o.a)o.a()}catch(e){console.error('chat verdict',e)}if(o.dur){(G.chE=G.chE||[]).push({k:o.k,n:o.n,i:o.i,w,until:G.t+TW.DUR,u:o.u});(G.chF=G.chF||{})[o.k]=G.t+TW.DUR}
+  (G.chvLog=G.chvLog||[]).push(o.n);rcStamp(tot?'Chat has spoken':'Chat was silent · the swarm chose',o.i+' '+o.n,CHV_COL[w]);
+  toast(o.i+' '+o.n,o.d+(tot?' · '+tot+' vote'+(tot>1?'s':''):''),CHV_COL[w]);try{SFX.play(w===1?'boss':'jackpot')}catch(_){}camPunch(3)}
+function twDraw(now){const el=$('twVote');if(!el)return;const V=TW.vote,E=(G.chE||[]);let h='';
+  if(V){const c=V.c||[0,0,0];if(!V.c)for(const x of V.v.values())c[x]++;const tot=c[0]+c[1]+c[2],left=Math.max(0,Math.ceil((V.T-(now-V.t0))/1000));
+    h=`<div class="twH">${V.res===undefined?'📺 Chat decides':'Chat has spoken'}</div><div class="twS">${V.res===undefined?'Type <b>1</b>, <b>2</b> or <b>3</b> in chat · '+left+'s':tot+' vote'+(tot===1?'':'s')}</div>`+
+      V.o.map((o,i)=>{const pc=tot?Math.round(100*c[i]/tot):0;return `<div class="twO${V.res===undefined?'':V.res===i?' win':' lose'}" style="--c:${CHV_COL[i]}"><i style="width:${pc}%"></i><b>${i+1} · ${o.i} ${o.n}</b><em>${tot?pc+'%':''}</em><small>${['Blessing','Curse','Chaos'][i]}: ${o.d}</small></div>`}).join('')+
+      (V.res===undefined?`<div class="twT"><i style="width:${Math.max(0,100-100*(now-V.t0)/V.T)}%"></i></div>`:'')}
+  else if(E.length)h='<div class="twS" style="margin:0 0 3px">📺 Chat\'s verdict</div>'+E.map(x=>`<div class="twE" style="color:${CHV_COL[x.w]}"><span>${x.i} ${x.n}</span><b>${Math.max(0,Math.ceil(x.until-G.t))}s</b></div>`).join('');
+  if(h!==TW.lastH){TW.lastH=h;el.innerHTML=h}el.classList.toggle('show',!!h)}
+/* 4.00 frame time by minute of the run: how long frames took, and where the time went. logic = game rules, draw = sending the
+   picture to the graphics card, js = all our code that frame, wait = the rest (graphics card, browser, screen refresh) */
+function pmTick(ms){if(!G||G.ended||G.bench||TURBO()||PAR.run||ms>250)return;const m=Math.floor(G.t/60),A=G.pm||(G.pm=[]);const o=A[m]||(A[m]={n:0,ms:0,lg:0,dr:0,js:0,en:0,s8:0,s16:0,mx:0});
+  o.n++;o.ms+=ms;o.lg+=PERF.upL||0;o.dr+=PERF.drLst||0;o.js+=PERF.lj||0;o.en+=G.en.length;if(ms>9)o.s8++;if(ms>17.5)o.s16++;if(ms>o.mx)o.mx=ms}
+function pmRows(){return (G&&G.pm||[]).map((o,m)=>o&&o.n>30?[m,Math.round(1000*o.n/o.ms),+(o.lg/o.n).toFixed(1),+(o.dr/o.n).toFixed(1),+(o.js/o.n).toFixed(1),Math.round(o.en/o.n),Math.round(100*o.s8/o.n),Math.round(100*o.s16/o.n),Math.round(o.mx)]:null).filter(Boolean)}
+function pmText(){const R0=pmRows();if(!R0.length)return '';return 'Frame time by minute (fps · logic/draw/all code ms · enemies · % frames under 110 fps / under 57 fps · worst ms):\n'+R0.map(r=>`  ${r[0]}:00 ${r[1]} fps · ${r[2]}/${r[3]}/${r[4]}ms · ${r[5]} en · ${r[6]}%/${r[7]}% · ${r[8]}ms`).join('\n')+'\n'}
+function postRender(sc,cam){imSkip(sc);try{postRender0(sc,cam)}finally{imBack()}}
+function postRender0(sc,cam){try{occTick(cam)}catch(_){}if(MOBILE){SHF^=1;R.shadowMap.autoUpdate=!!SHF}const k=gfxKey();if(k==='low'||PP.fail||PP.off){R.render(sc,cam);return}
   try{const now=performance.now(),dt=Math.min(.1,(now-(PP_LAST||now))/1000);PP_LAST=now;ppGrade(dt);ppEnsure();
     const sh=R.shadowMap.autoUpdate;R.setRenderTarget(PP.rt);R.render(sc,cam);
     const bloom=k==='high';if(bloom){R.shadowMap.autoUpdate=false;PP_BRIGHT.uniforms.t.value=PP.rt.texture;PP_BRIGHT.uniforms.px.value.set(1/PP.w,1/PP.h);ppPass(PP_BRIGHT,PP.b1);
       PP_BLUR.uniforms.t.value=PP.b1.texture;PP_BLUR.uniforms.d.value.set(1/PP.b1.width,0);ppPass(PP_BLUR,PP.b2);
       PP_BLUR.uniforms.t.value=PP.b2.texture;PP_BLUR.uniforms.d.value.set(0,1/PP.b1.height);ppPass(PP_BLUR,PP.b1);R.shadowMap.autoUpdate=sh}
-    const U=PP_COMP.uniforms;U.ts.value=PP.rt.texture;U.tb.value=PP.b1.texture;U.bk.value=bloom?.38:0;U.sat.value=PP.sat;U.con.value=PP.con;U.vig.value=(lookDark()?.32:.18)+(G&&!G.ended?.16*DENS:0);U.edes.value=G&&!G.ended?.38*DENS:0;U.hurt.value=Math.max(0,PP.hurt);PP.dim=Math.max(0,(PP.dim||0)-dt*1.6);U.dim.value=PP.dim;PP.foc=Math.max(0,(PP.foc||0)-dt*1.1);U.foc.value=Math.min(1,PP.foc);if(PP.sw){const st=(performance.now()-PP.sw.t0)/1000;if(st>.5)PP.sw=null;else{U.swc.value.set(PP.sw.u,PP.sw.v);U.swr.value=.03+st*1.5;U.swa.value=.05*PP.sw.s*(1-st/.5)}}if(!PP.sw)U.swa.value=0;U.asp.value=PP.w/PP.h;
+    const U=PP_COMP.uniforms;U.ts.value=PP.rt.texture;U.tb.value=PP.b1.texture;U.bk.value=bloom?.38:0;U.sat.value=PP.sat;U.con.value=PP.con;U.vig.value=(lookDark()?.32:.18)+(G&&!G.ended?.16*DENS:0);U.edes.value=G&&!G.ended?.38*DENS:0;U.hurt.value=Math.max(0,PP.hurt);PP.dim=Math.max(0,(PP.dim||0)-dt*1.6);U.dim.value=PP.dim;PP.foc=Math.max(0,(PP.foc||0)-dt*1.1);U.foc.value=Math.min(1,PP.foc);if(PP.sw){const st=(performance.now()-PP.sw.t0)/1000;const sT=PP.sw.T||.5;if(st>sT)PP.sw=null;else{const q=st/sT;U.swc.value.set(PP.sw.u,PP.sw.v);U.swr.value=.03+q*.75;U.swa.value=.05*PP.sw.s*(1-q)*(sT>.6?Math.min(1,q*6):1)}}if(!PP.sw)U.swa.value=0;U.asp.value=PP.w/PP.h;
     R.shadowMap.autoUpdate=false;ppPass(PP_COMP,null);R.shadowMap.autoUpdate=sh}
   catch(e){PP.fail=1;try{R.setRenderTarget(null)}catch(_){}console.error('look pass off',e);R.render(sc,cam)}}
 function resize(){
@@ -3187,8 +3318,35 @@ const MODELS={
   dread:dressHero(dreadModel(),{arm:0x262c3c,hand:0x141822,sx:16,sy:31,len:14,w:7,boots:0x141822,bx:7,bw:11,eyes:[46,9.4],eyeCol:0xc8ffe0,eyeGlow:0x1ad890})
 };
 
+/* 3.99 (Dalton: weapons should look really held): each hero's weapon parts are moved into the arm that holds them before baking,
+   so the weapon follows the arm (walk, cast, Unleash poses) instead of floating at the hero's side. HOLD picks the parts per hero from the
+   built model (names, weapon flags, where they sit); GRIP says which arms hold something so their walking swing is small and steady. */
+const GRIP={rime:'R',cinder:'R',iron:'R',paladin:'LR',warlock:'LR',rogue:'LR',shaman:'R',druid:'R',dread:'R',ranger:'L'};
+const HOLD={
+  rime:(q,i)=>i.n==='spin'||i.n==='orbit'||(!q.isMesh&&i.s.y>50&&i.c.x>8)?'R':0,
+  cinder:(q,i)=>i.n==='spin'||i.n==='orbit'||(!q.isMesh&&i.s.y>50&&i.c.x>8)||(q.isMesh&&i.c.x>8&&i.c.y>58)?'R':0,
+  iron:(q,i)=>i.n==='axe'?'R':0,
+  dread:(q,i)=>i.n==='axe'?'R':0,
+  paladin:(q,i)=>!q.isMesh&&i.w>0&&i.c.x>15?'R':(!q.isMesh&&!i.n&&i.c.x<-15&&i.c.z>8&&i.s.y>30)?'L':0,
+  warlock:(q,i)=>!q.isMesh&&i.w>0&&i.c.x>15?'R':i.n==='spin'?'L':0,
+  rogue:(q,i)=>!q.isMesh&&i.w>0?(i.c.x<0?'L':'R'):0,
+  shaman:(q,i)=>i.n==='spin'||(q.isMesh&&i.c.x>=7&&i.c.x<=21&&i.c.z>=3&&i.c.z<=5&&i.c.y>=10)?'R':0,
+  druid:(q,i)=>i.n==='spin'||(i.n==='sway'&&i.c.x>15)||(q.isMesh&&i.c.x>=10&&i.c.x<=18&&i.c.z>=2.5&&i.c.z<=6.5&&i.c.y>=12&&!(i.s.y>=7.5&&i.c.y>=28&&i.c.y<=34&&i.c.x>=16.5))?'R':0};
+function holdWeapons(o,k){const f=HOLD[k];if(!f)return;o.updateMatrixWorld(true);const aL=o.getObjectByName('armL'),aR=o.getObjectByName('armR');if(!aL||!aR)return;const mv=[];
+  for(const q of o.children.slice()){if(q===aL||q===aR)continue;const bb=new THREE.Box3().setFromObject(q);if(bb.isEmpty())continue;let w=0;q.traverse(z=>{if(z.userData&&z.userData.wpn)w++});
+    const side=f(q,{n:q.name,c:bb.getCenter(new THREE.Vector3()),s:bb.getSize(new THREE.Vector3()),w});if(side)mv.push([q,side==='L'?aL:aR])}
+  /* 4.00 natural grips: each arm's weapon parts hang from a pivot in the fist, turned to how the weapon is really carried
+     (x = top leans forward, z = top leans out; the walking arm already leans .22 forward, so +.22 keeps a weapon upright) */
+  const R=GRIP_ROT[k]||{};for(const a of [aL,aR]){const L=mv.filter(m=>m[1]===a);if(!L.length)continue;const bb=new THREE.Box3();a.children.forEach(c=>{if(!L.some(m=>m[0]===c))bb.expandByObject(c)});
+    const gp=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.min.y+3,(bb.min.z+bb.max.z)/2);a.worldToLocal(gp);const pv=new THREE.Group();pv.name='grip';pv.position.copy(gp);a.add(pv);pv.updateMatrixWorld(true);
+    for(const [q] of L){pv.attach(q);if(q.name==='axe'){q.position.x-=1.5;q.position.y-=3;q.position.z-=5}}
+    const r=R[a===aL?'L':'R'];if(r){pv.rotation.set(r[0],r[1]||0,(a===aL?-1:1)*(r[2]||0))}}}
+const GRIP_ROT={rime:{R:[.42,0,-.1]},cinder:{R:[.42,0,-.1]},shaman:{R:[.4,0,-.1]},druid:{R:[.4,0,-.12]},  // staffs: planted, top a little forward and out
+  iron:{R:[.5,0,-.2]},dread:{R:[.58,0,-.16]},  // big axe / greatsword: held out front at an angle, head up and forward
+  paladin:{R:[.5,0,-.12],L:[.22,0,0]},  // hammer tipped forward; shield square to the front
+  warlock:{R:[.45,0,.08],L:[.3]},rogue:{R:[.22,0,0],L:[.22,0,0]}};  // blade trailing low; daggers along the forearm
 /* 1.82 perf: hero models are baked too (about 150 meshes each before). Arms and legs stay pivots; capes, axes, orbs, weapons and eyes stay untouched */
-for(const k in MODELS){const o=MODELS[k];let w1=false;const b=bakeModel(o,['armL','armR','legL','legR'],q=>['cape','axe','spin','orbit','sway','halo','drift','galAcc','bird'].includes(q.name)||(q.isMesh&&(q.name==='eye'||(q.userData.wpn&&!w1&&(w1=true)))));b.name=o.name;Object.assign(b.userData,o.userData);MODELS[k]=b}
+for(const k in MODELS){const o=MODELS[k];try{holdWeapons(o,k)}catch(e){console.error('hold',k,e)}let w1=false;const b=bakeModel(o,['armL','armR','legL','legR'],q=>['cape','axe','spin','orbit','sway','halo','drift','galAcc','bird'].includes(q.name)||(q.isMesh&&(q.name==='eye'||(q.userData.wpn&&!w1&&(w1=true)))));b.name=o.name;Object.assign(b.userData,o.userData);MODELS[k]=b}
 for(const k in MODELS){MODELS[k].visible=false;scene.add(MODELS[k])}
 const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22,depthWrite:false});
 const pShadow=new THREE.Mesh(new THREE.CircleGeometry(16,12),shadowMat);pShadow.rotation.x=-Math.PI/2;pShadow.visible=false;scene.add(pShadow);
@@ -3531,7 +3689,7 @@ function drawEnemies(){
     }
     if(e.hv!==undefined)hvDraw(e,d,_m);
     if((e.elite||e.guardian)&&!e.boss&&sg<SIG_MAX){const hh=d.size[1]*(e.scale||1)*1.25+14+Math.sin(idleT*3+e.ph)*3;_m3.compose(_v.set(e.x,(e.gz||0)+hh,e.y),_q.setFromEuler(_e.set(.18*Math.sin(idleT*2+e.ph),idleT*1.6,0)),_s.setScalar(.85+Math.min(.8,d.size[0]/70)));sigMesh.setMatrixAt(sg++,_m3)}
-    if(e.elite&&!e.boss&&rg<ERING_MAX){const R2=(e.r||20)*(e.scale||1)*2.3*(1+.05*Math.sin(idleT*4+e.ph));_m3.compose(_v.set(e.x,(e.gz||0)+1.2,e.y),_q.setFromEuler(_e.set(0,-idleT*.9,0)),_s.set(R2,1,R2));eRing.setMatrixAt(rg++,_m3)}
+    if(e.elite&&!e.boss&&rg<ERING_MAX){const R2=(e.r||20)*(e.scale||1)*2.3*(1+.05*Math.sin(idleT*4+e.ph)+.22*Math.pow(Math.max(0,Math.sin(idleT*3+e.ph)),6));_m3.compose(_v.set(e.x,(e.gz||0)+1.2,e.y),_q.setFromEuler(_e.set(0,-idleT*.9,0)),_s.set(R2,1,R2));eRing.setMatrixAt(rg++,_m3)}
     d.body.im.setColorAt(i,e.flash>0?STATE_COL.flash:e.frozen>0?STATE_COL.frozen:e.stun>0?STATE_COL.stun:(e.dot&&e.dot.t>0)?STATE_COL.dot:(e.burn&&e.burn.t>0)?STATE_COL.burn:e.invT>0?(Math.sin(idleT*24)>0?ENRAGE_COL:STATE_COL.flash):e.guardian?GUARD_COL:e.golden?GOLD_COL:e.elite?d.eliteCol:ck>.01?crowdCol(d):d.base);
     if(e.invT>0){if(Math.random()<.4)spark(e.x+rnd(-40,40),e.y+rnd(-40,40),rnd(10,d.size[1]*(e.scale||1)),0xff4a2a,1,60);if(Math.random()<.08)addRing(e.x,e.y,(e.r||30)*2.6,0xff3a2a,.3)}
   }
@@ -3649,9 +3807,22 @@ function setBeam(i,x1,y1,h1,x2,y2,h2){const l=beams[i],a=l.geometry.attributes.p
 
 /* one-shot effects: lightning lines and sky beams */
 const beamGeo=new THREE.CylinderGeometry(7,7,320,6,1,true);
+/* 4.00 WEATHER THAT REACTS (Dalton's pick): in a thunderstorm every lightning bolt is brighter and forks; fire kills in the rain hiss into steam;
+   on wet ground frost kills leave ice patches and the Rimecaller's steps freeze into icy footprints. Visual only. */
+function wxStorm(){return !!(G&&G.sky&&G.sky.k==='storm'&&!G.lair&&!TURBO())}
+function wxHiss(){try{if(G.hissT>G.t)return;G.hissT=G.t+.35;const R=SFX.raw();if(!R||SFX.sfxOff()||!R.noise)return;const ac=R.ac,t=ac.currentTime,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  src.buffer=R.noise;f.type='highpass';f.frequency.value=3200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.45);src.connect(f);f.connect(g);g.connect(R.bus);src.start(t);src.stop(t+.5)}catch(_){}}
+function wxSteam(x,y,h,big){if(TURBO())return;for(let i=0;i<(big?7:4);i++)spark(x+rnd(-10,10),y+rnd(-10,10),h*.4+Math.random()*10,Math.random()<.5?0xe8eef4:0xc8d2dc,1,-35);wxHiss()}
+const WXG={print:new THREE.CircleGeometry(1,10),patch:new THREE.CircleGeometry(1,9)};
+function wxIce(x,y,R,T){if(TURBO()||!G)return;const m=new THREE.Mesh(WXG.patch,new THREE.MeshBasicMaterial({color:0xd8f4ff,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.random()*6;m.position.set(x,1.4,y);
+  rxFx(T,k=>{m.scale.set(R*(.4+.6*Math.min(1,k*6)),R*.8*(.4+.6*Math.min(1,k*6)),1);m.material.opacity=.5*Math.min(1,k*8)*(k>.6?1-(k-.6)/.4:1)},[m])}
+function wxSteps(dt){const p=G.p;if(TURBO()||G.lair||WET.k<.25||(HERO_EL[G.cls]!=='frost')||!p.moving||p.z>p.ground+2||p.downed)return;G.wxS=(G.wxS||0)-dt;if(G.wxS>0)return;G.wxS=.24;G.wxF=G.wxF?0:1;
+  const f=p.face||0,sx=Math.cos(f)*(G.wxF?5:-5),sy=-Math.sin(f)*(G.wxF?5:-5),m=new THREE.Mesh(WXG.print,new THREE.MeshBasicMaterial({color:0xe6f8ff,transparent:true,opacity:0,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.rotation.z=f;m.position.set(p.x+sx,1.5,p.y+sy);m.scale.set(3.4,6,1);rxFx(3.5,k=>{m.material.opacity=.7*WET.k*Math.min(1,k*10)*(1-k)},[m]);if(Math.random()<.4)spark(p.x+sx,p.y+sy,2,0xffffff,1,30)}
 function lightning(x1,y1,h1,x2,y2,h2,color){
   if(G&&(G._kk||G._iFx)&&NET.on&&!G._gR&&NET.myL.length<42)NET.myL.push(x1|0,y1|0,h1|0,x2|0,y2|0,h2|0,color);
-  if(G.fx.length>90)return;const pts=[],n=7;
+  if(G.fx.length>90)return;if(wxStorm()&&!G._wxL&&G.fx.length<70){G._wxL=1;try{const c=new THREE.Color(color||0xfff27a).lerp(new THREE.Color(0xffffff),.5).getHex();lightning(x1+rnd(-3,3),y1+rnd(-3,3),h1,x2+rnd(-3,3),y2+rnd(-3,3),h2,c);
+    const mx=(x1+x2)/2,my=(y1+y2)/2,mh=(h1+h2)/2,a=Math.random()*6.283,L=20+Math.hypot(x2-x1,y2-y1)*.35;lightning(mx,my,mh,mx+Math.cos(a)*L,my+Math.sin(a)*L,mh*.6,c)}finally{G._wxL=0}}const pts=[],n=7;
   for(let i=0;i<=n;i++){const t=i/n,j=(i===0||i===n)?0:12;pts.push(new THREE.Vector3(x1+(x2-x1)*t+rnd(-j,j),h1+(h2-h1)*t+rnd(-j,j)*.6,y1+(y2-y1)*t+rnd(-j,j)))}
   const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:color||0xfff27a,transparent:true}));l.frustumCulled=false;scene.add(l);
   G.fx.push({m:l,t:.16,t0:.16,geo:true});
@@ -4187,7 +4358,11 @@ function giveItem(k,n){const it=ITEMS[k];if(it.fn){const have=G.items[k]||0;for(
 /* one queue for every choice screen: level-ups, items, ability forms and shrines never stack; the oldest waiting one opens next */
 function addPending(){G.pending++;(G.uiQ=G.uiQ||[]).push('lvl')}
 function pickerBusy(){return !$('levelup').hidden||!$('itemPick').hidden||!$('formPick').hidden||!$('shrinePick').hidden||!$('gcFx').hidden||!!(G&&G.cine)||!!(G&&G.talSurgeT>G.t)}
-function nextPick(){if(!G||G.ended||pickerBusy())return pickerBusy();const q=G.uiQ=G.uiQ||[];
+/* 3.95 (Dalton: talents first on a level-up, so you pick your element/direction before anything else): a due talent, then a due Element Pact,
+   always open before level-up cards and items */
+function priPick(){if(!G||G.ended||G.p.downed||pickerBusy())return pickerBusy();try{talMsCheck(1)}catch(_){}
+  if(G.talSurgeT>G.t){if(!running&&!NET.on){running=true;last=performance.now()}return true}if(pickerBusy())return true;try{pactCheck(1)}catch(_){}return pickerBusy()}
+function nextPick(){if(!G||G.ended||pickerBusy())return pickerBusy();if(priPick())return true;const q=G.uiQ=G.uiQ||[];
   while(q.length){const t=q.shift();if(t==='item'&&G.itemQ.length){showItemPick();return true}if(t==='lvl'&&G.pending>0&&G.p.hp>0&&openLevelUp())return true}
   if(G.itemQ.length){showItemPick();return true}
   if(G.pending>0&&G.p.hp>0&&openLevelUp())return true
@@ -4384,8 +4559,8 @@ const _dthCol={};function colEl(c){if(!c)return null;if(_dthCol[c]!==undefined)r
   if(o.s<.2)r=o.l>.75?'holy':null;else if(h<14||h>340)r='blood';else if(h<38)r='fire';else if(h<62)r='holy';else if(h<160)r='nature';else if(h<200)r='frost';else if(h<232)r=o.l>.7?'lightning':'frost';else if(h<300)r='void';else r='blood'}catch(_){}return _dthCol[c]=r}
 function deathEl(e){return (e.kK&&ELEM[e.kK])||(e.kK==='burn'?'fire':null)||colEl(e.kC)}
 function elemDeath(el,e,s,h,big){const x=e.x,y=e.y,k=big?2.2:1;G._gR=1;try{switch(el){
-  case 'frost':burst(x,y,DTH_C.ice,Math.round(5*k),h);burst(x,y,DTH_C.ice2,Math.round(2*k),h);spark(x,y,h,0xe8faff,Math.round(5*k),150);if(big||Math.random()<.45)addRing(x,y,40*s*k,0xbfeaff,.25);break;
-  case 'fire':burst(x,y,DTH_C.ash,Math.round(4*k),h*.6);burst(x,y,DTH_C.emb,Math.round(3*k),h);spark(x,y,h,0xff7a2a,Math.round(9*k),190);spark(x,y,h*1.8,0xffd04a,Math.round(5*k),110);addRing(x,y,(big?80:40)*s,0xff8a3c,.25);break;
+  case 'frost':burst(x,y,DTH_C.ice,Math.round(5*k),h);if(WET.k>.3)wxIce(x,y,big?40:24,4);burst(x,y,DTH_C.ice2,Math.round(2*k),h);spark(x,y,h,0xe8faff,Math.round(5*k),150);if(big||Math.random()<.45)addRing(x,y,40*s*k,0xbfeaff,.25);break;
+  case 'fire':burst(x,y,DTH_C.ash,Math.round(4*k),h*.6);if(WET.k>.3)wxSteam(x,y,h,big);burst(x,y,DTH_C.emb,Math.round(3*k),h);spark(x,y,h,0xff7a2a,Math.round(9*k),190);spark(x,y,h*1.8,0xffd04a,Math.round(5*k),110);addRing(x,y,(big?80:40)*s,0xff8a3c,.25);break;
   case 'lightning':burst(x,y,DTH_C.char,Math.round(4*k),h);spark(x,y,h,0xffffff,Math.round(5*k),280);spark(x,y,h,0x8fd8ff,Math.round(6*k),230);addRing(x,y,(big?60:30)*s,0xbfe8ff,.15);if(!TURBO()&&(big||(FX_PRI>0&&Math.random()<.3))){const a=Math.random()*6.283,L=40+Math.random()*50;lightning(x,y,h,x+Math.cos(a)*L,y+Math.sin(a)*L,2,0xbfe8ff)}break;
   case 'void':burst(x,y,DTH_C.voidc,Math.round(3*k),h*.5);spark(x,y,h*.7,0xc77dff,Math.round(5*k),60);spark(x,y,h*.7,0x1a0830,Math.round(3*k),40);addRing(x,y,(big?70:34)*s,0x7a3aff,.3);break;
   case 'holy':spark(x,y,h,0xfff2b0,Math.round(6*k),150);for(let j=1;j<5;j++)spark(x,y,h*(1+j*.7),j%2?0xffffff:0xffe680,Math.round(2*k),30);burst(x,y,DTH_C.gold,Math.round(3*k),h);addRing(x,y,(big?90:44)*s,0xffe680,.3);break;
@@ -4515,7 +4690,7 @@ function soulDraw(dt){if(!SOULS.length)return;soulBarT-=dt;if(soulBarT<=0||!soul
     const g=oc.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(150,245,255,.85)');g.addColorStop(1,'rgba(80,140,255,0)');oc.fillStyle=g;oc.beginPath();oc.arc(x,y,r*3,0,6.283);oc.fill();oc.fillStyle='rgba(255,255,255,.95)';oc.beginPath();oc.arc(x,y,r*.55,0,6.283);oc.fill();
     if(k>=1){SOULS.splice(i,1);const xb=$('xpFill');if(xb&&xb.parentElement){const b=xb.parentElement;b.classList.remove('soulHit');void b.offsetWidth;b.classList.add('soulHit')}}}
   oc.restore()}
-function onKillCredit(e){try{if(G.hv&&!NET.client)hvKill(e)}catch(_){}try{stkKill();soulFly(e)}catch(_){}try{artKill(e)}catch(_){}cinderWild(e);cosKill(e);if((G.tw==='vamp'||G.wkB==='blood')&&!G.p.downed)G.p.hp=Math.min(G.p.maxHp,G.p.hp+2*healMul()); // your own kill count, combo, quests and item effects
+function onKillCredit(e){try{if(G.hv&&!NET.client)hvKill(e)}catch(_){}try{if(e.chatName)twKill(e)}catch(_){}try{stkKill();soulFly(e)}catch(_){}try{artKill(e)}catch(_){}cinderWild(e);cosKill(e);if((G.tw==='vamp'||G.wkB==='blood')&&!G.p.downed)G.p.hp=Math.min(G.p.maxHp,G.p.hp+2*healMul()); // your own kill count, combo, quests and item effects
   {const army=G.form&&G.form.rune==='army'&&G.lv.rune,nec=e.necro&&G.t-e.necro<1;if((has('dread')||army||nec)&&!e.boss&&!e.netKill){if(Math.random()<(army?.35:.25)*(nec&&(has('dread')||army)?2:1)&&(G.skels||[]).length<(army?40:20))raiseSkel(e.x,e.y)}}  // 1.50: Graveswell or Necrotic Ground raise skeletons on any hero  // the dead rise: 25% of kills (35% with Graveswell), up to 20 (40)
   G.kc=(G.kc||0)+1;G.kcT=heatWin();G.kbump=1;G.bestCombo=Math.max(G.bestCombo||0,G.kc);
   for(const [n,name,tier] of COMBO_MS){if(G.kc===n){streakShow(name,n,tier)}}
@@ -5792,6 +5967,21 @@ function heroReadTick(model,dt){if(!G||!G.p){heroGlow.visible=false;for(const k 
   const sm=HERO_SIL[c];if(sm){sm.opacity=.55+.25*d}
   const L=HERO_MATS[c];if(L&&Math.abs((L.d||0)-d)>.02){L.d=d;for(const m of L.m){if(!m.emissive)continue;if(!m.userData.em0)m.userData.em0=m.emissive.clone();m.emissive.copy(m.userData.em0).addScalar(.07*d)}}
   heroGlow.visible=!p.downed&&d>.02;if(heroGlow.visible){heroGlow.material.color.set(HERO_COL[c]||'#9fe8ff');heroGlow.material.opacity=.32*d;heroGlow.position.set(p.x,(p.ground||0)+1.2,p.y);heroGlow.scale.setScalar(150*(1+CLARITY.heroGlowGrow*d))}}
+/* 3.98 UNLEASH READY (Dalton's pick): when Unleash is charged, the hero's weapon hand crackles with their element, their outline glows brighter
+   and pulses, and a faint ring beats under their feet. A short flare marks the moment it becomes ready. */
+const ULT_EL_C={frost:[0xbfefff,0xffffff],fire:[0xff7a2a,0xffd04a],lightning:[0x9fd8ff,0xffffff],void:[0xc77dff,0x6a2aff],holy:[0xfff2b0,0xffd23f],blood:[0xff3a4a,0xff9aa0],nature:[0x9cff4a,0xe8ffb0],earth:[0xffb04a,0xfff0c0]};
+const _urv=new THREE.Vector3();
+function ultReadyFx(model,dt){const p=G&&G.p,on=!!(G&&p&&!p.downed&&!G.ended&&(G.ult||0)>=1&&!G.ultS&&!TURBO()&&model.visible&&!G.cine);
+  if(!on){if(G)G.urOn=0;return}const c=G.cls,el=HERO_EL[c]||'holy',C=ULT_EL_C[el]||ULT_EL_C.holy,t=performance.now()/1000;
+  if(!G.urOn){G.urOn=1;G.urT=0;spark(p.x,p.y,40,C[0],22,220);spark(p.x,p.y,50,0xffffff,10,160);addRing(p.x,p.y,110,C[0],.45)}
+  const rm=HERO_RIM[c];if(rm){const b=.5+.5*Math.sin(t*5);rm.opacity=Math.min(1,rm.opacity+.25+.25*b);rm.color.set(HERO_COL[c]||'#ffd23f').lerp(_ta.setRGB(1,1,1),.2+.4*b)}
+  const arm=model.getObjectByName('armR')||model.getObjectByName('armL');let hx=p.x,hy=p.y,hz=(p.z||0)+30;
+  if(arm){arm.getWorldPosition(_urv);hx=_urv.x;hz=_urv.y-6;hy=_urv.z}
+  if(Math.random()<dt*22)spark(hx+rnd(-5,5),hy+rnd(-5,5),hz+rnd(-4,8),Math.random()<.65?C[0]:C[1],1,el==='fire'||el==='holy'?-60:70);
+  G.urT=(G.urT||0)-dt;if(G.urT<=0){G.urT=.55+Math.random()*.4;
+    if(el==='lightning'){const a=Math.random()*6.283,L=18+Math.random()*18;lightning(hx,hy,hz,hx+Math.cos(a)*L,hy+Math.sin(a)*L,hz-12,C[0])}
+    else spark(hx,hy,hz,C[1],5,110)}
+  G.urR=(G.urR||0)-dt;if(G.urR<=0){G.urR=1.3;addRing(p.x,p.y,70,C[0],.5)}}
 function heroUpgrade(){for(const c in MODELS){const root=MODELS[c],L=[];root.traverse(o=>{if(o.isMesh&&o.name!=='ol'&&o.name!=='sil'&&!o.userData.ol&&o.material&&!o.material.transparent)L.push(o)});
   for(const o of L){o.renderOrder=10;/* drawn after the rest of the solid scene, so its stencil marks only what is really visible */const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){heroPaint(m);m.stencilWrite=true;m.stencilRef=1;m.stencilFunc=THREE.AlwaysStencilFunc;m.stencilZPass=THREE.ReplaceStencilOp}
     const g0=o.geometry,tc=(g0.index?g0.index.count:g0.attributes.position.count)/3;if(tc<24)o.castShadow=false;  /* 3.64 perf: tiny trim pieces no longer cast their own shadow */if(tc<120)continue;  /* 2.51 perf: only parts big enough to read get an X-ray copy */
@@ -6235,7 +6425,18 @@ function exitLair(){
   closePortal();const r=G.ret||{x:0,y:0};
   travel(r.x+rnd(-40,40),r.y+rnd(-40,40),()=>{G.lair=null;banner('Back to the meadow');G.chestT=1});netFx({k:'tr',a:[r.x|0,r.y|0,0,1]});
 }
+/* 3.98 BOSS OMENS (Dalton's pick): 10 seconds before a boss portal opens the sky darkens, a rumble rolls in, and the huge shadow of
+   something winged sweeps across the ground over you, with a distant roar. You know it's coming before it lands. */
+const OMEN_SH=(()=>{const P=[[0,1],[.08,.82],[.16,.86],[.12,.62],[.3,.5],[.62,.62],[1,.42],[.78,.3],[.86,.12],[.5,.18],[.24,.06],[.14,-.34],[.07,-.7],[0,-1]],sh=new THREE.Shape();
+  sh.moveTo(0,1);for(const [x,y] of P.slice(1))sh.lineTo(x,y);for(let i=P.length-2;i>=1;i--)sh.lineTo(-P[i][0],P[i][1]);return new THREE.ShapeGeometry(sh)})();
+function bossOmen(k){if(NET.host)try{netFx({k:'omen',key:k})}catch(_){}const nm=k==='tyrant'?'The Abyssal Tyrant':(BOSSES[k]||{}).name||'Something';G.omenU=G.t+10;
+  banner('The sky darkens… '+nm+' draws near');try{SFX.play('rumble')}catch(_){}shake(3);
+  const P=G.p,a=Math.random()*6.283,dx=Math.cos(a),dy=Math.sin(a),L=1500,sz=k==='tyrant'?520:380,m=new THREE.Mesh(OMEN_SH,new THREE.MeshBasicMaterial({color:0x07030c,transparent:true,opacity:0,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);g.rotation.y=Math.atan2(-dx,-dy);g.position.y=2.5;const ox=P.x-dx*L+rnd(-80,80),oy=P.y-dy*L+rnd(-80,80);
+  G.echo.push({t:1.2,fn:()=>{if(!G||G.ended)return;try{SFX.play('roar',k)}catch(_){}shake(5)}});
+  rxFx(3.6,k2=>{const q=k2;g.position.x=ox+dx*L*2*q;g.position.z=oy+dy*L*2*q;const fl=1+.18*Math.sin(q*14);m.scale.set(sz*fl,sz,1);m.material.opacity=.5*Math.min(1,q*5,(1-q)*5)},[g]);g.userData.dm=m}
 function updateLairs(dt){
+  if(!G.lair&&!G.portal&&!G.travel&&G.bIdx<BOSS_ORDER.length&&G.omenI!==G.bIdx&&RC()>=BOSS_ORDER[G.bIdx][1]-10&&RC()<BOSS_ORDER[G.bIdx][1]&&!TURBO()&&!G.bench&&!NET.client){G.omenI=G.bIdx;try{bossOmen(BOSS_ORDER[G.bIdx][0])}catch(e){console.error(e)}}
   // open the next boss portal on schedule (only from the meadow)
   if(!G.lair&&!G.portal&&!G.travel&&!(G.hf&&G.hf.st!=='on')&&G.bIdx<BOSS_ORDER.length&&RC()>=BOSS_ORDER[G.bIdx][1]&&!G.bosses.some(b=>b.field&&!b.dead)){const k=BOSS_ORDER[G.bIdx][0];
     if(coopOW()){if(!G.bosses.some(b=>!b.dead&&!b.field&&!b.vault)&&!(G.owT>G.t)){G.owT=G.t+3;const nm=k==='tyrant'?'The Abyssal Tyrant':(BOSSES[k]||{}).name||'A boss';const msg='⚠ '+nm+' has arrived in the meadow!';banner(msg);netFx({k:'msg',t:msg});if(k==='tyrant')spawnKing();else spawnMidBoss(k)}}  // 1.54 co-op: no lairs, every boss fights in the open world
@@ -6922,7 +7123,7 @@ function menuStage(){setTimeout(prewarmMissing,800);try{setWorldSeed(0)}catch(_)
   try{annClear();const t=$('toast');t.classList.remove('show','usr');t.style.opacity='';$('banner').classList.remove('show');for(const id of ['bossPtr','encPtr'])if($(id))$(id).hidden=true}catch(_){}}
 /* 3.89: effects that live in the run (Pact reactions, cracks, shockwaves, Unleash pieces, ritual flames, wall breaks...) are cleared whenever
    the world is cleared, not only when the next run starts, so nothing is left frozen on the menu after a benchmark or a run */
-function runFxClear(){try{if(typeof moaClear==='function')moaClear()}catch(_){}try{wbReset()}catch(_){}try{bladeClear()}catch(_){}try{critClear()}catch(_){}
+function runFxClear(){try{if(G&&G.ls){G.ls=null;lsEyes(false)}}catch(_){}try{if(typeof moaClear==='function')moaClear()}catch(_){}try{wbReset()}catch(_){}try{bladeClear()}catch(_){}try{critClear()}catch(_){}
   try{if(gateFx){scene.remove(gateFx.g);gateFx=null}if(ritBeam){scene.remove(ritBeam);ritBeam=null}if(G&&G.rit)for(const k in G.rit)(G.rit[k].fl||[]).forEach(m=>m&&scene.remove(m))}catch(_){}
   try{if(G&&G.rxO){for(const o of G.rxO)for(const m of o.ms)scene.remove(m);G.rxO=[]}}catch(_){}try{if(G&&G.hv&&G.hv.goo){for(const g of G.hv.goo)if(g.m)scene.remove(g.m);G.hv.goo=[]}}catch(_){}
   try{if(HVM)for(const im of [HVM.sh,HVM.gl,HVM.ha]){im.count=0;im.visible=false}}catch(_){}try{for(const q of gemMeshes){q.m.count=0;q.g.count=0}}catch(_){}try{wetClear();WET.k=0}catch(_){}}
@@ -7537,7 +7738,7 @@ function horrorBuild(){const g=new THREE.Group(),fl=M(0x7a7480),fl2=M(0x4e4858),
   g.scale.setScalar(1.25);return bakeModel(g,['hl','hr','head'])}
 function horrorModel(){const m=miniGet('horror',horrorBuild);m.userData.runEnt=1;scene.add(m);return m}
 function unleash(){if(!canAct()||(G.ult||0)<1||G.ultS)return;const p=G.p,u=ultOf();G.ult=0;
-  if(ultKey().endsWith('2'))G.altU=1;G.ultS={k:ultKey(),t:0,me:true,fx:!NET.client,id:NET.me||1};try{SFX.cut(.3)}catch(_){}G.echo.push({t:.3,fn:()=>{if(!G)return;const q=G.p;worldBreak(q.x,q.y,260);SFX.play('ultboom');pxImpact(q.x,q.y,HERO_COL[G.cls]||'#ffd23f',380,1.4)}});p.iframe=Math.max(p.iframe,1);  // 3.82: the Unleash lands at full speed with the shared impact
+  if(ultKey().endsWith('2'))G.altU=1;G.ultS={k:ultKey(),t:0,me:true,fx:!NET.client,id:NET.me||1};try{SFX.cut(.3)}catch(_){}G.echo.push({t:.3,fn:()=>{if(!G)return;const q=G.p;worldBreak(q.x,q.y,260);SFX.play('ultboom');PULSE=.5;try{pxImpact(q.x,q.y,HERO_COL[G.cls]||'#ffd23f',380,1.4)}finally{PULSE=0}}});p.iframe=Math.max(p.iframe,1);  // 3.82: the Unleash lands at full speed with the shared impact
   try{fuseNote(NET.me||1,G.ultS.k)}catch(_){}
   if(NET.client)netSend({k:'ultc',c:G.ultS.k,dm:r2(G.st.dmg),cm:r2(critM())});else if(NET.host&&NET.on)netFx({k:'ult',id:1,c:G.ultS.k,dm:r2(G.st.dmg),cm:r2(critM())});  // everyone sees it
   addRing(p.x,p.y,140,0xffffff,.3);spark(p.x,p.y,40,u.col,30,200);shake(5);SFX.play('unleash');
@@ -7679,7 +7880,7 @@ function talTake(c){const fx=c.n.fx,T=G.tf=G.tf||{};(G.talPick=G.talPick||[]).pu
   try{rebuildHooks()}catch(_){}const col=parseInt((c.sp.c||'#ffd23f').slice(1),16);addRing(G.p.x,G.p.y,220,col,.6);spark(G.p.x,G.p.y,40,col,40,260);banner('Talent: '+c.n.n);try{renderKit&&renderKit()}catch(_){}}
 /* picks per run grow with hero mastery, same pace as the old tree's points (min 3, max 7); benchmark bots always get all 7 */
 function talMsMax(h){if(!h&&G&&G.bench)return TAL_MS.length;h=h||(G&&G.cls);return Math.min(TAL_MS.length,Math.max(3,mastOf(h).lv))}
-function talMsCheck(){if(!G||talMode()!=='run'||!TAL[G.cls]||G.ended||G.p.downed||!running||pickerBusy()||!$('shrinePick').hidden)return;const n=(G.talPick||[]).length,nM=talMsMax();if(n>=nM||G.p.lvl<TAL_MS[n]||(G.talT>G.t))return;
+function talMsCheck(force){if(!G||talMode()!=='run'||!TAL[G.cls]||G.ended||G.p.downed||(!running&&!force)||pickerBusy()||!$('shrinePick').hidden)return;const n=(G.talPick||[]).length,nM=talMsMax();if(n>=nM||G.p.lvl<TAL_MS[n]||(G.talT>G.t))return;
   const O=talMsOpts();if(!O.length)return;G.talT=G.t+45;
   talentSurge(G.p,()=>{if(!G||G.ended)return;wyPick('✦ Talent ✦','Choose a Talent','#ffd23f','',O.map(c=>[c.n.n,c.n.d,()=>talTake(c)]));talDress(O,n,nM)})}
 /* 3.90 TALENT CARD FRAMES (Dalton's 8 painted frames, made in Gemini with no text): the game draws the tree name, tier, icon, title and
@@ -7700,7 +7901,7 @@ function talFrameCard(b,c,i){const k=talFrameOf(c.sp),F=TFR[k],h=c.sp.c||'#ffd23
   b.innerHTML=`<span class="tfBan" style="${tfBox(F.ban)}"><span>${c.sp.n}</span><span>${c.n.t===4?'Capstone':'Tier '+c.n.t}</span></span><span class="tfIco${TICO[c.sp.n+'/'+c.i]?' img':''}" style="left:${F.so[0]}%;top:${F.so[1]}%;width:${F.so[2]}%">${TICO[c.sp.n+'/'+c.i]?`<img src="${TICO[c.sp.n+'/'+c.i]}" alt="">`:talIcon(c.n)}</span>`+
     `<b class="tfName" style="${tfBox(F.ti)}">${c.n.n}</b><span class="tfDesc" style="${tfBox(F.de)}">${c.n.d}</span>`}
 /* 3.34 the talent pick gets its own look: tree-coloured cards with a big icon, so it reads as a talent at a glance, not a shrine or event */
-function talDress(O,n,nM){const ov=$('shrinePick');ov.classList.add('talMode');
+function talDress(O,n,nM){const ov=$('shrinePick');ov.classList.add('talMode');if(!document.body.classList.contains('mp')){const h=$('shName');h.innerHTML='<span class="tEpic">Choose Your Power</span>';h.classList.remove('tEpicIn');void h.offsetWidth;h.classList.add('tEpicIn')}
   let pips='';for(let i=0;i<nM;i++)pips+=`<i class="${i<n?'on':i===n?'now':''}"></i>`;
   $('shDesc').innerHTML=`<span class="tpips">${pips}</span><span class="tpTxt">Level ${TAL_MS[n]} · talent ${n+1} of ${nM}</span><small class="tpSub">Lasts for the rest of this run</small>`;
   const B=[...$('shOpts').querySelectorAll('.shChoice')];
@@ -7969,7 +8170,7 @@ const RX_SHOW={
   Tremor:(x,y)=>{RXFX.shock(x,y,0xc8a060,5,360,.9);RXFX.spikes(x,y,0x8a6a40,10,220,1.2,55);RXFX.debris(x,y,0x7a5a3a,5,150,.9,12)}};
 function rxEpic(R,e){const D=RX[R];if(!D)return;const x=e.x,y=e.y;G.echo.push({t:.25,fn:()=>worldBreak(x,y,170)});SFX.play('surge');SFX.play('nova',0,x);shake(9);hitStop(.12);
   try{(RX_SHOW[R]||RX_SHOW.Overload)(x,y)}catch(_){}
-  const f=$('rxFlash');if(f){f.style.setProperty('--fc',D.c);f.classList.remove('show');void f.offsetWidth;f.classList.add('show')}}
+  }
 /* ================= 3.73 ELEMENT PACTS =================
    At level 10 you pair your hero's element with ONE other element, locked for the run (or stay Pure for raw power).
    Your pair has one signature reaction. A Resonance meter fills while your two elements hit the swarm; once full,
@@ -7996,7 +8197,7 @@ const PACT_LV=10,     // level of the pick
   PURE_DMG=.15;       // Pure: +15% damage
 function pactHeroEl(){return HERO_EL[(G&&G.cls)]||'fire'}
 function pactOpts(){const h=pactHeroEl(),O=[];for(const k in PACT)if(PACT[k].els.includes(h))O.push(k);O.push('pure');return O}
-function pactCheck(){if(!G||G.pact||G.ended||G.p.downed||!running||pickerBusy()||!$('shrinePick').hidden||G.p.lvl<PACT_LV||(G.pactT>G.t))return;
+function pactCheck(force){if(!G||G.pact||G.ended||G.p.downed||(!running&&!force)||pickerBusy()||!$('shrinePick').hidden||G.p.lvl<PACT_LV||(G.pactT>G.t))return;
   const O=pactOpts();G.pactT=G.t+30;
   if(G.bench){const L=O.filter(k=>k!=='pure');pactTake(L.length&&Math.random()<.85?L[(Math.random()*L.length)|0]:'pure');return}
   SFX.play('evo');skyBeam(G.p.x,G.p.y,0xc8b0ff);
@@ -8023,8 +8224,10 @@ function enemyImpale(e,H,T){if(!e||e.dead||e.boss||NET.client||e.lnT>0)return;e.
 /* 3.80 IMPACT (no slow motion): every reaction's big hit lands with a camera punch, a one-beat flash in its color,
    a ripple that bends the whole screen outward from the hit, and the enemies that survive get blown back. */
 function pxFlash(col,o){const f=$('pxFlash');if(!f)return;f.style.setProperty('--fc',col);f.style.setProperty('--fo',String(Math.min(.55,(REDUCED?.35:1)*(o||.45))));f.classList.remove('show');void f.offsetWidth;f.classList.add('show')}
-function screenWave(x,y,s){if(REDUCED||!cam)return;const v=new THREE.Vector3(x,20,y).project(cam);if(v.z>1)return;PP.sw={t0:performance.now(),u:v.x*.5+.5,v:v.y*.5+.5,s:s||1}}
-function pxImpact(x,y,col,R,s){s=s||1;camPunch(6+3*s);shake(9+4*s);pxFlash(col,.32+.12*s);screenWave(x,y,s);
+function screenWave(x,y,s,T){if(REDUCED||!cam)return;const v=new THREE.Vector3(x,20,y).project(cam);if(v.z>1)return;PP.sw={t0:performance.now(),u:v.x*.5+.5,v:v.y*.5+.5,s:s||1,T:T||.5}}
+/* 3.95 (Dalton: the screen pulsed too often): the colour flash + screen ripple only happen when PULSE is set: Unleash (.5s) and the talent surge (slow 1.4s). Every other impact keeps its camera punch, shake and push */
+let PULSE=0;
+function pxImpact(x,y,col,R,s){s=s||1;camPunch(6+3*s);shake(9+4*s);if(PULSE){pxFlash(col,.32+.12*s);screenWave(x,y,s,PULSE)}
   if(R&&!NET.client){const L=pactIn(x,y,R*1.3).filter(o=>!o.boss);rxFx(.24,(k,dt)=>{for(const o of L){if(o.dead||o.lnT>0||o.ipT>0)continue;const dx=o.x-x,dy=o.y-y,d=Math.hypot(dx,dy)||1,v=1100*(1-k);o.x+=dx/d*v*dt;o.y+=dy/d*v*dt}})}}
 const PX_HIT={glacial:.5,eclipse:.45,wildfire:0,avalanche:.22,overload:.3,maw:.55,bloodbriar:.5,sunfall:.45};  // seconds from the trigger to each reaction's big hit
 function pactIn(x,y,R,ex){const L=[];for(const o of enNear(x,y,R+60))if(!o.dead&&!o.encHide&&o!==ex&&(o.x-x)**2+(o.y-y)**2<(R+(o.r||12))**2)L.push(o);return L}
@@ -8206,7 +8409,7 @@ function hit(e,amt,col){
       if(nb){G._arc=true;lightning(e.x,e.y,18,nb.x,nb.y,18);hit(nb,amt/st.dmg,'#fff27a');G._arc=false}}}
   if(crit){FX_PRI=crowdLo(e)?0:1;spark(e.x,e.y,ENEMY[e.type].size[1]*.7*(e.scale||1),0xffe14d,6,120);FX_PRI=1}
   {const T0=e._tx;if(!crit&&T0&&T0.t>.45&&!T0.big&&G.txt.includes(T0)){T0.s+=Math.round(amt);T0.str=undefined;T0.t=Math.max(T0.t,.62);T0.pop=1}
-   else if(crit&&G.txt.length<CLARITY.critNumCap||(G.txt.length<Math.min(GQ.txt,Math.round(40*(1-CLARITY.dmgNumCut*CROWD)))&&!(G.en.length>150&&amt<e.maxHp*.02)&&!(CROWD>CLARITY.dmgNumCrowd&&crowdLo(e)))){if(crit||!G.lair||Math.random()<.35){const T1={x:e.x+rnd(-6,6),y:e.y,h:ENEMY[e.type].size[1]+14,s:Math.round(amt),t:crit&&cm>=3?1:.7,c:crit?(cm>=3?'#ff2a2a':'#ffd23f'):(col||'#ffffff'),big:crit,ct:crit?(cm>=4?3:cm>=3?2:1):0};G.txt.push(T1);if(!crit)e._tx=T1}}}  // crit tiers: +200% crit damage = mega (red), +300% = demonic (flaming)
+   else if(G._noNum){}else if(crit&&G.txt.length<(G.en.length>90?Math.ceil(CLARITY.critNumCap*.6):CLARITY.critNumCap)||(G.txt.length<Math.min(GQ.txt,Math.round(40*(1-CLARITY.dmgNumCut*CROWD)),G.en.length>90?16:G.en.length>50?26:99)&&!(G.en.length>150&&amt<e.maxHp*.02)&&!(G.en.length>70&&amt<e.maxHp*.08&&!e.elite&&!e.boss&&e.type!=='colossus')&&!(CROWD>CLARITY.dmgNumCrowd&&crowdLo(e)))){/* 4.00 (Dalton: numbers pile up in big fights): with 50+ enemies on screen fewer numbers at once (26, then 16 past 90), small hits on ordinary enemies stay quiet past 70, and crit numbers are capped harder */if(crit||!G.lair||Math.random()<.35){const T1={x:e.x+rnd(-6,6),y:e.y,h:ENEMY[e.type].size[1]+14,s:Math.round(amt),t:crit&&cm>=3?1:.7,c:crit?(cm>=3?'#ff2a2a':'#ffd23f'):(col||'#ffffff'),big:crit,ct:crit?(cm>=4?3:cm>=3?2:1):0};G.txt.push(T1);if(!crit)e._tx=T1}}}  // crit tiers: +200% crit damage = mega (red), +300% = demonic (flaming)
   if(e.hp<=0&&!e.dead){e.dead=true;try{afDeath(e)}catch(_){}G.kills++;G.densK=(G.densK||0)+(e.dens||1)-1;scoreKill(e);if(TOD.ph==='blood'&&!G.lair)G.bmKills=(G.bmKills||0)+1;G.ks=(G.t-(G.ksT||0)<.25)?(G.ks||0)+1:0;G.ksT=G.t;if(G.ks===7||G.ks===19){const P=G.p,big=G.ks>=19;streakShow(G.ks===7?'Multi-kill!':'Mega kill!',(G.ks+1)+' at once',G.ks===7?-1:0,G.ks===7?2:4);shake(big?7:4);if(big){hitStop(.06,1);addRing(P.x,P.y,200,0xffffff,.35)}}srCheck();SFX.play('die',G.ks,e.x);onKill(e);
     if(G.st.lifeKill)G.p.hp=Math.min(G.p.maxHp,G.p.hp+healMul()*G.st.lifeKill);
     if(G._kk&&G.form&&G.form[G._kk])formKill(G._kk,G.form[G._kk],e);
@@ -8432,7 +8635,7 @@ function benchFinish0(){BENCH.on=0;DEV.speed=1;$('benchTag').hidden=true;if(!BEN
   const LA=L.filter(q=>q.why!=='benchmark time up'&&q.why!=='stopped'),pa={};for(const q of LA)pa[q.c]=(pa[q.c]||0)+1;if(Math.max(0,...Object.values(pa))>1){t+=`\nAVERAGES (${Object.entries(pa).map(([c,n])=>((CINFO[c]||{}).name||c)+' '+n).join(', ')} runs)\n`;const by={};for(const q of LA)(by[q.c]=by[q.c]||[]).push(q);const av=(a,f)=>a.reduce((x,q)=>x+f(q),0)/a.length;
     for(const c in by){const a=by[c],fd=a.filter(q=>q.d.length),sp=[...new Set(a.map(q=>q.sp).filter(Boolean))].map(id=>{for(const k in SPECS){const f=SPECS[k].find(x=>x.id===id);if(f)return f.n}return id}).join('/');
       const rg=f=>{const v=a.map(f);return Math.min(...v)+'–'+Math.max(...v)};t+=`${((CINFO[c]||{}).name||c).padEnd(12)} lvl ${av(a,q=>q.lvl).toFixed(1).padStart(5)} (${rg(q=>q.lvl)}) · ${Math.round(av(a,q=>q.k)).toString().padStart(6)} kills (${rg(q=>q.k)}) · bosses ${av(a,q=>q.b).toFixed(1)} · deaths ${av(a,q=>q.d.length).toFixed(1)} (${rg(q=>q.d.length)})${fd.length?' (first '+fmt(av(fd,q=>q.d[0]))+')':''}${sp?' · '+sp:''}\n`}}
-  t+='\nFULL REPORTS\n';for(const q of L)t+='\n--------------------------------\n'+q.r+'\n';t+='\nMy feedback: ';
+  t+='\nFULL REPORTS\n';for(const q of L)t+='\n--------------------------------\n'+q.r+'\n';try{benchSend(t,L,tot)}catch(e){console.warn('bench send',e)}t+='\nMy feedback: ';
   $('benchText').value=t;$('benchCopied').textContent='';BENCH.overWas=!BENCH.all&&!$('over').hidden;$('over').hidden=true;$('benchOut').hidden=false}
 function benchClick(sel){const b=[...document.querySelectorAll(sel)].filter(x=>!x.disabled&&x.offsetParent);if(!b.length)return false;b[(Math.random()*b.length)|0].click();return true}
 function benchTick(rdt){if(!G||!G.bench)return;if(G.ended){$('benchTag').hidden=true;return}const p=G.p;
@@ -8463,17 +8666,27 @@ function benchTick(rdt){if(!G||!G.bench)return;if(G.ended){$('benchTag').hidden=
   for(const L of G.lasers){if(!L.e)continue;const a=L.ang||0,ux=Math.cos(a),uy=Math.sin(a),rx=p.x-L.e.x,ry=p.y-L.e.y,along=rx*ux+ry*uy;if(along<0||along>(L.len||900))continue;const perp=rx*-uy+ry*ux,dd=Math.abs(perp);if(dd<(L.w||30)+70){const sg=perp>=0?1:-1;fx+=-uy*sg*.03;fy+=ux*sg*.03}}
   if(G.hf&&HFS.pools)for(const [x,z,r] of HFS.pools){const dx=p.x-x,dy=p.y-z,d=Math.hypot(dx,dy)||1;if(d<r+90){fx+=dx/d*.02;fy+=dy/d*.02}}
   BENCH.dirT-=rdt*DEV.speed;if(BENCH.dirT<=0){BENCH.dirT=6+Math.random()*8;BENCH.dir=Math.random()<.5?-1:1}
+  /* 4.00 (Dalton: the bot only circled, so the swarm always learned Flankers): it now switches between play styles like real players:
+     orbit the crowd, roam to a far spot, kite straight back from the swarm, or hold still to cast. Danger dodging stays on in every style. */
+  BENCH.mT=(BENCH.mT||0)-rdt*DEV.speed;if(BENCH.mT<=0||!BENCH.mode){const r=Math.random();BENCH.mode=r<.3?'orbit':r<.6?'roam':r<.85?'kite':'hold';BENCH.mT=BENCH.mode==='hold'?1.5+Math.random()*2:4+Math.random()*5;
+    if(BENCH.mode==='roam'){const a=Math.random()*6.283,R=600+Math.random()*400;BENCH.wx=p.x+Math.cos(a)*R;BENCH.wy=p.y+Math.sin(a)*R}if(BENCH.mode==='kite')BENCH.ka=(Math.random()-.5)*.6}
+  const MD=BENCH.mode;
   let mx=0,my=0;const fl=Math.hypot(fx,fy);
   if(G.portal&&!G.portal.gate&&G.portal.rise>=1){const dx=G.portal.x-p.x,dy=G.portal.y-p.y,d=Math.hypot(dx,dy)||1;mx=dx/d;my=dy/d;if(fl>.004){mx+=fx/fl*.6;my+=fy/fl*.6}}
-  else if(fl>1e-5){mx=fx/fl;my=fy/fl;const tx=-my*BENCH.dir,ty=mx*BENCH.dir;mx=mx*.7+tx*.55;my=my*.7+ty*.55}
+  else if(fl>1e-5){mx=fx/fl;my=fy/fl;const tw=MD==='orbit'?.55:.18,tx=-my*BENCH.dir,ty=mx*BENCH.dir;mx=mx*.7+tx*tw;my=my*.7+ty*tw;
+    if(MD==='roam'){const dx=BENCH.wx-p.x,dy=BENCH.wy-p.y,d=Math.hypot(dx,dy)||1;mx+=dx/d*.45;my+=dy/d*.45}}
+  else if(MD==='roam'){const dx=BENCH.wx-p.x,dy=BENCH.wy-p.y,d=Math.hypot(dx,dy)||1;if(d<90)BENCH.mT=0;mx=dx/d;my=dy/d}
+  else if(MD==='hold'){mx=my=0}
+  else if(MD==='kite'&&cn){const dx=p.x-cx/cn,dy=p.y-cy/cn,d=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx)+BENCH.ka;mx=d<420?Math.cos(a):0;my=d<420?Math.sin(a):0}
   else if(cn){cx/=cn;cy/=cn;const dx=cx-p.x,dy=cy-p.y,d=Math.hypot(dx,dy)||1,tx=-dy/d*BENCH.dir,ty=dx/d*BENCH.dir,k=d>260?1:d<190?-.6:0;mx=dx/d*k+tx*.8;my=dy/d*k+ty*.8}
   else{const a=G.t*.35*BENCH.dir;mx=Math.cos(a);my=Math.sin(a)}
   /* 2.72: in an arena, stay off the edge (the bot used to get pinned there and die over and over) */
   if(G.lair&&LAIRS[G.lair]){const L=LAIRS[G.lair],R=lairR(G.lair),dx=L.x-p.x,dy=L.z-p.y,d=Math.hypot(dx,dy)||1;if(d>R*.55){const k=Math.min(3,(d-R*.55)/(R*.15));mx+=dx/d*k;my+=dy/d*k}}
   /* stuck against something? break out in a new direction for a moment */
-  BENCH.sT=(BENCH.sT||0)-rdt*DEV.speed;if(BENCH.sT<=0){BENCH.sT=1.2;const mvd=Math.hypot(p.x-(BENCH.sx??p.x),p.y-(BENCH.sy??p.y));BENCH.sx=p.x;BENCH.sy=p.y;if(mvd<25&&!(G.portal&&G.portal.rise>=1)){const a=Math.random()*6.283;BENCH.ux=Math.cos(a);BENCH.uy=Math.sin(a);BENCH.uT=.9;BENCH.dir*=-1}}
+  BENCH.sT=(BENCH.sT||0)-rdt*DEV.speed;if(BENCH.sT<=0){BENCH.sT=1.2;const mvd=Math.hypot(p.x-(BENCH.sx??p.x),p.y-(BENCH.sy??p.y));BENCH.sx=p.x;BENCH.sy=p.y;if(mvd<25&&BENCH.mode!=='hold'&&!(G.portal&&G.portal.rise>=1)){const a=Math.random()*6.283;BENCH.ux=Math.cos(a);BENCH.uy=Math.sin(a);BENCH.uT=.9;BENCH.dir*=-1}}
   if(BENCH.uT>0){BENCH.uT-=rdt*DEV.speed;mx=mx*.3+BENCH.ux*1.4;my=my*.3+BENCH.uy*1.4}
-  const ml=Math.hypot(mx,my)||1;BENCH.mv=[mx/ml,my/ml];
+  const ml=Math.hypot(mx,my);BENCH.mv=ml>1e-6?[mx/ml,my/ml]:[0,0];
+  if((MD==='roam'||MD==='kite')&&Math.random()<rdt*DEV.speed*.25)try{G.p.slideQ=.15}catch(_){}  /* players slide now and then */
   /* jump now and then (dodges shockwaves), and unleash the ultimate when it is ready and there is a crowd */
   BENCH.jT-=rdt*DEV.speed;if(BENCH.jT<=0){BENCH.jT=bossAlive()?1.6+Math.random()*1.5:4+Math.random()*4;try{queueJump()}catch(_){}}
   if((G.ult||0)>=1&&!G.ultS&&(bossAlive()||G.en.length>40))try{unleash()}catch(_){}}
@@ -8540,6 +8753,7 @@ function spawn(type,ang,dist,elite){
   if(G.lair){const L=LAIRS[G.lair],LR=lairR(G.lair),dx=ne.x-L.x,dz=ne.y-L.z,dd=Math.hypot(dx,dz)||1;if(dd>LR-80){ne.x=L.x+dx/dd*(LR-80);ne.y=L.z+dz/dd*(LR-80)}}
   {const D=diffW();if(D>0){ne.hp*=1+D;ne.maxHp=ne.hp;ne.dmg*=1+D;ne.spd*=1+.1*Math.log2(1+D)}}  // chosen difficulty: +10% speed at 100%, +20% at 300%, about +47% at 2500%
   if(G.cu){if(G.cu.swift)ne.spd*=1.2;if(G.cu.tough){ne.hp*=1.5;ne.maxHp=ne.hp}}
+  try{chvSpawn(ne,elite)}catch(_){}
   if(G.tw==='haste')ne.spd*=1.25;
   if(G.zone&&!G.lair){ne.hp*=2.5;ne.maxHp=ne.hp;ne.dmg*=1.6;ne.spd*=1.12;ne.xp*=1.6;ne.gloom=1}  // the Gloamwild: much tougher, much richer
   if(G.lair==='rift'&&G.rift){ne.spd*=1+.1*Math.floor(G.rift.t/60);ne.dmg*=1+G.rift.t/500}  // the Rift: faster every minute, +1% damage every 5s
@@ -9935,6 +10149,7 @@ function hurtPlayer0(e,raw){const bTouch=!!(e&&e.boss&&raw===undefined);if(DEV.g
   if(p.iframe>0&&!G._aoe)return;
   if(G.buffs.star>0){p.iframe=.3;return}
   if(G.wbN)raw=(raw!==undefined?raw:e.dmg)*(1-.06*G.wbN);
+  if(chvOn('glass')&&(raw!==undefined||e))raw=(raw!==undefined?raw:e.dmg)*1.3;  /* chat curse Glass Bones */
   if(G.stormE&&e&&!e.boss&&e.dmg!==undefined)raw=(raw!==undefined?raw:e.dmg)*1.25;  // 3.45 the storm-charged swarm hits harder
   if((G.cls==='shaman'||G.cls==='cinder')&&G.t<180&&(raw!==undefined||e))raw=(raw!==undefined?raw:e.dmg)*(G.cls==='cinder'?.75:.85);  // 2.99: a softer opening for the two heroes that died earliest in the benchmark
   const bossHit=bossAlive()&&(!e||e.boss);if(bossHit)raw=(raw!==undefined?raw:e.dmg)*(1+diffW())*(G.bossBuff||1)*(G.bossFocus&&G.bossFocus.slot===0?.8:1);  // the first boss hits 20% softer
@@ -10012,11 +10227,11 @@ function update(dt){
     for(let i=0;i<burst;i++){const r=Math.random();
       if(!G.lair){G.eliteCount=(G.eliteCount||0)+(G.omen==='elite'?2:1);if(!G.eliteEvery)G.eliteEvery=rnd(300,500);
         if(G.eliteCount>=G.eliteEvery){G.eliteCount=0;G.eliteEvery=rnd(300,500);const ty=RC()>300&&r<.3?'wraith':RC()>90&&r<.6?'brute':RC()>40?'skitter':'ghoul';
-          const e=spawn(ty,undefined,undefined,true);if(e){e.treasure=1;banner('Treasure elite!');hintOnce('treasure','Treasure elite!','A glowing elite carries an item. Hunt it down.','#ffd23f')}continue}}
+          eliteArrive(()=>spawn(ty,undefined,undefined,true),0,e=>{if(e){e.treasure=1;banner('Treasure elite!');hintOnce('treasure','Treasure elite!','A glowing elite carries an item. Hunt it down.','#ffd23f')}});continue}}
       spawn(G.lair?LAIR_MOBS[G.lair][(Math.random()*3)|0]:RC()>300&&r<.15?'wraith':RC()>90&&r<.27?'brute':RC()>40&&r<.55?'skitter':'ghoul');}
-    G.spawnT=burst/spawnRate()/todMul().rate/(1+.25*(NET.n-1))/(1+DW)*(bossOn?2.6:1)/(G.cu&&G.cu.horde?1.4:1)/(G.zone&&!G.lair?1.35:1)/(G.tw==='swarm'?1.6:1)/(G.omen==='tide'?1.6:G.omen==='giants'?.66:1)/tierM().rate/(G.fbLive?2:1)*(G.bosses.some(b=>b.eater&&!b.dead)?3.2:1)/(G.road&&G.road.k==='quiet'?.6:1)/(G.sg?G.sg.rate:1);
+    G.spawnT=burst/spawnRate()/todMul().rate/(1+.25*(NET.n-1))/(1+DW)*(bossOn?2.6:1)/(G.cu&&G.cu.horde?1.4:1)/(chvOn('horde')?2:1)/(G.zone&&!G.lair?1.35:1)/(G.tw==='swarm'?1.6:1)/(G.omen==='tide'?1.6:G.omen==='giants'?.66:1)/tierM().rate/(G.fbLive?2:1)*(G.bosses.some(b=>b.eater&&!b.dead)?3.2:1)/(G.road&&G.road.k==='quiet'?.6:1)/(G.sg?G.sg.rate:1);
   }
-  G.eliteT-=G.lair?0:dt;if(G.eliteT<=0){const n=RC()>600?3:RC()>360?2:1;for(let i=0;i<n;i++)spawn('colossus');G.eliteT=(G.cu&&G.cu.titan?30:60)*(G.zone?.7:1);SFX.play('boss');banner(n>1?n+' Colossi approach':'A Colossus approaches')}
+  G.eliteT-=G.lair?0:dt;if(G.eliteT<=0){const n=RC()>600?3:RC()>360?2:1;for(let i=0;i<n;i++)eliteArrive(()=>spawn('colossus'),1);G.eliteT=(G.cu&&G.cu.titan?30:60)*(G.zone?.7:1);SFX.play('boss');banner(n>1?n+' Colossi approach':'A Colossus approaches')}
   G.surgeT-=G.lair?0:dt;if(G.surgeT<=0){const n=Math.min(70,30+Math.floor(RC()/10));
     for(let i=0;i<n;i++)spawn(RC()>300&&i%3===0?'wraith':i%2?'skitter':'ghoul',i/n*Math.PI*2,420*K);
     G.surgeT=75;SFX.play('surge');banner('Surge!')}
@@ -10155,6 +10370,7 @@ function update(dt){
   if(!NET.client){updateLairs(dt);updateEvents(dt);updateEnc(dt)}else{moaCheck();moaTick(dt);if(NET.on)coopMetTrack();encClientTick(dt);if(G.mgC)mgClientTick(dt)}updateShrines(dt);updatePortal(dt);updateTravel(dt);if(NET.on)netTick(dt);if(!G||G.ended)return;
   if(!NET.client){const UT=G.ultTaunt&&G.ultTaunt.until>G.t?G.ultTaunt:null;if(UT){horrorTarget(UT,()=>{updateBoss(dt);updateMidBosses(dt)})}else{if(G.king&&!G.king.dead)netWithTarget(G.king,()=>updateBoss(dt));else updateBoss(dt);updateMidBosses(dt)}}updateMeteors(dt);updateEProj(dt);updateLasers(dt);updateTeles(dt);updateSpikes(dt);G.pSlowT=Math.max(0,G.pSlowT-dt);G.fogT=Math.max(0,G.fogT-dt);{const ft=G.fogT>0?.32:1;G.fogM+=(ft-G.fogM)*Math.min(1,dt*1.5);{const ff=(1-G.fogM)/.68;scene.fog.near=K*(420-70*ff);scene.fog.far=K*(950-390*ff)}if(G.fogT>0&&Math.random()<.8)spark(G.p.x+rnd(-300,300),G.p.y+rnd(-300,300),rnd(10,90),G.fogCol||0xe8d098,1,G.fogCol?40:140)}
   G.doom+=((G.king&&!G.king.dead?1:0)-G.doom)*Math.min(1,dt*1.5);
+  if(G.dieS)dieTick(dt);try{wxSteps(dt)}catch(_){}try{chvEffTick()}catch(_){}try{lastStand(dt)}catch(e){if(!G._lsE){G._lsE=1;console.error('ls',e)}}if(!TURBO()){eliteAura(dt);if(G.tyrF&&G.king&&!G.king.dead)for(let i=0;i<2;i++)spark(p.x+rnd(-520,520),p.y+rnd(-440,300),rnd(0,20),Math.random()<.6?0xff3a1a:0xffa03a,1,90)}  // 3.93
   if(G.victoryT>0){G.victoryT-=dt;if(G.victoryT<=0)showVictory()}
   for(const r of G.rings){r.t-=dt;if(!r.arc)r.r+=(r.max-r.r)*Math.min(1,dt*14)}
   G.rings=G.rings.filter(r=>{if(r.t>0)return true;if(r.arc){scene.remove(r.m);r.m.material.dispose();r.m.geometry.dispose()}else ringFree(r.m);return false});
@@ -10179,7 +10395,7 @@ function update(dt){
     if(G.revives>0){G.revives--;p.hp=p.maxHp*.5;p.iframe=2.5;G.items.phoenix=Math.max(0,(G.items.phoenix||1)-1);if(!G.items.phoenix)delete G.items.phoenix;renderKit();
       const R=420;addRing(p.x,p.y,R,0xff9a3c,.7);SFX.play('evo');banner('Reborn from the ashes!');
       for(const e of G.en){if((e.x-p.x)**2+(e.y-p.y)**2<R*R){e.stun=Math.max(e.stun,2);hit(e,e.boss?e.maxHp*.02:(e.type==='colossus'||e.elite)?e.maxHp*.1:e.hp+1,'#ffb46a')}}}
-    else if(NET.on)netDown();else gameOver();
+    else if(NET.on)netDown();else heroDeath();
   }
 }
 /* 1.19: slower leveling, aimed at about 23 levels between bosses */
@@ -10194,10 +10410,10 @@ function xpNeed(l){return Math.round((6+l*6+l*l*.9+l*l*l*.006)*Math.min(1,.3+l*.
    a wide shockwave, gold sky beam, the swarm close by is launched into the air and everything further out is blown back and stunned.
    The talent cards open 0.95s after it starts. Benchmarks skip the wait. */
 function talentSurge(p,open){const css=HERO_COL[G.cls]||'#ffd23f',col=new THREE.Color(css),hx=col.getHex(),x=p.x,y=p.y;
-  if(G.bench||TURBO()){open();return}G.talSurgeT=G.t+1.2;SFX.cut(.75);SFX.play('rumble');try{bossCracks(x,y,col)}catch(_){}PP.foc=Math.max(PP.foc||0,1);shake(3);
+  if(G.bench||TURBO()){open();return}G.talSurgeT=G.t+1.2;SFX.cut(.75);SFX.play('rumble');PP.foc=Math.max(PP.foc||0,1);shake(3);
   if(typeof MODELS!=='undefined'&&MODELS[G.cls])MODELS[G.cls].userData.up=1;try{RXFX.pillars(x,y,0xffffff,1,0);RXFX.pillars(x,y,hx,5,110)}catch(_){}
   rxFx(.6,k=>{if(!G)return;for(let j=0;j<3;j++){const a=Math.random()*6.283,r=260*(1-k)+30;spark(x+Math.cos(a)*r,y+Math.sin(a)*r,10+Math.random()*60,j?hx:0xffffff,1,30)}spark(x,y,30+k*60,0xffffff,1,60)},[]);
-  G.echo.push({t:.6,fn:()=>{if(!G||G.ended)return;const P=G.p;pxImpact(P.x,P.y,css,420,1.7);SFX.play('ultboom');SFX.play('evo');skyBeam(P.x,P.y,0xffd23f);skyBeam(P.x,P.y,hx);
+  G.echo.push({t:.6,fn:()=>{if(!G||G.ended)return;const P=G.p;PULSE=1.4;try{pxImpact(P.x,P.y,css,420,2.4)}finally{PULSE=0}SFX.play('ultboom');SFX.play('evo');skyBeam(P.x,P.y,0xffd23f);skyBeam(P.x,P.y,hx);
     try{RXFX.shock(P.x,P.y,hx,3,560,.45);RXFX.shock(P.x,P.y,0xffffff,2,320,.3)}catch(_){}addRing(P.x,P.y,300,0xffffff,.35);addRing(P.x,P.y,520,hx,.6);
     for(let j=0;j<6;j++)spark(P.x,P.y,20+j*28,j%2?0xffffff:hx,10,260);
     if(!NET.client){for(const o of pactIn(P.x,P.y,560)){if(o.boss)continue;const d=Math.hypot(o.x-P.x,o.y-P.y);o.stun=Math.max(o.stun||0,.7);if(d<300&&!(o.lnT>0))try{enemyLaunch(o,220+Math.random()*140,1+Math.random()*.4,0)}catch(_){}}}}});
@@ -10651,12 +10867,35 @@ function telRow(){const d=repData(),ua=navigator.userAgent,r=rep();
   return {v:BUILD.code,dev:myDev(),hero:G.cls,tier:tierM().name,endless:!!G.endless,daily:!!G.daily,coop:NET.on?NET.n:1,t:Math.round(G.t),won:!!G.won,lvl:G.p.lvl,kills:G.kills,score:Math.round(G.score||0),diff:Math.round((G.maxDiff||0)*100),
     by:d.won?null:d.by,data:{bosses:d.bosses.map(b=>({n:b.n,at:b.at,s:b.s,won:b.won,hp:b.hp,lvl:b.lvl})),dmg:d.dmg.map(([n,v])=>[n,Math.round(v*1000)/1000]),taken:d.taken.map(([n,v])=>[n,Math.round(v*1000)/1000]),lv:d.lv,ab:d.ab,pas:d.pas,items:d.items,
       tal:(G.talPick||[]).length?talPickedNames():[],spec:sp?sp.n:null,arts:G.arts?G.arts.rk:0,curses:G.cu?Object.keys(G.cu):[],omen:G.omen||null,wk:G.wkB?G.wkB+'/'+G.wkC:null,twist:G.daily&&TWISTS[G.tw]?TWISTS[G.tw].n:null,threat:G.threat||0,left:!!G.left,
-      plat:dev,app:app,scr:innerWidth+'x'+innerHeight,fps:Math.round(PERF.fps*FPSCAP/60),fpsLow:PERF.min<999?Math.round(PERF.min*FPSCAP/60):null,cap:FPSCAP,gfx:GQ.name,stut:G.spkN||0,cores:navigator.hardwareConcurrency||null,errs:ERRS.length}}}
+      plat:dev,app:app,scr:innerWidth+'x'+innerHeight,fps:Math.round(PERF.fps*FPSCAP/60),fpsLow:PERF.min<999?Math.round(PERF.min*FPSCAP/60):null,cap:FPSCAP,gfx:GQ.name,stut:G.spkN||0,cores:navigator.hardwareConcurrency||null,errs:ERRS.length,pm:pmRows()}}}
+/* 4.00 (Dalton: send benchmarks automatically too): every finished benchmark goes to its own Supabase table 'bench', never into
+   the players' 'runs' numbers. One row per benchmark: the full report text (the same one players copy) + a small summary. Same
+   switch as run data (Settings > Gameplay > Run data). Parallel copies don't send (the main window sends the combined report). */
+function benchQ(L){try{if(L)localStorage.setItem('sb_benchq',JSON.stringify(L.slice(-3)));return JSON.parse(localStorage.getItem('sb_benchq')||'[]')}catch(_){return []}}
+function benchSend(txt,L,tot){if(!telOn()||window.__swrWorker||!L||!L.length)return;
+  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'ios':/Android/.test(ua)?'android':'desktop',app=window.swarmrend?'app':(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'pwa':'web';
+  let rep=txt;if(rep.length>300000)rep=rep.slice(0,rep.indexOf('\nFULL REPORTS\n')>0?rep.indexOf('\nFULL REPORTS\n'):300000)+'\n(full reports cut: too long)\n';
+  const s=BENCH_SPDS[benchSpdI],row={v:BUILD.code,dev:myDev(),tier:tierM().name,len:BENCH_LENS[benchLenI][1],runs:L.length,heroes:new Set(L.map(q=>q.c)).size,spd:s===undefined?'parallel':s?s+'x':'turbo',dur:Math.round(tot||0),
+    cli:!!navigator.webdriver,plat:dev,app,cores:navigator.hardwareConcurrency||null,
+    sum:L.map(q=>[q.c,Math.round(q.t),q.lvl,q.k,q.b,q.d.length,q.why]),report:rep};
+  const Q=benchQ();Q.push(row);benchQ(Q);benchFlush()}
+async function benchFlush(){if(!telOn()||benchFlush.busy)return;const Q=benchQ();if(!Q.length)return;benchFlush.busy=1;
+  try{for(const row of Q.slice()){const r=await fetch(LB.url.replace(/\/$/,'')+'/rest/v1/bench',{method:'POST',headers:lbHdr({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(row)});
+      if(r.ok||(r.status>=400&&r.status<500&&r.status!==429)){const q=benchQ();q.shift();benchQ(q)}else break}}catch(_){}benchFlush.busy=0}
 function telQ(L){try{if(L)localStorage.setItem('sb_telq',JSON.stringify(L.slice(-20)));return JSON.parse(localStorage.getItem('sb_telq')||'[]')}catch(_){return []}}
-async function telFlush(){if(!telOn()||telFlush.busy)return;const L=telQ();if(!L.length)return;telFlush.busy=1;
+async function telFlush(){try{benchFlush()}catch(_){}if(!telOn()||telFlush.busy)return;const L=telQ();if(!L.length)return;telFlush.busy=1;
   try{const r=await fetch(LB.url.replace(/\/$/,'')+'/rest/v1/runs',{method:'POST',headers:lbHdr({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(L),keepalive:JSON.stringify(L).length<60000});
     if(r.ok)telQ([]);else if(r.status>=400&&r.status<500&&r.status!==429)telQ([])}catch(_){}telFlush.busy=0}  // a 4xx means the rows will never fit: drop them rather than retry forever
 function telRun(){try{if(!G||G.bench||G.telSent||!telOn())return;G.telSent=1;if(G.t<15&&!G.won)return;const L=telQ();L.push(telRow());telQ(L);telFlush()}catch(e){try{console.warn('tel',e)}catch(_){}}}
+/* 4.00 (Dalton: count daily players accurately): (1) once a day per device a tiny 'game opened' ping (anonymous id, version, platform, app or web)
+   goes to the 'pings' table, so players who open the game but don't finish a run still count; (2) leaving a run (closing or hiding the tab
+   for good) sends that run too, marked quit, instead of losing it. Both obey the Run data setting. */
+function telDay(){const d=new Date(Date.now()-6*36e5);return d.toISOString().slice(0,10)}  // the day in US Central time, near enough
+async function telPing(){try{if(!telOn())return;const day=telDay();if(localStorage.getItem('sb_pingday')===day)return;const ua=navigator.userAgent;
+  const row={dev:myDev(),v:BUILD.code,day,plat:/iPhone|iPad/.test(ua)?'ios':/Android/.test(ua)?'android':'desktop',app:window.swarmrend?'app':(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'pwa':'web',runs:SAVE.runs|0};
+  const r=await fetch(LB.url.replace(/\/$/,'')+'/rest/v1/pings',{method:'POST',headers:lbHdr({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(row),keepalive:true});
+  if(r.ok||(r.status>=400&&r.status<500&&r.status!==429))localStorage.setItem('sb_pingday',day)}catch(_){}}
+function telQuit(){try{if(!G||G.ended||G.bench||G.telSent||!telOn()||G.t<15||NET.client)return;G.telSent=1;const row=telRow();row.by='Quit';row.data.quit=1;const L=telQ();L.push(row);telQ(L);telFlush()}catch(_){}}
 function lbWeek(t){return new Date(lbMonday(t)).toISOString().slice(0,10)}
 function lbResetIn(){const ms=lbMonday()+7*864e5-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+'d ':'')+h+'h'+(d?'':' '+m+'m')}
 function lbEntry(){return {name:myName(),hero:(G.daily?'y:':G.endless?'e:':'')+G.cls,score:Math.round(G.score||0),t:Math.round(G.t),kills:G.kills,lvl:G.p.lvl,diff:Math.round((G.maxDiff||0)*100),won:G.won?1:0,co:NET.started?1:0,wk:G.daily||lbWeek(),v:BUILD.code,dev:myDev(),at:Date.now()}}
@@ -10683,7 +10922,7 @@ $('lbBtn').onclick=()=>{$('start').hidden=true;$('lbScreen').hidden=false;render
 $('lbW').onclick=()=>{lbTab='w';renderLb()};$('lbE').onclick=()=>{lbTab='e';renderLb()};$('lbA').onclick=()=>{lbTab='a';renderLb()};$('lbY').onclick=()=>{lbTab='y';renderLb()};
 $('lbBack').onclick=()=>{$('lbScreen').hidden=true;$('start').hidden=false};
 function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-function gameOver(){try{SFX.rain(false)}catch(_){}if(G&&G.bench)setTimeout(()=>{try{benchAfterOver()}catch(e){console.error(e)}},50);$('coach').hidden=true;if(!(G&&G.bench))try{nemOnDeath()}catch(_){}if(G){G.ended=true;G.netWait=null}netWaitShow();if(NET.host&&NET.on)netBcast({k:'over'});checkAch();running=false;const gut=!G.won&&!G.bench&&!G.left;if(gut){try{SFX.deathHit()}catch(_){}SFX.sting('defeat',{cut:1,delay:.55});shake(22);G.deadAt=performance.now();document.body.classList.remove('dead');void document.body.offsetWidth;document.body.classList.add('dead')}else if(!G.won&&!G.bench)SFX.sting('defeat');for(const id of ['levelup','itemPick','victory','paused','shrinePick','formPick'])$(id).hidden=true;
+function gameOver(){try{SFX.rain(false)}catch(_){}if(G&&G.bench)setTimeout(()=>{try{benchAfterOver()}catch(e){console.error(e)}},50);$('coach').hidden=true;if(!(G&&G.bench))try{nemOnDeath()}catch(_){}if(G){G.ended=true;G.netWait=null}netWaitShow();if(NET.host&&NET.on)netBcast({k:'over'});checkAch();running=false;const gut=!G.won&&!G.bench&&!G.left;if(gut){if(!G.dieS){try{SFX.deathHit()}catch(_){}shake(22)}SFX.sting('defeat',{cut:1,delay:G.dieS?.15:.55});G.deadAt=performance.now();document.body.classList.remove('dead');void document.body.offsetWidth;document.body.classList.add('dead')}else if(!G.won&&!G.bench)SFX.sting('defeat');for(const id of ['levelup','itemPick','victory','paused','shrinePick','formPick'])$(id).hidden=true;
   if(G.endless&&!NET.client&&!G.bench){SAVE.endBest=SAVE.endBest||{};const b=SAVE.endBest[G.cls];if(!b||G.t>b.t){SAVE.endBest[G.cls]={t:Math.round(G.t),sg:G.sg?G.sg.n:0};try{persist()}catch(_){}}}
   const sum=finishRun();if(!G.repSaved&&!G.bench){G.repSaved=1;saveRunHist()}renderRep();telRun();
   $('overKicker').textContent=G.daily?'📅 Daily Challenge · '+G.daily+' · '+TWISTS[G.tw].n:G.endless?'∞ Endless run'+(G.won?' · Tyrant defeated':''):G.won?'The swarm is broken':G.left?'You left the co-op run':'Slain by the swarm';if(G.omen&&OMENS[G.omen])$('overKicker').textContent+=' · '+OMENS[G.omen].i+' '+OMENS[G.omen].n;$('overTitle').textContent=G.endless?'Survived '+fmt(G.t):G.won?'Victory!':G.left?'Run saved':'You have fallen';
@@ -11519,7 +11758,7 @@ dvOn('dvReset',()=>{if(Date.now()-DEV.resetArm>3000){DEV.resetArm=Date.now();$('
 addEventListener('keydown',e=>{if(e.key==='`'||e.key==='F2'){e.preventDefault();devToggle()}});
 
 /* ---------- beta testing: version tag, error log, feedback report. Tap the version tag 7 times to turn dev tools on or off ---------- */
-const BUILD={ver:'3.92 beta',code:413};
+const BUILD={ver:'4.00 beta',code:430};
 $('verTag').textContent='Beta '+BUILD.ver.replace(' beta','')+' · build '+BUILD.code;
 const ERRS=[];addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+(e.lineno||'?'));if(ERRS.length>5)ERRS.shift()});
 addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+(e.reason&&e.reason.message||e.reason));if(ERRS.length>5)ERRS.shift()});
@@ -11529,7 +11768,7 @@ const PERF={fps:60,min:999};
 function runReport(){
   const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone/iPad':/Android/.test(ua)?'Android':'Desktop',app=(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'home-screen app':/wv\)/.test(ua)?'Android app':'browser';
   let r=`Swarmrend ${BUILD.ver} (build ${BUILD.code})\nDevice: ${dev}, ${app}, ${innerWidth}×${innerHeight}, ~${Math.round(PERF.fps*FPSCAP/60)} fps${FPSCAP<60?' (30 fps battery saver)':''}${PERF.min<999?' (low '+Math.round(PERF.min*FPSCAP/60)+')':''}, graphics ${GFX_MODE==='auto'?'Auto/':''}${GQ.name}\n`;
-  r+=`Perf: logic ${(PERF.up||0).toFixed(1)}ms · draw ${(PERF.dr||0).toFixed(1)}ms · projectile cap ${PERF.prCap||'off'} (${(PERF.thinned||0).toLocaleString()} merged) · ${G?G.en.length:0} enemies · ${G?G.pr.length:0} projectiles · pixel ratio ${(devicePixelRatio||1).toFixed(2)} · ${navigator.hardwareConcurrency||'?'} cores\n${spkLine()}`;
+  r+=`Perf: logic ${(PERF.up||0).toFixed(1)}ms · draw ${(PERF.dr||0).toFixed(1)}ms · projectile cap ${PERF.prCap||'off'} (${(PERF.thinned||0).toLocaleString()} merged) · ${G?G.en.length:0} enemies · ${G?G.pr.length:0} projectiles · pixel ratio ${(devicePixelRatio||1).toFixed(2)} · ${navigator.hardwareConcurrency||'?'} cores\n${spkLine()}${pmText()}${G&&G.chvLog&&G.chvLog.length?"Chat's verdicts: "+G.chvLog.join(', ')+'\n':''}`;
   if(G){const ab=Object.keys(G.lv).filter(k=>DEFS[k]&&DEFS[k].kind==='ability').map(k=>(G.evo[k]?DEFS[k].evo+'★':DEFS[k].name)+' '+G.lv[k]).join(', ');
     r+=`Hero: ${CINFO[G.cls].name||G.cls} · survived ${fmt(G.t)} · level ${G.p.lvl} · ${G.kills.toLocaleString()} kills · threat ${G.threat||0}\n`;
     r+=`Mode: ${tierM().name}${G.endless?' · Endless':''}${G.daily?' · Daily':''}${NET.on?' · Co-op '+NET.n+'p':''}${G.cu&&Object.keys(G.cu).length?' · curses '+Object.keys(G.cu).join('/'):''}\n`;
@@ -11666,7 +11905,7 @@ function aboutHtml(){return `<div><h3>Swarmrend</h3><p>Version ${BUILD.ver} (bui
 /* 3.90 PATCH NOTES IN THE GAME (Dalton: notes live in the game + the GitHub site, no claude.ai links). PATCH is copied from the balance
    sheet by tools/patchnotes.py at every release. "What's new" opens once on the first title screen after an update (not for brand-new
    players); the Patch notes link on the title reopens it with older versions below. The full page lives on the site. */
-/*PATCH>*/const PATCH=[{"v":"3.92 beta","n":["<b>📊 Your runs now shape the game.</b> Every finished run sends a short anonymous summary (hero, difficulty, time, level, what killed you, bosses, build, FPS) to the developer automatically. Balance changes now come from real runs, not guesses. You can turn it off in Settings › Run data","<b>🐞 Report a bug.</b> No need to post every run any more. The Send feedback buttons are now <b>Report a bug</b>: it copies your run so you can paste it in #feedback with what went wrong","<b>🧹 Fixed:</b> after a run, big black silhouettes (the outlines of the last enemies on screen) could stay behind on the menu and hero select"]},{"v":"3.91 beta","n":["<b>🌍 More open world.</b> About 45% fewer trees, rocks, logs and ruins to bump into, and wider gaps through the rocky ridges between regions. Flowers, grass and other scenery stay","<b>🌧️ The world gets wet.</b> When a thunderstorm rolls in, the ground darkens, puddles spread (never on rocks or ruins) and rain rings pop in them. When the sun comes back everything slowly dries and the puddles steam away","<b>💧 Rain on the lens.</b> A few subtle water droplets land on the screen while it rains, and some slide down","<b>⚡ Parallel benchmark (desktop app 1.2).</b> A new benchmark speed, <b>Parallel Turbo</b>, runs several hidden copies of the game at once using 80% of your CPU cores, with one progress screen and one combined report. Copies play at your chosen difficulty and never touch your save. Download the new desktop installer once to get it"]},{"v":"3.90 beta","n":["<b>🧠 The Swarm Learns.</b> The swarm watches how you fight and adapts at 4:00, 8:00 and 12:00 (Easy: once). A hive pulse rolls out and enemies grow glowing crystal armour that builds up over the run. Mutants get a trait based on how you play: <b>Wardplate</b> (your top ability does half damage to them), <b>Flankers</b>, <b>Burrowers</b>, <b>Rushers</b> or <b>Snarers</b>. About a third of the swarm mutates (half on Impossible), bosses never do, and mutants give +50% XP","<b>💥 Break the adaptation.</b> Kill 150 mutants of an adaptation (100 on Easy) to break it: their armour shatters and you get a chest. Progress shows on the HUD","<b>☠️ Elemental deaths.</b> Enemies die the way you killed them: frost shatters into ice, fire crumbles to ash and embers, lightning chars, void collapses, holy bursts into light, blood bursts into mist, nature scatters leaves, earth breaks into stone","<b>✨ Talent surge.</b> When a talent pick appears, the ground cracks, light gathers, and a huge blast launches the swarm into the air before the talent cards open. Normal level-ups stay quick","<b>🃏 New talent cards.</b> Talent picks now use 8 painted card styles (Eldritch, Brimstone, Cosmic, Runic, Glacial, Wildwood, Sunforged, Storm), one per talent tree. The first talent trees also get painted icons; more are coming","<b>💀 SWARMREND! is rarer.</b> It now needs 100 kills inside one second (was 30 in a chain), at most once every 4 seconds","<b>📜 Patch notes in the game.</b> A \"What's new\" panel opens once after each update, and a Patch notes link is on the title screen","<b>🐞 Fix:</b> effects that were still playing (like a Pact reaction) no longer stay frozen on the menu after a benchmark or a run"]},{"v":"3.88 beta","n":["<b>🚨 Hotfix: clean menu after a benchmark.</b> Closing the benchmark report used to show the main menu on top of the last run (HUD, boss bar, combo, damage numbers). The last run is now cleared away and the normal menu opens","<b>🧪 Benchmarks skip Cursed Week.</b> The weekly Blessing and Curse no longer apply to benchmark runs, so results from different weeks can be compared"]},{"v":"3.87 beta","n":["<b>🔥 Rule of Cool pass, all at full speed (no slow motion, no freezes).</b>","<b>👑 Boss entrances.</b> The ground cracks in the boss colour, the swarm flees, the music cuts, then the boss erupts out of the ground with a shockwave and its name slams onto the screen","<b>💀 SWARMREND!</b> Chain 30 kills in quick succession (and every 30 after) for a hero-coloured shockwave and a SWARMREND! stamp. The old 40-kill tier is gone","<b>✨ Evolution moments.</b> Evolving or ascending an ability now fires pillars of light, lifts your hero and stamps the ability name","<b>⚡ Hit freezes removed.</b> Elite, jackpot and streak hits now punch the camera instead of pausing the game","<b>🌩️ Stormheart reworked</b> (Shaman Unleash): a storm cloud rolls over the fight, heavy lightning strikes, thunderclaps chain through 12 enemies every 2.5s and a final 25-enemy chain bolt ends it","<b>🧊 Glacial Tomb reworked</b> (Rime Unleash): an ice wave rolls out to the edge of the screen and freezes every enemy it passes inside an ice block (5s, bosses 2s, +50% damage taken); the blocks shatter for damage at the end or when the enemy dies","<b>🗡️ Veil Waltz reworked</b> (Shadeblade Unleash): faster blinks with a crimson trail, glowing X slashes that mark enemies, and every marked enemy detonates at the end","<b>🐞 Turbo benchmark fix.</b> In Turbo (and SwarmBench), bosses stayed invulnerable after their first phase change, so runs beat no bosses. Fixed: Turbo results now match normal speed. <b>Please re-run Turbo benchmarks from 3.84–3.86</b>","<b>🧪 Benchmark:</b> the end reason \"safety cap\" now reads \"40:00 cap, Tyrant not beaten\""]},{"v":"3.86 beta","n":["<b>🧪 SwarmBench support.</b> The game can now be driven by <b>SwarmBench</b>, a command-line tool (swarmbench.bat on Windows) that runs Turbo benchmarks in several hidden copies of the game at once and saves one combined report. Benchmark runs are never ranked and never upload run data"]},{"v":"3.85 beta","n":["<b>🧪 Turbo benchmark screen.</b> Turbo now runs behind a loading screen like the one you see when the game opens: a progress bar with %, runs left (or time left with a time budget), the current hero, run and game time, and the speed in × real time","<b>⏸ Pause / ▶ Resume</b> freezes the benchmark completely, and a time budget stops counting while paused","<b>End benchmark early</b> asks first, then stops and keeps every finished run in the report"]},{"v":"3.84 beta","n":["<b>☠️ Cursed Week.</b> Every week (Monday 00:00 UTC, same as the weekly ladder) the game picks one <b>Blessing</b> and one <b>Curse</b> for everyone, on every normal run. It is shown under the Play button and at the start of each run. Not in the Daily Challenge or your very first run. The week's curse pays no extra gold or score: the blessing is the reward","Blessings: Bloodtide (+2 health per kill), Gold Fever (+50% gold, chests twice as often), Quickened (+20% move speed, 15% faster cooldowns), Starsight (+30% XP), Wrathborn (+25% damage), Lodestone (+75% pickup range), Ironblood (+30% max health), Keen Edge (+10% crit chance). Curses are the six run curses","<b>⚗️ Two new Element Pacts, so every hero now has two to choose from.</b> <b>Bloodbriar</b> (Blood + Nature: Thornshot, Wildshaper, Shadeblade): a forest of crimson thorns tears out in every direction, impales enemies and hoists them up, then a blood flower blooms and drinks them dry to heal you. <b>Sunfall</b> (Earth + Holy: Ironwarden, Dawnkeeper): the ground splits in a cross and flings enemies into the air, then a burning sun-meteor crashes down and leaves a glowing crater","<b>💥 Reactions at full speed.</b> No more slow motion. Every reaction lands its big hit about 40% sooner, with a camera punch, a flash in its colour, a ripple that bends the screen and survivors blown back. The music cuts out right before the hit","<b>💀 Boss kills.</b> No slow motion either: the boss explodes a moment after the final blow, nearby minions are thrown into the air, and <b>SLAIN</b> is stamped across the screen with the boss name","<b>⚡ Unleash hits harder.</b> The short freeze is gone. A beat after you press it, the music drops, a bass boom hits, the screen flashes in your hero's colour and the swarm is blown back from you","<b>🦌 New Wildshaper Unleash: Primal Stampede.</b> Replaces Wildheart Bear. Three waves of emerald spirit stags thunder across the whole screen, trampling everything and hurling it into the air, then a giant antlered Elder charges in and slams down where you stand. Wildrage stays the alternate Unleash","<b>🧪 Turbo benchmark.</b> The benchmark speed button now has a <b>Turbo (no graphics)</b> setting: nothing is drawn and the game runs as fast as your PC can simulate it, with the same results. A 6-minute run takes under 30 seconds in our tests"]},{"v":"3.77 beta","n":["<b>💥 Pact reactions hit harder.</b> Each of the six reactions now has <b>its own sound</b>: Glacial Storm cracks and shatters into ice, Eclipse swells into a bright chord and a deep boom, Wildfire Bloom roars, Avalanche rumbles with a thud for every falling slab, Overload whines up and explodes, and Crimson Maw growls, pulls in and crunches","The camera now <b>punches in</b> for a moment as a reaction fires, and again on the big hit for Eclipse, Overload and Crimson Maw. Turned off with Reduced motion"]},{"v":"3.76 beta","n":["<b>⚗️ Element Pacts.</b> The old 1% elemental reactions are gone. At <b>level 10</b> you pair your hero's element with one other, or stay <b>Pure</b> for +15% damage. Your choice is locked for the run","A <b>Resonance bar</b> under the XP bar fills as you hit enemies with your pair. When it is full, every hit has a small chance to set off your pact's reaction, and it is guaranteed after 20 seconds. The world greys out and slows for a moment while it lands","Six reactions: <b>Glacial Storm</b> (frost + lightning), <b>Eclipse</b> (holy + void), <b>Wildfire Bloom</b> (fire + nature), <b>Avalanche</b> (earth + frost), <b>Overload</b> (fire + lightning) and <b>Crimson Maw</b> (blood + void)","Runes now fill Resonance <b>15% faster</b> each if their element is in your pact. Reaction items were reworded for pacts","<b>Boss touches no longer kill instantly.</b> After a boss touches you, you are safe for <b>0.5 seconds</b> (was 0.1). Standing in a boss now takes about 3 seconds to kill you instead of half a second, so you have time to get out. This also blocks other hits during that half second","<b>Plague Queen:</b> her first Acid Volley comes at 3 seconds instead of 1.5, and each spit deals 9% of your max health (was 12%)","<b>Shadeblade</b> deals <b>+18% damage to bosses</b> (×1.65, was ×1.4). Shadeblade's boss fights ran up to three times longer than other heroes'","<b>Hexbinder</b> gets <b>+10% max health</b> (80 → 88) and takes 5% less damage. Hexbinder needed the most saves in the benchmark","<b>Thornshot</b> gets <b>+9% max health</b> (92 → 100) and takes 10% less damage","<b>Stormcaller</b> deals <b>+16% damage to bosses</b> (×1.45, was ×1.25)","<b>Elite Wraiths</b> hit about 7% softer (elite damage ×1.25, was ×1.35)","<b>Fixed:</b> a half-second freeze when the Abyssal Tyrant first appeared"]}];/*<PATCH*/
+/*PATCH>*/const PATCH=[{"v":"4.00 beta","n":["<b>📺 Streamer mode: Twitch chat plays along.</b> Settings › Gameplay › Streamer mode, type your channel. Every 3 minutes chat votes 1, 2 or 3 on a Blessing, a Curse or Chaos (Golden Hour, Swarm Frenzy, Elite Ambush and more). Elites and Colossi carry the names of people in chat. Reads public chat only, no login","<b>💀 Hero death.</b> Your hero shatters in their element, the swarm surges in, the camera pulls up and a FALLEN stamp names what killed you","<b>👑 The Tyrant finale.</b> Its last phase opens the Abyss (blood-red sky, embers). Banish it and a golden wave sweeps the whole map, wiping the swarm, and the sky turns to dawn: VICTORY","<b>🌑 Boss omens.</b> Ten seconds before a boss arrives the sky darkens and a huge winged shadow passes over you","<b>🪨 Elites burst out of the ground.</b> Colossi and treasure elites crack the earth open before they arrive. Ground cracks now only appear where something really hits: boss entrances, elite arrivals and the Tyrant","<b>❤️‍🔥 Last Stand.</b> Drop below 15% health and your heart pounds: survive 10 seconds and you trigger DEFIANCE (heal to 45%, stun and launch everything near you)","<b>💎 Adaptation shatter chain.</b> Breaking a swarm adaptation now bursts every armoured mutant one after another outward from you, with lightning jumping between them","<b>⚡ Unleash ready glow.</b> When your Unleash is charged your hero glows and crackles with their element","<b>⛈️ Weather that reacts.</b> Storm lightning forks and doubles; on wet ground fire kills hiss into steam, frost kills leave ice, and Rimecaller leaves icy footprints","<b>✨ Talents first.</b> On a level-up, talent and Element Pact choices now come before the level-up cards, under a new Choose Your Power header. The screen pulse is now saved for rare big moments (Unleash, talents, death, the Tyrant)","<b>⚔️ Weapons in hand.</b> Staffs, axes, swords, hammers, shields, blades and daggers are now held in the hands at natural angles and move with the arms","<b>🔢 Cleaner big fights.</b> Fewer small damage numbers when the screen is packed, so the big hits stand out","<b>🧠 The Swarm Learns fix.</b> Flankers no longer win almost every time: turning is now measured properly. The benchmark bot also plays in more styles (orbit, roam, kite, hold)","<b>📱 Phone hero screen.</b> Fits on one screen with the hero in view. Fixed: after dying, the hero screens stayed grey and dark","<b>📊 Data.</b> Finished benchmarks now send their report automatically (no need to post them), the game sends a tiny anonymous \"game opened\" note once a day so we can count players, and run reports show frame rate minute by minute to help reach 120 fps. Same switch: Settings › Run data"]},{"v":"3.92 beta","n":["<b>📊 Your runs now shape the game.</b> Every finished run sends a short anonymous summary (hero, difficulty, time, level, what killed you, bosses, build, FPS) to the developer automatically. Balance changes now come from real runs, not guesses. You can turn it off in Settings › Run data","<b>🐞 Report a bug.</b> No need to post every run any more. The Send feedback buttons are now <b>Report a bug</b>: it copies your run so you can paste it in #feedback with what went wrong","<b>🧹 Fixed:</b> after a run, big black silhouettes (the outlines of the last enemies on screen) could stay behind on the menu and hero select"]},{"v":"3.91 beta","n":["<b>🌍 More open world.</b> About 45% fewer trees, rocks, logs and ruins to bump into, and wider gaps through the rocky ridges between regions. Flowers, grass and other scenery stay","<b>🌧️ The world gets wet.</b> When a thunderstorm rolls in, the ground darkens, puddles spread (never on rocks or ruins) and rain rings pop in them. When the sun comes back everything slowly dries and the puddles steam away","<b>💧 Rain on the lens.</b> A few subtle water droplets land on the screen while it rains, and some slide down","<b>⚡ Parallel benchmark (desktop app 1.2).</b> A new benchmark speed, <b>Parallel Turbo</b>, runs several hidden copies of the game at once using 80% of your CPU cores, with one progress screen and one combined report. Copies play at your chosen difficulty and never touch your save. Download the new desktop installer once to get it"]},{"v":"3.90 beta","n":["<b>🧠 The Swarm Learns.</b> The swarm watches how you fight and adapts at 4:00, 8:00 and 12:00 (Easy: once). A hive pulse rolls out and enemies grow glowing crystal armour that builds up over the run. Mutants get a trait based on how you play: <b>Wardplate</b> (your top ability does half damage to them), <b>Flankers</b>, <b>Burrowers</b>, <b>Rushers</b> or <b>Snarers</b>. About a third of the swarm mutates (half on Impossible), bosses never do, and mutants give +50% XP","<b>💥 Break the adaptation.</b> Kill 150 mutants of an adaptation (100 on Easy) to break it: their armour shatters and you get a chest. Progress shows on the HUD","<b>☠️ Elemental deaths.</b> Enemies die the way you killed them: frost shatters into ice, fire crumbles to ash and embers, lightning chars, void collapses, holy bursts into light, blood bursts into mist, nature scatters leaves, earth breaks into stone","<b>✨ Talent surge.</b> When a talent pick appears, the ground cracks, light gathers, and a huge blast launches the swarm into the air before the talent cards open. Normal level-ups stay quick","<b>🃏 New talent cards.</b> Talent picks now use 8 painted card styles (Eldritch, Brimstone, Cosmic, Runic, Glacial, Wildwood, Sunforged, Storm), one per talent tree. The first talent trees also get painted icons; more are coming","<b>💀 SWARMREND! is rarer.</b> It now needs 100 kills inside one second (was 30 in a chain), at most once every 4 seconds","<b>📜 Patch notes in the game.</b> A \"What's new\" panel opens once after each update, and a Patch notes link is on the title screen","<b>🐞 Fix:</b> effects that were still playing (like a Pact reaction) no longer stay frozen on the menu after a benchmark or a run"]},{"v":"3.88 beta","n":["<b>🚨 Hotfix: clean menu after a benchmark.</b> Closing the benchmark report used to show the main menu on top of the last run (HUD, boss bar, combo, damage numbers). The last run is now cleared away and the normal menu opens","<b>🧪 Benchmarks skip Cursed Week.</b> The weekly Blessing and Curse no longer apply to benchmark runs, so results from different weeks can be compared"]},{"v":"3.87 beta","n":["<b>🔥 Rule of Cool pass, all at full speed (no slow motion, no freezes).</b>","<b>👑 Boss entrances.</b> The ground cracks in the boss colour, the swarm flees, the music cuts, then the boss erupts out of the ground with a shockwave and its name slams onto the screen","<b>💀 SWARMREND!</b> Chain 30 kills in quick succession (and every 30 after) for a hero-coloured shockwave and a SWARMREND! stamp. The old 40-kill tier is gone","<b>✨ Evolution moments.</b> Evolving or ascending an ability now fires pillars of light, lifts your hero and stamps the ability name","<b>⚡ Hit freezes removed.</b> Elite, jackpot and streak hits now punch the camera instead of pausing the game","<b>🌩️ Stormheart reworked</b> (Shaman Unleash): a storm cloud rolls over the fight, heavy lightning strikes, thunderclaps chain through 12 enemies every 2.5s and a final 25-enemy chain bolt ends it","<b>🧊 Glacial Tomb reworked</b> (Rime Unleash): an ice wave rolls out to the edge of the screen and freezes every enemy it passes inside an ice block (5s, bosses 2s, +50% damage taken); the blocks shatter for damage at the end or when the enemy dies","<b>🗡️ Veil Waltz reworked</b> (Shadeblade Unleash): faster blinks with a crimson trail, glowing X slashes that mark enemies, and every marked enemy detonates at the end","<b>🐞 Turbo benchmark fix.</b> In Turbo (and SwarmBench), bosses stayed invulnerable after their first phase change, so runs beat no bosses. Fixed: Turbo results now match normal speed. <b>Please re-run Turbo benchmarks from 3.84–3.86</b>","<b>🧪 Benchmark:</b> the end reason \"safety cap\" now reads \"40:00 cap, Tyrant not beaten\""]},{"v":"3.86 beta","n":["<b>🧪 SwarmBench support.</b> The game can now be driven by <b>SwarmBench</b>, a command-line tool (swarmbench.bat on Windows) that runs Turbo benchmarks in several hidden copies of the game at once and saves one combined report. Benchmark runs are never ranked and never upload run data"]},{"v":"3.85 beta","n":["<b>🧪 Turbo benchmark screen.</b> Turbo now runs behind a loading screen like the one you see when the game opens: a progress bar with %, runs left (or time left with a time budget), the current hero, run and game time, and the speed in × real time","<b>⏸ Pause / ▶ Resume</b> freezes the benchmark completely, and a time budget stops counting while paused","<b>End benchmark early</b> asks first, then stops and keeps every finished run in the report"]},{"v":"3.84 beta","n":["<b>☠️ Cursed Week.</b> Every week (Monday 00:00 UTC, same as the weekly ladder) the game picks one <b>Blessing</b> and one <b>Curse</b> for everyone, on every normal run. It is shown under the Play button and at the start of each run. Not in the Daily Challenge or your very first run. The week's curse pays no extra gold or score: the blessing is the reward","Blessings: Bloodtide (+2 health per kill), Gold Fever (+50% gold, chests twice as often), Quickened (+20% move speed, 15% faster cooldowns), Starsight (+30% XP), Wrathborn (+25% damage), Lodestone (+75% pickup range), Ironblood (+30% max health), Keen Edge (+10% crit chance). Curses are the six run curses","<b>⚗️ Two new Element Pacts, so every hero now has two to choose from.</b> <b>Bloodbriar</b> (Blood + Nature: Thornshot, Wildshaper, Shadeblade): a forest of crimson thorns tears out in every direction, impales enemies and hoists them up, then a blood flower blooms and drinks them dry to heal you. <b>Sunfall</b> (Earth + Holy: Ironwarden, Dawnkeeper): the ground splits in a cross and flings enemies into the air, then a burning sun-meteor crashes down and leaves a glowing crater","<b>💥 Reactions at full speed.</b> No more slow motion. Every reaction lands its big hit about 40% sooner, with a camera punch, a flash in its colour, a ripple that bends the screen and survivors blown back. The music cuts out right before the hit","<b>💀 Boss kills.</b> No slow motion either: the boss explodes a moment after the final blow, nearby minions are thrown into the air, and <b>SLAIN</b> is stamped across the screen with the boss name","<b>⚡ Unleash hits harder.</b> The short freeze is gone. A beat after you press it, the music drops, a bass boom hits, the screen flashes in your hero's colour and the swarm is blown back from you","<b>🦌 New Wildshaper Unleash: Primal Stampede.</b> Replaces Wildheart Bear. Three waves of emerald spirit stags thunder across the whole screen, trampling everything and hurling it into the air, then a giant antlered Elder charges in and slams down where you stand. Wildrage stays the alternate Unleash","<b>🧪 Turbo benchmark.</b> The benchmark speed button now has a <b>Turbo (no graphics)</b> setting: nothing is drawn and the game runs as fast as your PC can simulate it, with the same results. A 6-minute run takes under 30 seconds in our tests"]},{"v":"3.77 beta","n":["<b>💥 Pact reactions hit harder.</b> Each of the six reactions now has <b>its own sound</b>: Glacial Storm cracks and shatters into ice, Eclipse swells into a bright chord and a deep boom, Wildfire Bloom roars, Avalanche rumbles with a thud for every falling slab, Overload whines up and explodes, and Crimson Maw growls, pulls in and crunches","The camera now <b>punches in</b> for a moment as a reaction fires, and again on the big hit for Eclipse, Overload and Crimson Maw. Turned off with Reduced motion"]},{"v":"3.76 beta","n":["<b>⚗️ Element Pacts.</b> The old 1% elemental reactions are gone. At <b>level 10</b> you pair your hero's element with one other, or stay <b>Pure</b> for +15% damage. Your choice is locked for the run","A <b>Resonance bar</b> under the XP bar fills as you hit enemies with your pair. When it is full, every hit has a small chance to set off your pact's reaction, and it is guaranteed after 20 seconds. The world greys out and slows for a moment while it lands","Six reactions: <b>Glacial Storm</b> (frost + lightning), <b>Eclipse</b> (holy + void), <b>Wildfire Bloom</b> (fire + nature), <b>Avalanche</b> (earth + frost), <b>Overload</b> (fire + lightning) and <b>Crimson Maw</b> (blood + void)","Runes now fill Resonance <b>15% faster</b> each if their element is in your pact. Reaction items were reworded for pacts","<b>Boss touches no longer kill instantly.</b> After a boss touches you, you are safe for <b>0.5 seconds</b> (was 0.1). Standing in a boss now takes about 3 seconds to kill you instead of half a second, so you have time to get out. This also blocks other hits during that half second","<b>Plague Queen:</b> her first Acid Volley comes at 3 seconds instead of 1.5, and each spit deals 9% of your max health (was 12%)","<b>Shadeblade</b> deals <b>+18% damage to bosses</b> (×1.65, was ×1.4). Shadeblade's boss fights ran up to three times longer than other heroes'","<b>Hexbinder</b> gets <b>+10% max health</b> (80 → 88) and takes 5% less damage. Hexbinder needed the most saves in the benchmark","<b>Thornshot</b> gets <b>+9% max health</b> (92 → 100) and takes 10% less damage","<b>Stormcaller</b> deals <b>+16% damage to bosses</b> (×1.45, was ×1.25)","<b>Elite Wraiths</b> hit about 7% softer (elite damage ×1.25, was ×1.35)","<b>Fixed:</b> a half-second freeze when the Abyssal Tyrant first appeared"]}];/*<PATCH*/
 const PATCH_URL='https://ugotabekidnme.github.io/Swarmrend/patch-notes.html';
 function patchHtml(){if(!PATCH.length)return '<p>No patch notes yet.</p>';const it=v=>`<ul class="pnList">${v.n.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="pnCur"><h3>What changed in ${PATCH[0].v}</h3>${it(PATCH[0])}</div>`+PATCH.slice(1).map(v=>`<details class="pnOld"><summary>${v.v}</summary>${it(v)}</details>`).join('')+
@@ -11751,7 +11990,7 @@ function syncGfxBtn(){if($('capBtn'))$('capBtn').textContent=FPSCAP<60?'Frame ra
 function cycleGfx(){const L=['auto','high','medium','low'];GFX_MODE=L[(L.indexOf(GFX_MODE)+1)%L.length];if(GFX_MODE==='auto')GFX_AUTO=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'')?'medium':'high';
   try{localStorage.setItem('sb_gfx',GFX_MODE);localStorage.setItem('sb_gfx_auto',GFX_AUTO)}catch(_){}applyGfx()}
 $('dmgBtn').onclick=()=>{const L=['all','big','off'];DMGNUM=L[(L.indexOf(DMGNUM)+1)%3];try{localStorage.setItem('sb_dmgnum',DMGNUM)}catch(_){}syncGfxBtn()};
-$('clipHudBtn').onclick=clipHud;$('clipCamBtn').onclick=clipCam;$('clipSlowBtn').onclick=clipSlow;clipSync();const syncHH=()=>{const b=$('heroHudBtn');if(b)b.textContent='Hero HUD: '+(HEROHUD?'On':'Off')};syncHH();setTimeout(telFlush,4000);const syncTel=()=>{const b=$('telBtn');if(b){let off=false;try{off=localStorage.getItem('sb_teloff')==='1'}catch(_){}b.textContent='Share anonymous run data: '+(off?'Off':'On')}};syncTel();$('telBtn').onclick=()=>{let off=false;try{off=localStorage.getItem('sb_teloff')==='1';localStorage.setItem('sb_teloff',off?'0':'1');if(!off)localStorage.removeItem('sb_telq')}catch(_){}syncTel()};if($('heroHudBtn'))$('heroHudBtn').onclick=()=>{HEROHUD=!HEROHUD;try{localStorage.setItem('sb_herohud',HEROHUD?'1':'0')}catch(_){}syncHH()};
+$('clipHudBtn').onclick=clipHud;$('clipCamBtn').onclick=clipCam;$('clipSlowBtn').onclick=clipSlow;clipSync();const syncHH=()=>{const b=$('heroHudBtn');if(b)b.textContent='Hero HUD: '+(HEROHUD?'On':'Off')};syncHH();setTimeout(telFlush,4000);const syncTel=()=>{try{const t=$('telId');if(t)t.textContent='Your anonymous player ID: '+myDev()}catch(_){}const b=$('telBtn');if(b){let off=false;try{off=localStorage.getItem('sb_teloff')==='1'}catch(_){}b.textContent='Share anonymous run data: '+(off?'Off':'On')}};syncTel();$('telBtn').onclick=()=>{let off=false;try{off=localStorage.getItem('sb_teloff')==='1';localStorage.setItem('sb_teloff',off?'0':'1');if(!off)localStorage.removeItem('sb_telq')}catch(_){}syncTel()};if($('heroHudBtn'))$('heroHudBtn').onclick=()=>{HEROHUD=!HEROHUD;try{localStorage.setItem('sb_herohud',HEROHUD?'1':'0')}catch(_){}syncHH()};
 {const rn=$('bnRunsN'),tm=$('bnTimeN');rn.oninput=rn.onchange=()=>{benchRunsN=Math.max(0,Math.min(99,Math.floor(+rn.value)||0));try{localStorage.setItem('sb_bnruns2',String(benchRunsN))}catch(_){}benchNumHint()};
   tm.oninput=tm.onchange=()=>{benchTimeM=Math.max(0,Math.min(1440,Math.floor(+tm.value)||0));try{localStorage.setItem('sb_bntime',String(benchTimeM))}catch(_){}benchNumHint()};rn.onblur=tm.onblur=()=>benchSync()}
 $('bnPath').onclick=()=>{BENCH.specI=BENCH.specI===undefined?0:BENCH.specI===0?1:undefined;benchSync()};
@@ -12462,7 +12701,7 @@ setInterval(()=>{if(!(NET.host&&NET.on&&G&&!G.ended))return;const now=performanc
 /* leaving a co-op run mid-game: the run is kept (gold, kills, records, achievements, run history) and the summary shows */
 function leaveCoopRun(){if(!G||G.ended)return;bldSave(true);G.left=true;const r=G.rep||rep();r.last='Left the run';
   if(NET.client)netSend({k:'left'});netShutdown();$('paused').hidden=true;gameOver()}
-addEventListener('pagehide',()=>{bldSave(true);if(NET.started&&G&&!G.ended&&!G.summary){G.left=true;(G.rep||rep()).last='Left the run';checkAch();finishRun();if(!G.repSaved){G.repSaved=1;saveRunHist()}}});  // closing the app mid co-op run still saves it
+addEventListener('pagehide',()=>{bldSave(true);telQuit();if(NET.started&&G&&!G.ended&&!G.summary){G.left=true;(G.rep||rep()).last='Left the run';checkAch();finishRun();if(!G.repSaved){G.repSaved=1;saveRunHist()}}});  // closing the app mid co-op run still saves it
 function myDev(){let d='';try{d=localStorage.getItem('sb_devid')||'';if(!d){const o=localStorage.getItem('sb_dev')||'';d=o.length>3?o:Math.random().toString(36).slice(2,12);localStorage.setItem('sb_devid',d)}}catch(_){d='x'}return d}  // own key: 'sb_dev' is the dev-tools switch
 function netHostLost(){NET.rejoinT=0;if(!NET.client)return;const inGame=NET.on&&G&&!G.ended;netShutdown();
   if(inGame){banner('The host left the game');toast('Disconnected','The host closed the game or lost connection.','#ff8a8a');gameOver()}
@@ -12734,7 +12973,7 @@ function netApplyFx(f){if(!G||G.ended)return;const p=G.p,a=f.a,H=p.maxHp;
     case 'ult':if(+f.id!==NET.me)ultRemote(f.id,f.c,f.dm,f.cm);break;
     case 'msg':if(f.q){if(G&&G.p)G.txt.push({x:G.p.x,y:G.p.y,h:160,s:f.t,t:1,c:'#ffd23f',big:true})}else banner(f.t);break;
     case 'enr':{const b=G.en.find(x=>x.id===f.id);if(b)b.invT=2;SFX.play('roar',b&&b.bkey||'tyrant');shake(8);break}
-    case 'card':setTimeout(()=>showBossCard(f.key),950);SFX.play('roar',f.key);break;
+    case 'card':setTimeout(()=>showBossCard(f.key),950);SFX.play('roar',f.key);break;case 'omen':try{bossOmen(f.key)}catch(_){}break;/* 4.00: co-op guests see the boss omen too */
   }
 }
 
@@ -12994,11 +13233,45 @@ const TOXIC={spore:1,poison:1,curse:1,web:1,frost:1,whirl:0,lava:0,spit:1,soul:1
    the music cuts, then the boss bursts out with the full impact (flash, ripple, minions thrown) and its name slams onto the screen */
 function bossGrow(k){if(k<.62)return .2+.06*k/.62;const q=(k-.62)/.38,c=1.9;return Math.min(1.12,.26+.74*(1+(c+1)*Math.pow(q-1,3)+c*Math.pow(q-1,2)))}
 function bossCol(e){const d=ENEMY[e.type]||{};return new THREE.Color(d.eliteCol||d.eye||0xffd23f)}
-function bossCracks(x,y,col){const ms=[],n=9,g=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending});
-  for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.25,.25),L=240+Math.random()*170,m=new THREE.Mesh(RXG.box,g);m.userData={a,L,w:6+Math.random()*6};m.rotation.y=-a;m.position.set(x,2,y);ms.push(m)}
-  const glow=new THREE.Mesh(RXG.ring,rxMat(col,.0,true));glow.rotation.x=-Math.PI/2;glow.position.set(x,3,y);ms.push(glow);
-  rxFx(1.9,k=>{const grow=Math.min(1,k/.45),f=k<.75?1:1-(k-.75)/.25;for(const m of ms){if(m===glow){m.scale.setScalar(40+140*grow);m.material.opacity=.5*grow*f;continue}const u=m.userData,len=u.L*grow*(1-(1-grow)*(1-grow)*.4);
-    m.scale.set(len,2,u.w*(1+.4*Math.sin(k*40)));m.position.set(x+Math.cos(u.a)*len/2,2,y+Math.sin(u.a)*len/2)}g.opacity=.95*f;if(Math.random()<.7){const a=Math.random()*6.283,r=Math.random()*300;spark(x+Math.cos(a)*r,y+Math.sin(a)*r,4,col.getHex(),1,120)}},ms)}
+/* 3.94 cracks in the game's style (Dalton: natural, in the style of the game, sized by how big and important the moment is):
+   each crack is one flat low-poly wedge with the same dark ink outline as the heroes and enemies, a dark split, and a glowing core in the moment's colour.
+   They shoot outward from the impact. Tier 1 (elites): a few short cracks. Tier 2 (Colossus, SWARMREND, talent surge, adaptations): more and longer,
+   with faceted rock slabs that heave up along them. Tier 3 (bosses, the Tyrant): a scorched centre, long forking cracks, a white-hot core and many slabs. */
+const CRK_INK=new THREE.MeshBasicMaterial({color:0x160c26,transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+function crackShape(P,W){const L=[],R=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,w=W[i]/2;
+    L.push([P[i][0]+nx*w,P[i][1]+ny*w]);R.push([P[i][0]-nx*w,P[i][1]-ny*w])}
+  const sh=new THREE.Shape();sh.moveTo(L[0][0],-L[0][1]);for(let i=1;i<L.length;i++)sh.lineTo(L[i][0],-L[i][1]);for(let i=R.length-1;i>=0;i--)sh.lineTo(R[i][0],-R[i][1]);return new THREE.ShapeGeometry(sh)}
+function crackSet(sc,tier){/* 3.94b an impact fracture, not roots: straight jagged spokes of even width with sharp kinks, joined by broken rings (a spider-web break) */
+  const T=[null,{n:[5,6],R:95,w:7,rings:[.55]},{n:[6,8],R:180,w:9,rings:[.45,.85]},{n:[8,10],R:270,w:12,rings:[.4,.8]}][tier],out=[],k=tier===3?Math.max(.8,sc/1.6):tier===2?Math.max(.7,sc):Math.max(.8,sc/.45),R=T.R*k,w=T.w*Math.sqrt(k);
+  const n=T.n[0]+((Math.random()*(T.n[1]-T.n[0]+1))|0),a0=Math.random()*6.283,A=[],L=[];
+  for(let i=0;i<n;i++){A.push(a0+i/n*6.283+rnd(-.22,.22));L.push(R*rnd(.65,1.15))}
+  const at=(i,f)=>{const a=A[i]+Math.sin(f*7+i)*.09;return [Math.cos(a)*L[i]*f,Math.sin(a)*L[i]*f]};
+  for(let i=0;i<n;i++){const P=[[Math.cos(A[i])*R*.06,Math.sin(A[i])*R*.06]],W=[w*1.25],st=4+((Math.random()*2)|0);let a=A[i];
+    for(let s2=1;s2<=st;s2++){const f=s2/st;a=A[i]+rnd(-.28,.28);const r=L[i]*f;P.push([Math.cos(a)*r,Math.sin(a)*r]);W.push(s2===st?0:w*(s2>=st-1?.55:1)*rnd(.85,1.1))}out.push({P,W})}
+  for(const rf of T.rings)for(let i=0;i<n;i++){if(Math.random()<.3)continue;const j=(i+1)%n,f1=rf*rnd(.85,1.1),f2=rf*rnd(.85,1.1),p1=at(i,f1),p2=at(j,f2),mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,d=Math.hypot(mx,my)||1,o=rnd(-.12,.12)*R*rf;
+    const ww=w*.6*(1.1-rf*.4);out.push({P:[p1,[mx+mx/d*o,my+my/d*o],p2],W:[ww*.5,ww,ww*.5]})}
+  return out}
+function bossCracks(x,y,col,sc,tier){sc=sc||1;tier=tier||(sc>=1.5?3:sc>=.6?2:1);const c=col&&col.getHex?col.getHex():col,cc=new THREE.Color(c);
+  const dark=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}),halo=dark,ink=CRK_INK.clone(),
+    core=new THREE.MeshBasicMaterial({color:cc.clone().lerp(new THREE.Color(0xffffff),.2),transparent:true,opacity:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),
+    hot=new THREE.MeshBasicMaterial({color:0xfff6e0,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending});
+  const root=new THREE.Group();root.position.set(x,0,y);const geos=[],cr=[];
+  for(const q of crackSet(sc,tier)){const g=new THREE.Group(),add=(W,mat,h)=>{const ge=crackShape(q.P,W);geos.push(ge);const m=new THREE.Mesh(ge,mat);m.rotation.x=-Math.PI/2;m.position.y=h;g.add(m)};
+    add(q.W.map(w=>w*2.4+5),halo,.9);add(q.W.map(w=>w+3),ink,1.1);add(q.W.map(w=>w*.78),core,1.5);if(tier===3)add(q.W.map(w=>w*.2),hot,1.7);
+    g.userData.d=Math.random()*.12;g.scale.setScalar(.001);root.add(g);cr.push(g)}
+  /* faceted rock slabs heave up along the cracks (tier 2-3) */
+  const sl=[];if(tier>=2&&!TURBO()){const N=tier===3?16:6,rm=TM({color:0x6a5a4c,flatShading:true});for(let i=0;i<N;i++){const a=Math.random()*6.283,r=(tier===3?60:35)+Math.random()*(tier===3?260:140)*Math.max(.7,sc),m=new THREE.Mesh(PXG.rock,rm),s2=(tier===3?16:11)*rnd(.7,1.3);
+      m.position.set(Math.cos(a)*r,-s2,Math.sin(a)*r);m.rotation.set(rnd(-.6,.6),Math.random()*6,rnd(-.6,.6));m.userData={s:s2,d:.05+r/900,h:s2*rnd(.35,.7)};m.scale.set(s2*1.3,s2*.8,s2);root.add(m);sl.push(m)}}
+  let scorch=null;if(tier===3){scorch=new THREE.Mesh(RXG.ring,new THREE.MeshBasicMaterial({color:0x1a0c12,transparent:true,opacity:0,depthWrite:false}));scorch.rotation.x=-Math.PI/2;scorch.position.y=.8;root.add(scorch)}
+  if(tier>=2&&!TURBO()){burst(x,y,new THREE.Color(0x6a5a4c),tier===3?18:8,8);spark(x,y,6,0xcbb89a,tier===3?20:8,140)}
+  const T=tier===3?2.4:tier===2?1.9:1.5;
+  rxFx(T,(k,dt,o)=>{const t=o.t,f=k<.72?1:1-(k-.72)/.28,grow=u=>{u=Math.max(0,Math.min(1,u));return 1-Math.pow(1-u,3)};
+    for(const g of cr)g.scale.setScalar(Math.max(.001,grow((t-g.userData.d)/.32)));
+    core.opacity=f*(.85+.15*Math.sin(t*30));hot.opacity=.9*f*f;halo.opacity=.14*f*(.8+.2*Math.sin(t*12));ink.opacity=.85*Math.min(1,f*1.3);
+    for(const m of sl){const u=m.userData,q=grow((t-u.d)/.25),down=k>.75?(k-.75)/.25:0;m.position.y=-u.s+(u.s+u.h)*q*(1+.15*Math.sin(Math.min(1,(t-u.d)/.25)*3.14))-down*(u.s+u.h)}
+    if(scorch){scorch.scale.setScalar(20+90*grow(t/.3));scorch.material.opacity=.55*f}
+    if(Math.random()<(tier===3?.9:.5)){const g=cr[(Math.random()*cr.length)|0];if(g&&g.scale.x>.5)spark(x+rnd(-1,1)*60*tier,y+rnd(-1,1)*60*tier,4,c,1,110)}
+    if(k>=1){for(const ge of geos)ge.dispose();dark.dispose();core.dispose();hot.dispose();ink.dispose()}},[root])}
 /* ================= 3.89 THE SWARM LEARNS =================
    A hive mind watches how you fight. At 4:00, 8:00 and 12:00 (Easy: once) the swarm ADAPTS to you: a hive pulse rolls out from the hero and
    enemies it passes grow glowing crystal armour. Each adaptation adds a tier of armour (shoulders, then a breastplate, then a floating crown),
@@ -13021,12 +13294,12 @@ function hvCol(a){return a.k==='learn'?(HV_ELC[ELEM[a.ab]]||'#c77dff'):HV_KIND[a
 function hvPick(H){const used=new Set(H.ad.map(a=>a.k)),win=Math.max(30,G.t-H.w0),sc=[];
   {const r=rep().dmg,dd={};let tot=0;for(const k in r){if(!DEFS[k]||!(G.lv&&G.lv[k]>0))continue;const v=r[k]-(H.dm0[k]||0);if(v>0){dd[k]=v;tot+=v}}
     let best=null,bv=0;for(const k in dd)if(dd[k]>bv){bv=dd[k];best=k}if(best&&tot>0&&!H.ad.some(a=>a.k==='learn'&&a.ab===best))sc.push(['learn',Math.max(.3,bv/tot)*1.2,best])}
-  const mv=H.mov+H.still||1;sc.push(['burrow',H.still/mv*1.6]);sc.push(['flank',Math.min(1,(H.circ/Math.max(1,H.mov))/1.1)*.95]);
+  const mv=H.mov+H.still||1;sc.push(['burrow',H.still/mv*1.6]);sc.push(['flank',Math.min(1,(H.circ/Math.max(1,H.mov))/1.5)*.95]);
   sc.push(['rush',H.far/Math.max(1,H.far+H.near)*1.15]);sc.push(['snare',Math.min(1,((G.slides||0)-H.sl0)/(win/60)/8)*.9]);
   const L=sc.filter(x=>x[0]==='learn'||!used.has(x[0])).sort((a,b)=>b[1]-a[1]);return L[0]||['flank',0]}
 function hvAdapt(){const H=hvState(),[k,score,ab]=hvPick(H),a={k,ab:ab||null,t0:G.t,n:0,br:0,i:H.ad.length};a.col=hvCol(a);H.ad.push(a);
   H.still=H.mov=H.circ=H.far=H.near=0;H.sl0=G.slides||0;H.w0=G.t;H.dm0=Object.assign({},rep().dmg);
-  const P=G.p,css=a.col,col=new THREE.Color(css);SFX.cut(.7);SFX.play('rumble');try{bossCracks(P.x,P.y,col)}catch(_){}
+  const P=G.p,css=a.col,col=new THREE.Color(css);SFX.cut(.7);SFX.play('rumble');
   G.echo.push({t:.55,fn:()=>{if(!G||G.ended)return;pxImpact(P.x,P.y,css,300,1.3);SFX.play('surge');SFX.play('shadow');RXFX.shock(P.x,P.y,col.getHex(),3,HIVE.R,.9);
     const st=$('bossStamp');if(st){$('bsTitle').textContent='The swarm adapts';$('bsName').textContent=HV_KIND[k].n;st.style.setProperty('--sc',css);st.classList.remove('show');void st.offsetWidth;st.classList.add('show')}
     toast('The swarm adapts: '+HV_KIND[k].n,HV_KIND[k].d(a)+` Kill ${hvBreakN()} mutants to break it.`,css);
@@ -13043,10 +13316,19 @@ function hvKill(e){const H=G.hv;if(!H)return;const P=G.p,dd=Math.hypot(e.x-P.x,e
   if(e.hv===undefined)return;const a=H.ad[e.hv];if(!a||a.br)return;a.n++;if(a.n>=hvBreakN())hvBreak(a)}
 function hvBreak(a){a.br=1;a.brT=G.t;const P=G.p,css=a.col,col=new THREE.Color(css);pxImpact(P.x,P.y,css,260,1.1);SFX.play('ultboom');SFX.play('jackpot');
   const st=$('bossStamp');if(st){$('bsTitle').textContent=HV_KIND[a.k].n+(a.k==='learn'?' ('+abName(a.ab)+')':'');$('bsName').textContent='ADAPTATION BROKEN';st.style.setProperty('--sc',css);st.classList.remove('show');void st.offsetWidth;st.classList.add('show')}
-  for(const e of G.en)if(e.hv===a.i&&!e.dead){const h=ENEMY[e.type].size[1]*(e.scale||1);spark(e.x,e.y,h*.8,col.getHex(),14,200);spark(e.x,e.y,h,0xffffff,6,160);e.flash=.2;e.hv=undefined;e.hvL=e.hvF=e.hvR=e.hvS=0;e.hvSp=1}
+  /* 4.00 SHATTER CHAIN (Dalton's pick): the armour doesn't just vanish. Starting next to you, every mutant's crystals burst one after another
+     outward across the screen (~1100 px/s), each burst arcing to the last like a chain reaction, staggering the mutant and cracking it for 20% health */
+  const hx=col.getHex(),L=G.en.filter(e=>e.hv===a.i&&!e.dead).map(e=>[e,Math.hypot(e.x-P.x,e.y-P.y)]).sort((u,v)=>u[1]-v[1]);let prev={x:P.x,y:P.y},n=0;
+  for(const [e,d] of L){const from=prev;prev=e;const dl=Math.min(1.6,d/1100)+(n++)*.012;e.hvBrk=1;
+    G.echo.push({t:dl,fn:()=>{if(!G||e.dead)return;const h=ENEMY[e.type].size[1]*(e.scale||1);e.hv=undefined;e.hvL=e.hvF=e.hvR=e.hvS=0;e.hvSp=1;e.flash=.25;e.stun=Math.max(e.stun||0,.45);
+      if(!TURBO()){burst(e.x,e.y,col,8,h*.7);spark(e.x,e.y,h*.8,hx,10,230);spark(e.x,e.y,h,0xffffff,5,170);addRing(e.x,e.y,(e.r||14)*3,hx,.3);
+        if((from.x-e.x)**2+(from.y-e.y)**2<300*300&&Math.random()<.7)lightning(from.x,from.y,h*.7,e.x,e.y,h*.7,hx)}
+      if(n<60&&Math.random()<.25)SFX.play('zap',0,e.x);G._noNum=1;try{hit(e,e.maxHp*.2,css)}catch(_){}finally{G._noNum=0}/* no damage numbers: the bursts speak for themselves */}})}
   addChest(P.x+70,P.y,2,1)}
 function hvTick(dt){if(!hvOn())return;const H=hvState(),P=G.p,at=G.tier===0?HIVE.at.slice(0,1):HIVE.at;
-  {const dx=P.x-H.lx,dy=P.y-H.ly,v=Math.hypot(dx,dy)/Math.max(dt,1e-4);H.lx=P.x;H.ly=P.y;if(v<15)H.still+=dt;else{H.mov+=dt;const hd=Math.atan2(dy,dx);if(H.hd!==null)H.circ+=Math.min(.5,angDiff(hd,H.hd));H.hd=hd}}
+  {const dx=P.x-H.lx,dy=P.y-H.ly,v=Math.hypot(dx,dy)/Math.max(dt,1e-4);H.lx=P.x;H.ly=P.y;if(v<15)H.still+=dt;else H.mov+=dt;
+    /* 4.00: turning is measured over quarter-second steps (heading of the whole step), so dodging jitter no longer counts as circling */
+    H.tw=(H.tw||0)+dt;if(H.tw>=.25){const sx=P.x-(H.sx??P.x),sy=P.y-(H.sy??P.y);H.sx=P.x;H.sy=P.y;if(Math.hypot(sx,sy)>.25*40){const hd=Math.atan2(sy,sx);if(H.hd!==null&&H.hd!==undefined)H.circ+=Math.min(1,angDiff(hd,H.hd));H.hd=hd}else H.hd=null;H.tw=0}}
   const nx=at[H.ad.length];if(nx!==undefined&&G.t>=nx&&!G.lair&&!G.fin&&!bossAlive()&&P.hp>0)hvAdapt();
   if(H.ad.length){const f=Math.min(1,(G.t-H.ad[0].t0)/HIVE.ramp);H.mix=hvShare()*f}
   H.mote=0;for(const e of G.en){if(e.hvP&&G.t>=e.hvP){e.hvP=0;hvGive(e,e.hvPi,1)}if(e.hv===undefined)continue;if(e.hvU&&G.t>=e.hvU){e.hvU=0;const nt=Math.min(3,H.ad.length);if(nt>(e.hvT||1)){e.hvT=nt;e.hvA=.35;const c=new THREE.Color(H.ad[e.hv].col).getHex();spark(e.x,e.y,ENEMY[e.type].size[1]*(e.scale||1),c,8,120);addRing(e.x,e.y,(e.r||14)*2.4,c,.35)}}if(e.hvA<1)e.hvA=Math.min(1,e.hvA+dt*1.8);if(Math.random()<dt*(.5+.4*(e.hvT||1))&&H.mote<6){H.mote++;const h=ENEMY[e.type].size[1]*(e.scale||1);spark(e.x+rnd(-8,8),e.y+rnd(-8,8),h*(.9+Math.random()*.5),Math.random()<.4?0xffffff:new THREE.Color(H.ad[e.hv].col).getHex(),1,30)}
@@ -13095,9 +13377,59 @@ function evolveFx(title,name,big){if(!G||!G.p)return;const P=G.p,css=HERO_COL[G.
 const SR_N=100,SR_WIN=1,SR_CD=4;
 function srCheck(){const q=G.srQ=G.srQ||[];q.push(G.t);while(q.length&&G.t-q[0]>SR_WIN)q.shift();if(q.length>=SR_N&&G.t-(G.srT||-99)>=SR_CD){const n=q.length;q.length=0;swarmrendBurst(n)}}
 function swarmrendBurst(n){if(!G||!G.p)return;const P=G.p,css=HERO_COL[G.cls]||'#ffd23f',col=new THREE.Color(css),lv=Math.round(n/30);
-  G.srT=G.t;bossCracks(P.x,P.y,col);pxImpact(P.x,P.y,css,280,1.2+.15*Math.min(3,lv-1));RXFX.shock(P.x,P.y,col.getHex(),3,380,.3);SFX.play('ultboom');SFX.play('jackpot');
+  G.srT=G.t;pxImpact(P.x,P.y,css,280,1.2+.15*Math.min(3,lv-1));RXFX.shock(P.x,P.y,col.getHex(),3,380,.3);SFX.play('ultboom');SFX.play('jackpot');
   const st=$('bossStamp');if(st){$('bsTitle').textContent=n+' kills in a second';$('bsName').textContent='SWARMREND!';st.style.setProperty('--sc',css);st.classList.remove('show');void st.offsetWidth;st.classList.add('show')}
   G.srN=(G.srN||0)+1}
+/* ================= 3.93 RULE OF COOL 3 (Dalton picked: hero death moment, Tyrant finale, elite arrivals) ================= */
+const DIE_T=1.6;  // HERO_EL (each hero's element) is defined with the talents
+function rcStamp(title,name,css){const st=$('bossStamp');if(!st)return;$('bsTitle').textContent=title;$('bsName').textContent=name;st.style.setProperty('--sc',css);st.classList.remove('show');void st.offsetWidth;st.classList.add('show')}
+/* HERO DEATH: no instant fade. The hero shatters in their own element, the swarm surges over the spot, the camera pulls up, FALLEN stamps in, then the summary */
+function heroDeath(){const p=G.p,x=p.x,y=p.y,css=HERO_COL[G.cls]||'#ff4a4a',col=new THREE.Color(css),el=HERO_EL[G.cls]||'blood';
+  p.downed=true;p.hp=0;p.mx=p.my=0;p.slideT=0;G.dieS={t:0,x,y};
+  try{SFX.cut(DIE_T)}catch(_){}try{SFX.deathHit()}catch(_){}SFX.play('ultboom');
+  PULSE=1.2;try{pxImpact(x,y,'#ff2a3a',0,1.6)}finally{PULSE=0}  // 3.97: a slow red pulse (once per run)
+  try{elemDeath(el,{x,y},2.6,40,true);elemDeath(el,{x,y},1.6,70,true)}catch(_){}burst(x,y,col,34,40);burst(x,y,new THREE.Color(0xffffff),10,55);spark(x,y,45,col.getHex(),40,320);
+  RXFX.shock(x,y,col.getHex(),3,320,.35);
+  const L=pactIn(x,y,950).filter(o=>!o.boss);rxFx(DIE_T,(k,dt)=>{for(const o of L){if(o.dead)continue;const dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy)||1;if(d<24)continue;const v=160+300*k;o.x+=dx/d*v*dt;o.y+=dy/d*v*dt}})}
+/* 4.00 LAST STAND (Dalton's pick): drop below 15% health and the world closes in: a heartbeat that quickens, the screen edges darken,
+   your hero's eyes blaze and a countdown runs. Survive 10 seconds and DEFIANCE: you heal to 45%, the swarm around you is blasted back and stunned.
+   Healing above 40% ends it quietly. Once every 90 seconds, not in the first 20 seconds of a run. */
+function lsBeat(k){try{const R=SFX.raw();if(!R||SFX.sfxOff())return;const ac=R.ac,t=ac.currentTime;for(const [dl,f,v] of [[0,62,.55],[.17,52,.4]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*(1+.15*k),t+dl);o.frequency.exponentialRampToValueAtTime(f*.6,t+dl+.2);g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(v,t+dl+.015);g.gain.exponentialRampToValueAtTime(.001,t+dl+.28);o.connect(g);g.connect(R.bus);o.start(t+dl);o.stop(t+dl+.3)}}catch(_){}}
+function lsEyes(on){try{const M=MODELS[G.cls];M.traverse(o=>{if(o.name!=='eye')return;if(!o.userData.s0)o.userData.s0=o.scale.clone();if(on){const k=1.5+.25*Math.sin(performance.now()/90);o.scale.copy(o.userData.s0).multiplyScalar(k)}else o.scale.copy(o.userData.s0)})}catch(_){}}
+function lastStand(dt){const p=G.p,low=p.hp>0&&!p.downed&&p.hp<p.maxHp*.15,vis=!TURBO();
+  if(!G.ls){if(low&&!G.ended&&!(G.lsCD>G.t)&&G.t>20&&!G.dieS){G.ls={t:0,nb:0,n:10};if(vis){SFX.play('rumble');banner('Last stand! Survive 10 seconds');shake(4)}}return}
+  const L=G.ls;if(p.downed||G.ended||p.hp<=0||p.hp>p.maxHp*.4){G.ls=null;G.lsCD=G.t+30;lsEyes(false);return}
+  L.t+=dt;const k=Math.min(1,L.t/10);
+  if(vis){L.nb-=dt;if(L.nb<=0){L.nb=.95-.5*k;lsBeat(k);PP.hurt=Math.max(PP.hurt||0,.6)}PP.dim=Math.max(PP.dim||0,.7+.6*k);lsEyes(true);
+    const n=Math.ceil(10-L.t);if(n<L.n){L.n=n;G.txt.push({x:p.x,y:p.y,h:(p.z||0)+95,s:String(n),t:.85,c:'#ff4a4a',big:true})}
+    if(Math.random()<dt*14){const M=MODELS[G.cls];M.traverse(o=>{if(o.name==='eye'&&Math.random()<.5){const v=new THREE.Vector3();o.getWorldPosition(v);spark(v.x,v.z,v.y,0xff3a2a,1,40)}})}}
+  if(L.t>=10){G.ls=null;G.lsCD=G.t+90;lsEyes(false);defiance()}}
+function defiance(){const p=G.p,css=HERO_COL[G.cls]||'#ffd23f',hx=new THREE.Color(css).getHex();p.hp=Math.max(p.hp,p.maxHp*.45);p.iframe=Math.max(p.iframe||0,1.5);
+  if(!NET.client)for(const e of G.en){if(e.dead||e.boss)continue;const d2=(e.x-p.x)**2+(e.y-p.y)**2;if(d2<340*340){e.stun=Math.max(e.stun||0,.9);if(d2<190*190)enemyLaunch(e,180+Math.random()*80,1,0)}}
+  if(TURBO())return;pxImpact(p.x,p.y,css,420,1.8);RXFX.shock(p.x,p.y,hx,3,460,.35);RXFX.shock(p.x,p.y,0xffffff,2,300,.25);RXFX.pillars(p.x,p.y,hx,5,90);spark(p.x,p.y,50,0xffffff,30,280);
+  SFX.play('ultboom');SFX.play('evo');rcStamp('You refuse to fall','DEFIANCE',css)}
+function dieTick(dt){const D=G.dieS;D.t+=dt;
+  if(!D.st&&D.t>=.45){D.st=1;let by='';try{by=(rep().last||'')}catch(_){}rcStamp(by?'Slain by '+by:'Slain by the swarm','FALLEN','#ff2a3a')}
+  if(Math.random()<.5)spark(D.x+rnd(-30,30),D.y+rnd(-30,30),rnd(0,30),0xff2a3a,1,50);
+  if(D.t>=DIE_T&&!G.ended)gameOver()}
+/* TYRANT: at its final phase the sky turns to blood; its death sends a golden shockwave across the world that wipes the screen before VICTORY */
+function tyrantFinal(e){G.tyrF=1;const x=e.x,y=e.y;bossCracks(x,y,new THREE.Color(0xff2a3a),1.8);camPunch(6);shake(14);
+  try{SFX.play('rumble')}catch(_){}RXFX.shock(x,y,0xff3a2a,4,700,.6);rcStamp('Final phase','THE ABYSS OPENS','#ff3a2a')}
+function tyrantFinale(x,y){G.tyrF=0;G.dawnT=9;const gold=0xffe9a8;if(G.victoryT>0)G.victoryT=Math.max(G.victoryT,3.2);G.spawnT=Math.max(G.spawnT||0,3.5);
+  bossCracks(x,y,new THREE.Color(0xffd23f),2.3);RXFX.pillars(x,y,0xffffff,1,0);RXFX.pillars(x,y,0xffe14d,8,240);SFX.play('ultboom');
+  G.echo.push({t:.35,fn:()=>{if(!G)return;RXFX.shock(x,y,gold,5,1900,.9);RXFX.shock(x,y,0xffffff,3,1300,.6);shake(20);pxFlash('#fff2c0',.55);screenWave(x,y,2.6,1.6);  /* 3.97: the biggest, slowest golden pulse */camPunch(9);SFX.play('finisher');
+    if(NET.client)return;const done=new Set();rxFx(1.1,k=>{const r=1900*(1-(1-k)*(1-k));const kk=G._kk;G._kk='finale';G._noNum=1;try{for(const o of G.en){if(o.dead||o.boss||done.has(o))continue;if((o.x-x)**2+(o.y-y)**2<r*r){done.add(o);try{hit(o,o.hp*4+50,'#fff2b0')}catch(_){}}}}finally{G._kk=kk;G._noNum=0}})}});
+  G.echo.push({t:1.6,fn:()=>{if(G)rcStamp('The Abyssal Tyrant is banished','VICTORY','#ffd23f')}})}
+/* ELITE ARRIVALS: a glowing crack opens where it will rise, then it tears up out of the ground, throwing the swarm around it */
+function eliteArrive(make,big,after){if(!G||TURBO()||G.bench||NET.client){const e=make();if(after)after(e);return}
+  const p=G.p;let x=p.x,y=p.y-300;for(let i=0;i<10;i++){const a=Math.random()*6.283,r=(big?310:270)*(.9+Math.random()*.2);x=p.x+Math.cos(a)*r;y=p.y+Math.sin(a)*r*.7;if(!blockedAt(x,y,-1,big?60:40))break}
+  const col=big?0xff6a3a:0xffd23f;bossCracks(x,y,new THREE.Color(col),big?.7:.45);addRing(x,y,big?130:90,col,.7);spark(x,y,6,col,14,120);try{SFX.play('rumble')}catch(_){}
+  G.echo.push({t:.75,fn:()=>{if(!G||G.ended)return;const e=make();if(e){e.x=x;e.y=y;
+      RXFX.spikes(x,y,0x3a2e26,big?10:7,big?120:80,.8,big?75:50);burst(x,y,new THREE.Color(0x5a4636),big?26:16,10);addRing(x,y,big?240:160,col,.5);spark(x,y,20,col,26,260);spark(x,y,40,0xffffff,10,200);
+      camPunch(big?5:3.5);shake(big?9:6);SFX.play('burst',0,x);for(const o of pactIn(x,y,big?200:140,e))if(!o.boss&&!o.elite&&o.type!=='colossus')enemyLaunch(o,140+Math.random()*80,.9,0);if(!big)enemyLaunch(e,110,.55,0)}
+    if(after)after(e)}})}
+function eliteAura(dt){G.eaT=(G.eaT||0)-dt;if(G.eaT>0)return;G.eaT=.2;for(const e of G.en){if(e.dead||!e.elite||e.boss||e.encHide||e.titan)continue;e.ap=(e.ap||Math.random())+.2;if(e.ap<1.1)continue;e.ap=0;
+    const R=(e.r||20)*(e.scale||1)*2.4;addRing(e.x,e.y,R*1.9,e.treasure?0xffe066:0xffb03a,.5);spark(e.x,e.y,8,0xffd23f,3,90)}}
 function bossErupt(e,key){if(!G||e.dead)return;const col=bossCol(e),x=e.x,y=e.y,css='#'+col.getHexString();pxImpact(x,y,css,330,1.6);SFX.play('ultboom');
   RXFX.shock(x,y,col.getHex(),3,420,.35);RXFX.debris(x,y,0x5a4636,10,240,1,22);RXFX.spikes(x,y,0x3a2e26,10,200,.9,70);
   if(!NET.client)for(const o of pactIn(x,y,230))if(!o.boss)enemyLaunch(o,200+Math.random()*120,1+Math.random()*.3,0);showBossCard(key,css)}
@@ -13107,7 +13439,7 @@ function bossEntrance(e){const key=bossKeyOf(e),F=BOSS_FEEL[key]||{};perfMark('b
   addRing(e.x,e.y,260,0xffffff,.8);shake(10);burst(e.x,e.y,new THREE.Color(0x6a5a48),24,10);
   SFX.play('roar',key);try{SFX.play('rumble');SFX.cut(1)}catch(_){}
   /* epic entrance: shorter, the boss is untouchable until it erupts */
-  e.introT=e.introMax=1.6;PP.dim=Math.max(PP.dim||0,1.6);PP.foc=Math.max(PP.foc||0,.9);bossCracks(e.x,e.y,bossCol(e));shake(6);
+  e.introT=e.introMax=1.6;PP.dim=Math.max(PP.dim||0,1.6);PP.foc=Math.max(PP.foc||0,.9);bossCracks(e.x,e.y,bossCol(e),1.3,3);shake(6);
   if(!NET.client)for(const o of pactIn(e.x,e.y,640))if(!o.boss){o.fearT=Math.max(o.fearT||0,1.7);o.fearX=e.x;o.fearY=e.y}
   G.echo.push({t:1,fn:()=>bossErupt(e,key)});
   netFx({k:'card',key})}
@@ -13125,7 +13457,8 @@ function finBoom(){const F=G.fin,d=ENEMY[F.body?F.body.type:'demon']||{},h=F.h,x
   /* 3.81 full-speed boss kill: the impact (punch, flash in the boss's colour, screen ripple), nearby minions thrown into the air, the rest blown back, and SLAIN stamped on screen */
   pxImpact(x,y,col,340,1.7);if(!NET.client)for(const o of pactIn(x,y,240))if(!o.boss)enemyLaunch(o,220+Math.random()*120,1.1+Math.random()*.3,.6);
   const name=F.king?'The Abyssal Tyrant':F.key==='riftlord'?"Xal'Zareth":(BOSSES[F.key]||{}).name||'Boss',sl=$('slain');
-  if(sl){$('slainName').textContent=name;sl.style.setProperty('--sc',col);sl.classList.remove('show');void sl.offsetWidth;sl.classList.add('show')}}
+  if(sl){$('slainName').textContent=name;sl.style.setProperty('--sc',col);sl.classList.remove('show');void sl.offsetWidth;sl.classList.add('show')}
+  if(F.king)try{tyrantFinale(x,y)}catch(e){console.error(e)}}
 function finTick(dt){const F=G.fin;F.t+=dt;if(F.body){F.body.flash=Math.sin(F.t*40)>0?.05:0;F.body.pulse=.04*Math.sin(F.t*30)+F.t*.05;if(Math.random()<.5)spark(F.x+rnd(-20,20),F.y+rnd(-20,20),F.h*Math.random(),0xffffff,2,90)}
   if(!F.boom&&F.t>=.3)finBoom();
   if(F.t>=F.T){const q=F.q;G.fin=null;q.forEach((m,i)=>setTimeout(()=>m[0](...m[1]),i*700))}}  // banners and pop-ups held back during the moment
@@ -13139,7 +13472,7 @@ function showBossCard0(key){const F=BOSS_FEEL[key]||{},el=$('bossCard');if(!el)r
   $('bcName').textContent=name.replace(/^The /,'');$('bcTitle').textContent=F.title||'';
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 /* ---------- phase change: roar, shockwave, then the signature move ---------- */
-function bossPhase(e,ph){const key=bossKeyOf(e);
+function bossPhase(e,ph){const key=bossKeyOf(e);if(e.king&&ph>=3)try{tyrantFinal(e)}catch(_){}
   // 2 seconds of invulnerability, but it keeps fighting: it glows, roars, calls its guardians and unleashes its signature move
   e.invT=2;G.txt.push({x:e.x,y:e.y,h:(ENEMY[e.type].size[1]*(e.scale||1))+40,s:ph===2?'ENRAGED':'FRENZY',t:1.8,c:'#ff5a3a'});SFX.play('roar',key);shake(9);
   addRing(e.x,e.y,420,0xff3a2a,.6);areaHit(e.x,e.y,320,G.p.maxHp*.08,{sv:[e.x|0,e.y|0,520]});
@@ -13291,12 +13624,12 @@ function syncMode(){syncTier();ENDLESS=SAVE.mode==='endless'&&hiTier(SAVE.tier);
 $('curseBtn').onclick=()=>{renderCurses();$('select').hidden=true;$('curses').hidden=false;SFX.play('click')};$('curseBack').onclick=()=>{$('curses').hidden=true;$('select').hidden=false;syncCurse()};
 $('mountBtn').onclick=mountCycle;$('modeBtn').onclick=()=>{if(!hiTier(SAVE.tier)){SAVE.mode='std';syncMode();SFX.play('click');toast('Endless mode','Endless is available on Champion and Impossible.','#ff8a3d');return}SAVE.mode=SAVE.mode==='endless'?'std':'endless';persist();syncMode();SFX.play('click');if(ENDLESS&&tutOn())toast('Endless mode','Same run, but it never ends: after the Tyrant, a champion portal opens every 3 minutes and the swarm keeps growing. Ranked by time survived.','#ff6a3d')};
 syncMode();
-function showSelect(){try{SFX.rain(false)}catch(_){}if(!$('over').hidden)try{SFX.stingStop()}catch(_){}try{mountSync();stkHide();annClear()}catch(_){}running=false;syncMode();clearWorld();G=null;menuStage();for(const id of ['start','over','levelup','paused','hud','itemPick','victory','armory','collection','shrinePick'])$(id).hidden=true;
+function showSelect(){document.body.classList.remove('dead');  /* 4.00: the death grey-out no longer sticks to the hero screen */try{SFX.rain(false)}catch(_){}if(!$('over').hidden)try{SFX.stingStop()}catch(_){}try{mountSync();stkHide();annClear()}catch(_){}running=false;syncMode();clearWorld();G=null;menuStage();for(const id of ['start','over','levelup','paused','hud','itemPick','victory','armory','collection','shrinePick'])$(id).hidden=true;
   selIdx=Math.max(0,ORDER.indexOf(cls));uiMode='select';menuP.face=0;renderSel();$('select').hidden=false;rosterShow(true)}
 /* 3.88: after a benchmark the last run is cleared away (world, HUD, boss bar, combo, numbers) so the title shows the clean menu scene */
 function benchToTitle(){try{SFX.stingStop()}catch(_){}try{SFX.rain(false)}catch(_){}try{mountSync();stkHide();annClear()}catch(_){}running=false;clearWorld();G=null;menuStage();
   for(const id of ['over','levelup','paused','hud','itemPick','victory','armory','collection','shrinePick','formPick','bossbar'])if($(id))$(id).hidden=true;document.body.classList.remove('dead');uiMode='title';syncMode();showTitle()}
-function showTitle(){document.body.classList.remove('selLk');if(typeof ROSTER!=='undefined'&&ROSTER.on)rosterShow(false);if(typeof RGRID!=='undefined'&&RGRID.on)gridShow(false);if(typeof cpDot==='function')cpDot();DAILY=false;if(typeof syncMode==='function')syncMode();renderDaily();try{renderWeek()}catch(_){}if(typeof wpnReset==='function'){wpnReset();bladeTint(null)}$('select').hidden=true;$('start').hidden=false;updateTitleGold();uiMode='title';$('playBtn').focus()}
+function showTitle(){document.body.classList.remove('dead');try{telPing()}catch(_){}document.body.classList.remove('selLk');if(typeof ROSTER!=='undefined'&&ROSTER.on)rosterShow(false);if(typeof RGRID!=='undefined'&&RGRID.on)gridShow(false);if(typeof cpDot==='function')cpDot();DAILY=false;if(typeof syncMode==='function')syncMode();renderDaily();try{renderWeek()}catch(_){}if(typeof wpnReset==='function'){wpnReset();bladeTint(null)}$('select').hidden=true;$('start').hidden=false;updateTitleGold();uiMode='title';$('playBtn').focus()}
 function start(c){try{setWorldSeed(NET.on&&NET.client?(NET.wseed||0):(1+Math.random()*2e9)|0);if(NET.host)NET.wseed=WSEED}catch(_){}if(typeof moaClear==='function')try{moaClear()}catch(_){}try{wbReset()}catch(_){}try{bladeClear()}catch(_){}try{critClear()}catch(_){}try{if(gateFx){scene.remove(gateFx.g);gateFx=null}if(ritBeam){scene.remove(ritBeam);ritBeam=null}if(G&&G.rit)for(const k in G.rit)(G.rit[k].fl||[]).forEach(m=>m&&scene.remove(m))}catch(_){}if(G&&G.rxO){for(const o of G.rxO)for(const m of o.ms)scene.remove(m);G.rxO=[]}if(!$('over').hidden)try{SFX.stingStop()}catch(_){}try{SFX.rain(false)}catch(_){}MSKY.rain=0;MSKY.k=0;SKYS.k=0;SKYS.last=null;SKYS.flash=0;SKYS.gf=0;document.body.classList.remove('selLk','dead');if(c)cls=c;uiMode='game';newGame();try{SFX.shuffleMeadow()}catch(_){}for(const id of ['start','select','over','levelup','paused','itemPick','victory','armory','collection'])$(id).hidden=true;$('hud').hidden=false;running=true;last=performance.now();}
 function isNewPlayer(){return !SAVE.runs&&!(SAVE.gold>0)&&!Object.keys(SAVE.best||{}).length}
 function lbShareOn(){return !SAVE.lbOff}
@@ -13506,14 +13839,14 @@ function render(dt){
   else if(!G){menuP.z=menuP.ground=0;menuP.moving=true;const ox=menuP.x,oy=menuP.y;menuP.x+=Math.cos(idleT*.4)*25*dt;menuP.y-=30*dt;resolve(menuP,14,0);
     const mvx=menuP.x-ox,mvy=menuP.y-oy;if(mvx||mvy)menuP.face=Math.atan2(mvx,mvy);menuP.walk=idleT*10}
   const p=G?G.p:menuP;
-  if(showcase){if(!rosterCam(dt)){cam.position.set(0,72,195);cam.lookAt(0,4,0)}}
+  if(showcase){if(!rosterCam(dt)){if(W/H<.8){cam.position.set(0,60,320);cam.lookAt(0,-12,0)}else{cam.position.set(0,72,195);cam.lookAt(0,4,0)}}}  // 4.00 phones (portrait): pulled back so the whole hero shows between the ability chips and the panel
   else if(G&&G.cine&&G.cine.zoom){const C=G.cine,k=C.t/C.T,w=Math.min(1,k/(C.sc?.12:.25),(1-k)/(C.sc?.1:.2)),a=C.sc?C.a0+C.t*.35:C.t*1.1,ox=p.x+Math.sin(a)*150,oz=p.y+Math.cos(a)*150;  // transformation cutscene: orbit the hero
     cam.position.set(p.x+(ox-p.x)*w,330*K*(1-w)+110*w+p.z*.3,(p.y+290*K)*(1-w)+oz*w);cam.lookAt(p.x,p.z*.3+40*w,p.y-50*K*(1-w))}
   else if(G&&G.fin&&G.fin.orbit){const F=G.fin,k=F.t/F.T,w=Math.min(1,k/.15,(1-k)/.3),a=F.a0+F.t*.9,R2=Math.max(170,F.h*2.4),ox=F.x+Math.sin(a)*R2,oz=F.y+Math.cos(a)*R2;  // final blow: orbit the falling boss
     cam.position.set(p.x+(ox-p.x)*w,(330*K+p.z*.3)*(1-w)+(F.h*.9+60)*w,(p.y+290*K)*(1-w)+oz*w);cam.lookAt(p.x+(F.x-p.x)*w,p.z*.3*(1-w)+F.h*.45*w,(p.y-50*K)*(1-w)+F.y*w);
     if(G.shake>.05){cam.position.x+=rnd(-1,1)*G.shake;cam.position.y+=rnd(-1,1)*G.shake*.6;G.shake*=Math.exp(-dt*6)}}
   else if(G&&clipCamera(cam,p,dt)){}
-  else{const uz=G&&G.ultZ>0?(G.ultZ=Math.max(0,G.ultZ-dt*1.4),Math.min(1,G.ultZ)):0,TC=tutCam(),cx=TC?TC.fx:p.x,cy=TC?TC.fy:p.y,zf=(1-.4*uz*uz*(3-2*uz))*(1-HFZ)*(TC?1-.38*TC.z:1),hd=HFD*.8;cam.position.set(cx,330*K*zf+p.z*.3+hd,cy+290*K*zf);cam.lookAt(cx,p.z*.3+20*(1-zf)+hd,cy-50*K*zf);
+  else{const uz=G&&G.ultZ>0?(G.ultZ=Math.max(0,G.ultZ-dt*1.4),Math.min(1,G.ultZ)):0,TC=tutCam(),cx=TC?TC.fx:p.x,cy=TC?TC.fy:p.y,zf=(1-.4*uz*uz*(3-2*uz))*(1-HFZ)*(TC?1-.38*TC.z:1)*(G&&G.dieS?1+.3*(k=>k*k*(3-2*k))(Math.min(1,G.dieS.t/1.3)):1),hd=HFD*.8;cam.position.set(cx,330*K*zf+p.z*.3+hd,cy+290*K*zf);cam.lookAt(cx,p.z*.3+20*(1-zf)+hd,cy-50*K*zf);
     if(G&&G.shake>.05){cam.position.x+=rnd(-1,1)*G.shake;cam.position.y+=rnd(-1,1)*G.shake*.6;cam.position.z+=rnd(-1,1)*G.shake*.4;G.shake*=Math.exp(-dt*9)}
     if(!G&&!showcase){const a=idleT*.045,wide=W/H>1.25;if(wide){/* 3.40 cover shot: on wide screens the camera comes in close and frames your hero beside the menu */const d=300,off=Math.min(1,(W/H-1.25)/.5)*(d*.64);cam.position.set(p.x+Math.sin(a)*d,165,p.y+Math.cos(a)*d);cam.lookAt(p.x+Math.cos(a)*off,30,p.y-Math.sin(a)*off)}else{cam.position.set(p.x+Math.sin(a)*300,250,p.y+Math.cos(a)*300);cam.lookAt(p.x,10,p.y)}}}  /* 2.38 the title screen drifts slowly around the meadow */
   {const key=G&&G.lair?G.lair:G&&G.zone?G.zone:'over',k=Math.min(1,dt*3);let P=PALS[key],sI=1.05,hI=.75,sH=1,tl=0;if(key==='djinn'){sI=.82;hI=.62}  /* 2.73: the sand arena was blinding */
@@ -13567,7 +13900,7 @@ function render(dt){
       {const rk=G&&STEED.k>.3?STEED.k:0;lL.rotation.z+=(-.55*rk-lL.rotation.z)*Math.min(1,dt*16);lR.rotation.z+=(.55*rk-lR.rotation.z)*Math.min(1,dt*16);if(rk){lL.rotation.x=lR.rotation.x=-.7*rk}}}}
   const lie=!!(G&&p.downed);  // downed: lie on the ground until revived
   model.rotation.z+=((lie?1.35:(p.moving&&!sliding&&p.z<=p.ground+.5)?Math.sin(p.walk)*.06:0)-model.rotation.z)*Math.min(1,dt*(lie?8:20));
-  model.visible=lie||!(p.iframe>0&&Math.floor(p.iframe*20)%2===0);
+  model.visible=lie||!(p.iframe>0&&Math.floor(p.iframe*20)%2===0);if(G&&G.dieS)model.visible=false;  // 3.93: shattered
   const spin=model.getObjectByName('spin');if(spin)spin.rotation.y+=dt*3;
   const orb2=model.getObjectByName('orbit');if(orb2){const u=orb2.userData;if(u.y0===undefined)u.y0=orb2.position.y;orb2.rotation.y+=dt*1.7;orb2.position.y=u.y0+Math.sin(performance.now()/600)*1.5}
   const hl=model.getObjectByName('halo');if(hl)hl.rotation.z+=dt*.6;const df=model.getObjectByName('drift');if(df){const u=df.userData;if(u.y0===undefined)u.y0=df.position.y;df.rotation.y-=dt*.45;df.position.y=u.y0+Math.sin(performance.now()/900)*2}
@@ -13582,8 +13915,9 @@ function render(dt){
   const sw=model.getObjectByName('sway');if(sw){const t=performance.now()/1000;sw.rotation.z=Math.sin(t*2.3)*(p.moving?.4:.18);sw.rotation.x=(p.moving?.35:0)+Math.sin(t*1.7)*.08}
   mastFx(G?G.cls:(showcase?menuModel:null),p,dt,model.visible&&!(G&&p.downed));moaFx('me',p.x,p.y,p.z,p.face,!!(G&&G.moa&&model.visible&&!p.downed),dt,G&&G.cls);galaxyFx(G?G.cls:(showcase?menuModel:null),model,p,dt);skinFx(G?G.cls:(showcase?menuModel:null));cosFx(p,dt,model.visible&&!!G&&!p.downed);bladeAura(model,dt);wpnAura(model,dt);
   const swingA=G&&p.downed?0:(model.userData.ln>0)?1.3:(p.moving&&!sliding&&p.z<=p.ground+.5)?Math.sin(p.walk)*.7:(p.z>p.ground+1?-1.1:0);
-  const aL=model.getObjectByName('armL'),aR=model.getObjectByName('armR'),CA=G&&G.cine&&G.cine.arm;if(aL){aL.rotation.x+=((CA?CA[0]:swingA)-aL.rotation.x)*Math.min(1,dt*14);aR.rotation.x+=((CA?CA[1]:(p.z>p.ground+1?swingA:-swingA))-aR.rotation.x)*Math.min(1,dt*14);if(G&&!showcase&&!CA)try{heroPose(model,p,dt,aL,aR)}catch(_){}}
-  const axe=model.getObjectByName('axe');if(axe)axe.rotation.x=p.swing>0?.4+(1-p.swing/.25)*2.6:.4;
+  const aL=model.getObjectByName('armL'),aR=model.getObjectByName('armR'),CA=G&&G.cine&&G.cine.arm,gp=GRIP[G?G.cls:menuModel]||'',gL=gp.includes('L')&&!(model.userData.ln>0),gR=gp.includes('R')&&!(model.userData.ln>0);  /* 3.99: an arm holding a weapon swings much less and stays a little forward */
+  if(aL){aL.rotation.x+=((CA?CA[0]:gL?swingA*.28-.22:swingA)-aL.rotation.x)*Math.min(1,dt*14);aR.rotation.x+=((CA?CA[1]:(p.z>p.ground+1?swingA:-swingA)*(gR?.28:1)-(gR?.22:0))-aR.rotation.x)*Math.min(1,dt*14);if(G&&!showcase&&!CA)try{heroPose(model,p,dt,aL,aR)}catch(_){}}
+  const axe=model.getObjectByName('axe');if(axe){const U=axe.userData;if(U.r0===undefined)U.r0=axe.parent&&axe.parent!==model?axe.rotation.x:.4;axe.rotation.x=p.swing>0?U.r0+(1-p.swing/.25)*2.6:U.r0}  // 4.00: a held weapon keeps its grip angle
   if(showcase){const t=idleT,br=Math.sin(t*2.4),pop=SELROT.pop,hop=pop>0?Math.sin(pop*Math.PI)*16:0;  // battle stance: weight shifting, breathing, guard up, a hop when you pick them
     model.position.y=10+1.6*br+hop;model.position.x=Math.sin(t*1.2)*2;model.rotation.z=Math.sin(t*1.2)*.05;model.rotation.y=menuP.face+Math.sin(t*.9)*.08;
     model.scale.set(1+.012*br,1-.01*br,1+.012*br);
@@ -13592,7 +13926,7 @@ function render(dt){
       aL.rotation.x=St.L[0]+.12*Math.sin(t*2.4+.6)+(W.aL[0]-St.L[0])*f;aL.rotation.z=St.L[1]+(W.aL[1]-St.L[1])*f;aR.rotation.x=St.R[0]+.14*Math.sin(t*2.4)+(W.aR[0]-St.R[0])*f;aR.rotation.z=St.R[1]+(W.aR[1]-St.R[1])*f;
       model.rotation.x=(St.lean||0)+((W.lean||0)-(St.lean||0))*f;model.position.y+=(W.lift||0)*f;if(W.yaw)model.rotation.y+=W.yaw*f}}
   else if(aL&&aL.rotation.z!==-.12&&!(model.userData.fu||model.userData.up>0||(G&&G.won&&!G.p.downed))){aL.rotation.z=-.12;aR.rotation.z=.12}
-  if(!HERO_UP){HERO_UP=1;try{heroUpgrade()}catch(e){console.error('hero upgrade',e)}}HERO_AO.value=model.position.y;try{heroSilShow(model)}catch(_){}try{heroReadTick(model,dt)}catch(e){if(!G||!G._hrE){if(G)G._hrE=1;console.error('heroRead',e)}}
+  if(!HERO_UP){HERO_UP=1;try{heroUpgrade()}catch(e){console.error('hero upgrade',e)}}HERO_AO.value=model.position.y;try{heroSilShow(model)}catch(_){}try{ultReadyFx(model,dt)}catch(_){}try{heroReadTick(model,dt)}catch(e){if(!G||!G._hrE){if(G)G._hrE=1;console.error('heroRead',e)}}
   pShadow.position.set(p.x,p.ground+1,p.y);pShadow.scale.setScalar(Math.max(.4,1-(p.z-p.ground)/160));try{rosterTick(dt,showcase)}catch(e){if(!ROSTER.err){ROSTER.err=1;console.error('roster',e)}}try{heroAuraTick(model,p,dt)}catch(e){if(!ROSTER.aerr){ROSTER.aerr=1;console.error('aura',e)}}
   if(!G){try{drawDebris(dt);drawSparks(dt)}catch(_){}postRender(scene,cam);drawOverlay();return}
   drawEnemies();updateCustomModels(dt);if(NET.on)netRender(dt);try{ambTick(dt)}catch(e){if(!AMB.err){AMB.err=1;console.error('amb',e)}}
@@ -13750,6 +14084,7 @@ function drawOverlay(){
   for(const e of G.en){if(e.dead||e.boss)continue;const tough=e.type==='colossus'||e.elite||e.guardian;if(!tough&&!(e.type==='brute'&&e.hitT!==undefined&&G.t-e.hitT<1.6))continue;if(e.hp>=e.maxHp&&!tough)continue;const d=ENEMY[e.type];
     const [sx,sy,ok]=toScreen(e.x,d.size[1]*1.3*(e.scale||1)+(d.hover||0),e.y);if(!ok)continue;const w=e.type==='colossus'?58:e.elite||e.guardian?48:30,h=e.elite||e.type==='colossus'?6:4,f=Math.max(0,Math.min(1,e.hp/e.maxHp));
     oc.globalAlpha=tough?1:Math.min(1,(1.6-(G.t-e.hitT))*2);hpPill(sx-w/2,sy,w,h,f,e.nem?'#ff3a3a':e.golden?'#ffe14d':e.elite||e.guardian?'#ffb02e':'#ff4d5e');if(e.nem){oc.font='400 15px "Lilita One", sans-serif';oc.textAlign='center';oc.lineWidth=4;oc.strokeStyle='#1a0808';const t='\u2620 '+e.nemName+(e.nem>1?' \u00b7 Lv '+e.nem:'');oc.strokeText(t,sx,sy-7);oc.fillStyle='#ff5a5a';oc.fillText(t,sx,sy-7)}
+    if(e.chatName&&!e.nem){oc.font='400 15px "Lilita One", sans-serif';oc.textAlign='center';oc.lineWidth=4;oc.strokeStyle='#14082a';oc.strokeText(e.chatName,sx,sy-7);oc.fillStyle='#c9a8ff';oc.fillText(e.chatName,sx,sy-7)}
     if(e.af){oc.font='400 12px "Lilita One", sans-serif';oc.textAlign='left';oc.lineWidth=3;oc.strokeStyle='#120a18';const L=e.af.map(k=>AFX[k].n),sep=' · ',mw=q=>{const m=oc.measureText(q);return m&&m.width||q.length*6},tw=mw(L.join(sep));let x=sx-tw/2;  /* 2.56: the elite's traits under its health bar */
       e.af.forEach((k,i)=>{const s2=(i?sep:'')+AFX[k].n;oc.strokeText(s2,x,sy+h+13);oc.fillStyle=AFX[k].c;oc.fillText(s2,x,sy+h+13);x+=mw(s2)});oc.textAlign='center'}}
   oc.globalAlpha=1;
@@ -13770,7 +14105,7 @@ function drawOverlay(){
 
 let prev=performance.now();
 const TPUMP=new MessageChannel();TPUMP.port1.onmessage=()=>loop(performance.now());
-function loop(now){
+function loop(now){const _lj0=performance.now();
   if(!window.__splDone)try{preloadStep(now)}catch(e){console.error('preload',e);if(window.__ld)__ld(100,'The swarm awaits')}
   if(!window.__splT0)window.__splT0=now;if(!window.__splDone&&window.__ldDone&&now-window.__ldDone>450){window.__splDone=1;setTimeout(()=>{try{patchAuto()}catch(_){}},900);const sp=document.getElementById('splash');if(sp){sp.classList.add('gone');setTimeout(()=>sp.remove(),800)}}
   if(FPSCAP<60&&now-prev<1000/FPSCAP-4){requestAnimationFrame(loop);return}  /* battery saver: draw every other screen refresh */
@@ -13785,6 +14120,7 @@ function loop(now){
     if(PERF.lowP>1.5){PERF.prCap=PERF.fps<40?80:130;PERF.lowP=0}else if(PERF.hiP>4&&PERF.prCap){PERF.prCap=PERF.prCap<130?130:0;PERF.hiP=0}
     PERF.drL=PERF.fps<45?(PERF.drL||0)+rdt:0;PERF.drH=PERF.fps>57?(PERF.drH||0)+rdt:0;
     if(PERF.drL>1.5&&DRS>.61){DRS=Math.max(.6,DRS-.08);PERF.drL=0;resize()}else if(PERF.drH>5&&DRS<1){DRS=Math.min(1,DRS+.08);PERF.drH=0;resize()}}
+  if(rdt>0&&running)try{pmTick(rawMs)}catch(_){}
   if(rdt>0&&running){PERF.fps+=((1/rdt)*(60/FPSCAP)-PERF.fps)*.02;  /* measured against the cap, so a deliberate 30 fps is not mistaken for lag */if(G&&G.t>5)PERF.min=Math.min(PERF.min,PERF.fps);
     if(GFX_MODE==='auto'&&G&&G.t>8){PERF.lowT=PERF.fps<42?(PERF.lowT||0)+rdt:0;  // a few seconds under ~42 fps: drop one level and remember it
       if(PERF.lowT>4&&GFX_AUTO!=='low'){GFX_AUTO=GFX_ORDER[GFX_ORDER.indexOf(GFX_AUTO)+1];try{localStorage.setItem('sb_gfx_auto',GFX_AUTO)}catch(_){}applyGfx();PERF.lowT=0;PERF.fps=50;toast('Graphics: '+GFX_LV[GFX_AUTO].name,'Lowered automatically to keep the game smooth. Change it in Pause.','#7fe4ff')}}
@@ -13798,8 +14134,12 @@ function loop(now){
   try{prowlTick(rdt)}catch(e){if(!PROWL.err){PROWL.err=1;console.error('prowl',e)}}
   {const _t1=window.__prof?performance.now():0;SFX.setTheme(G&&G.king&&!G.king.dead&&!G.ended?'tyrant':G&&!G.ended&&G.bosses.some(b=>b.eater&&!b.dead)?'eater':G&&HFP>.5&&!G.lair?'hellrite':G&&G.lair&&(bossAlive()||G.lair==='rift')?G.lair:G&&G.zone&&!G.lair?(bossAlive()?'sovereign':'gloam'):G&&G.encIn?(G.encIn==='ritual'?'hellrite':'voidrend'):G&&!G.ended&&bossAlive()?'boss':null);  /* 3.23: open-world bosses get boss music */const _pz=$('paused').hidden;if(G&&G.cine&&_pz)updateCine(rdt);{const _pr=performance.now();const bskip=TURBO()&&running||PAR.run||BENCH.on&&G&&G.bench&&DEV.speed>=12&&running&&(BENCH.rf=(BENCH.rf||0)^1);if(!bskip)render(running||NET.on||(G&&G.cine&&_pz)?rdt:rdt*.3);{const d=performance.now()-_pr;PERF.drLst=d;PERF.dr=(PERF.dr||0)*.97+d*.03}}if(window.__prof)window.__prof.r+=performance.now()-_t1}
   if(!$('gallery').hidden)renderGallery(rdt);
+  try{twTick()}catch(e){if(!TW.err){TW.err=1;console.error('twitch',e)}}
+  PERF.lj=performance.now()-_lj0;
   if((document.hidden||window.__swrWorker)&&TURBO())TPUMP.port2.postMessage(0);else requestAnimationFrame(loop);  // 3.91: hidden pages (parallel benchmark copies) get few animation frames, so Turbo keeps its own pace
 }
+try{const b=$('twBtn'),c=$('twCh');if(c){c.value=TW.ch;c.onchange=c.onblur=()=>{const v=c.value.trim().replace(/^#/,'').replace(/^https?:\/\/(www\.)?twitch\.tv\//i,'').replace(/\/.*$/,'');c.value=v;if(v===TW.ch)return;TW.ch=v;TW.bad=0;try{localStorage.setItem('sb_twch',v)}catch(_){}twConnect()};c.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')c.blur()}}
+  if(b)b.onclick=()=>{TW.on=!TW.on;TW.bad=0;try{localStorage.setItem('sb_twon',TW.on?'1':'0')}catch(_){}if(TW.on)twConnect();else twClose();twStat()};twStat();if(TW.on)twConnect()}catch(e){console.error('twitch setup',e)}
 requestAnimationFrame(loop);
 })();
 </script>
