@@ -11,9 +11,9 @@ p,li{color:var(--dim)}strong{color:var(--ink)}a{color:var(--acc)}
 small{color:#8c95aa}
 </style></head><body><main>
 <h1>Swarmrend privacy</h1>
-<small>Last updated 1 December 2026 · applies to the browser, Windows, Linux and Steam versions</small>
+<small>Last updated 2 December 2026 · applies to the browser, Windows, Linux and Steam versions</small>
 
-<div class="card"><strong>Short version:</strong> Swarmrend has no ads, no trackers and no accounts. It sends an anonymous summary of each finished run and benchmark plus a once-a-day "game opened" note to help balance the game and count players, and your name and score if you post to the leaderboard. Both can be turned off in Settings.</div>
+<div class="card"><strong>Short version:</strong> Swarmrend has no ads, no trackers and no accounts. It sends an anonymous summary of each finished run and benchmark plus a once-a-day "game opened" note to help balance the game and count players, and on Impossible a replay of any Tyrant kill so ranked clears can be checked, and your name and score if you post to the leaderboard. Both can be turned off in Settings.</div>
 
 <h2>1. Anonymous run data (on by default, can be turned off)</h2>
 <p>When a run ends, the game sends a short summary: hero, difficulty, game version, how long you lasted, level, kills, score, what defeated you, your build (abilities, items, talents), bosses fought, damage breakdown, and technical info (device type, screen size, frame rate, graphics setting, number of errors). It is linked only to a <strong>random ID</strong> the game makes up on your device. No name, email, account or contact details are attached.</p>
@@ -22,6 +22,9 @@ small{color:#8c95aa}
 <h2>1b. Daily "game opened" note and benchmark reports (same switch as run data)</h2>
 <p>Once a day, when the title screen opens, the game sends a tiny note: the same random device ID, the game version, the device type (desktop, iPhone or Android), whether you play in the app or the browser, and how many runs you have played. This only lets us count how many people play each day. When a benchmark (the automated test run) finishes, its report is sent too: the same kind of information as run data, for every run in the benchmark.</p>
 <p>Turn both off with the same switch: <strong>Settings › Gameplay › Share anonymous run data: Off</strong>.</p>
+<h2>1b+. Ranked Impossible runs (same switch as run data)</h2>
+<p>When you start a run on Impossible (including Ascension) with run data on, the game asks our server for that run's random seed so the run can be checked later. During the run it sends a small heartbeat once a minute (the same random device ID, frame count and game time). If you beat the Abyssal Tyrant, the game uploads a <strong>replay</strong> of the run: your inputs, frame times, game settings and the save you started with. Replays are used only to check that ranked clears are fair (for example, for the first players to clear Ascension 20). No name, email or account is attached; the leaderboard name you choose is separate (section 2).</p>
+<p>Turn it off with the same switch: <strong>Settings › Gameplay › Share anonymous run data: Off</strong> (Impossible runs are then simply unranked).</p>
 <h2>1c. Streamer mode (off unless you turn it on)</h2>
 <p>If you enter your Twitch channel in Settings › Gameplay › Streamer mode, the game connects to Twitch and reads your channel's public chat so viewers can vote, and shows chatters' names on elites. It reads anonymously (no login) and posts nothing. Chat messages stay in the game on your device and are never sent to us. Twitch receives your IP address while connected, like any website.</p>
 <h2>2. Leaderboard (on by default, can be turned off)</h2>
