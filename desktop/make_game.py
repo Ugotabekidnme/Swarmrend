@@ -21,6 +21,12 @@ css=["@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:
 open(out+'/fonts/fonts.css','w').write('\n'.join(css))
 for f in os.listdir(W+'/fonts'):shutil.copy(W+'/fonts/'+f,out+'/fonts/'+f)
 for f in ('three.min.js','peerjs.min.js'):shutil.copy(W+'/vendor/'+f,out+'/'+f)
+# 4.04 home-screen app (phones): icons + web app manifest (display fullscreen). The site's other manifest.json is the desktop updater's file list, so this one is app.webmanifest
+os.makedirs(out+'/icons',exist_ok=True)
+for f in os.listdir(W+'/icons'):shutil.copy(W+'/icons/'+f,out+'/icons/'+f)
+json.dump({'name':'Swarmrend','short_name':'Swarmrend','id':'./','start_url':'./','scope':'./','display':'fullscreen','display_override':['fullscreen','standalone'],'orientation':'any',
+ 'background_color':'#0d0820','theme_color':'#0d0820','description':'Endure the swarm. Break the Tyrant. Claim the spoils.',
+ 'icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(out+'/app.webmanifest','w'),indent=1)
 used=sorted(set(re.findall(r"music/([a-z0-9_]+\.mp3)",s)))
 for f in used:shutil.copy(os.path.join(music,f),out+'/music/'+f)
 m=re.search(r"BUILD=\{ver:'([^']+)',code:(\d+)\}",s);ver,code=m.group(1),int(m.group(2))

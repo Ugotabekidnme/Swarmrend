@@ -1,7 +1,12 @@
 {
- "ver": "4.03 beta",
- "code": 448,
+ "ver": "4.04 beta",
+ "code": 453,
  "files": [
+  {
+   "p": "app.webmanifest",
+   "h": "dec90a5e70c1829a71d1a22be09eb0cd1d5ce654959f63db2ddee117ed4fb86b",
+   "s": 646
+  },
   {
    "p": "fonts/fonts.css",
    "h": "5e9948e90850ae134e98bcc3c7cadde202bc77986d457c79db11013155d6a447",
@@ -28,9 +33,29 @@
    "s": 16676
   },
   {
+   "p": "icons/icon-180.png",
+   "h": "adb343659a6f915e281dc77fde96957c77108a2d1f4f84d7170cd6c61b1f6ebc",
+   "s": 49731
+  },
+  {
+   "p": "icons/icon-192.png",
+   "h": "d4a0ce39b4319a82e4fbbf7600480f99fe23abad590a5e579c60da11844d7f1c",
+   "s": 63775
+  },
+  {
+   "p": "icons/icon-512.png",
+   "h": "a6b52b274cbdad603274df5262e1e132e48d7635b400b2922bc3dad2a54d0a6a",
+   "s": 370639
+  },
+  {
+   "p": "icons/maskable-512.png",
+   "h": "adef74f22e1292f49f9f38b7062c332b24786f855c8d8492d61f8f0ae11ae47f",
+   "s": 263616
+  },
+  {
    "p": "index.html",
-   "h": "7d5b4f2266bcbba046e5e7ed6629856f070275d4d0bec77d4ea84fdd8b3fbf69",
-   "s": 2619964
+   "h": "84e7d281c0b3927770574f08ae9729c6e2b5b93088351b186f264b9d8c90aca6",
+   "s": 2653837
   },
   {
    "p": "music/03_menu.mp3",
